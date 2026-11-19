@@ -1,0 +1,30 @@
+{
+	"name": "drago-ex/drago-ui",
+	"description": "Ready-made Latte widgets and components based on Bootstrap.",
+	"type": "library",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Zdeněk Papučík",
+			"homepage": "https://github.com/accgit"
+		}
+	],
+	"require": {
+		"php": ">=8.3 <9",
+		"latte/latte": "^3.1"
+	},
+	"require-dev": {
+		"nette/tester": "^2.5",
+		"tracy/tracy": "^2.10",
+		"phpstan/phpstan-nette": "^2.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"Drago\\": "src"
+		}
+	},
+	"scripts": {
+		"phpstan": "phpstan analyse",
+		"tester": "tester tests -s -C"
+	}
+}
