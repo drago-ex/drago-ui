@@ -1,0 +1,22 @@
+{* Language links: {import widget('lang-switch')}, then {include lang-switch, lang: cs, name: 'Čeština'} or lang-switch-item in a dropdown; the name stays in its own language. *}
+{define lang-switch, string $lang, string $name, ?string $class = null}
+	{var $current = isLinkCurrent('this', [lang: $lang])}
+	<a n:href="this, lang: $lang" class={[$class, $current ? active]} hreflang={$lang} lang={$lang} aria-current={$current ? page}>{$name}</a>
+{/define}
+
+{define lang-switch-item, string $lang, string $name}
+	{var $current = isLinkCurrent('this', [lang: $lang])}
+	<li>
+		<a
+			n:href="this, lang: $lang"
+			class={[dropdown-item, d-flex, align-items-center, gap-3, $current ? active]}
+			hreflang={$lang}
+			lang={$lang}
+			aria-current={$current ? page}
+		>
+			<span class="me-auto">{$name}</span>
+			<span class="small text-body-secondary">{$lang|upper}</span>
+			<i class={[bi, bi-check-lg, $current ? null : invisible]} aria-hidden="true"></i>
+		</a>
+	</li>
+{/define}

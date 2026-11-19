@@ -1,0 +1,9 @@
+{* Tom Select field for the form widget: {import widget('tom-select')} in its embed, then {include tom-select, name: …}; locked: values cannot be changed. *}
+{define tom-select, string $name, int $columns = 12, ?string $class = null, bool $locked = false}
+	{var $description = field($name)->getOption('description')}
+	<div class={["col-md-$columns", form-error]}>
+		{label $name, class: 'form-label fw-semibold' /}
+		{input $name, class: [form-select, select-tom, $class], data-locked: $locked ?: null}
+		<div n:if="$description" class="form-text">{_$description}</div>
+	</div>
+{/define}

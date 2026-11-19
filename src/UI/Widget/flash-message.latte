@@ -1,0 +1,24 @@
+{* Flash messages as Bootstrap alerts in the compostrap look, with the icon of their type. *}
+{parameters
+	array $flashes,
+	bool $dismissible = true,
+	bool $icon = true,
+	string|false $class = 'mt-2',
+}
+
+{var $icons = [
+	success: 'bi bi-check-circle',
+	danger: 'bi bi-exclamation-triangle',
+	warning: 'bi bi-exclamation-circle',
+	info: 'bi bi-info-circle',
+]}
+
+<div
+	n:foreach="$flashes as $flash"
+	class={[alert, "alert-$flash->type", $icon ? 'd-flex align-items-center gap-2', $dismissible ? 'alert-dismissible fade show', $class]}
+	role={in_array($flash->type, [danger, warning], true) ? alert : status}
+>
+	<i n:if="$icon" class={$icons[$flash->type] ?? $icons[info]} aria-hidden="true"></i>
+	<span>{_$flash->message}</span>
+	<button n:if="$dismissible" type="button" class="btn-close" data-bs-dismiss="alert" aria-label={_'Close'}></button>
+</div>

@@ -1,0 +1,58 @@
+{* Bootstrap modal in the compostrap look; blocks title, body and footer (left out when empty). *}
+{parameters
+	string $id,
+	?string $theme = null,
+	bool $confirm = false,
+	string|false|null $icon = null,
+	?string $size = null,
+	bool|string $fullscreen = false,
+	?bool $centered = null,
+	bool $scrollable = false,
+	bool|string $backdrop = 'static',
+}
+
+{var $labelId = $id . '-label'}
+{var $icon = $icon ?? match ($theme) {
+	'danger' => 'bi bi-exclamation-triangle',
+	'warning' => 'bi bi-exclamation-circle',
+	'success' => 'bi bi-check-circle',
+	'info' => 'bi bi-info-circle',
+	default => 'bi bi-question-circle',
+}}
+
+{define close}
+	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label={_'Close'}></button>
+{/define}
+
+<div class="modal fade" id={$id} tabindex="-1" aria-labelledby={$labelId} aria-hidden="true" data-bs-backdrop={$backdrop}>
+	<div class={[
+		modal-dialog,
+		$size ? "modal-$size",
+		$fullscreen === true ? modal-fullscreen : ($fullscreen ? "modal-fullscreen-$fullscreen-down"),
+		$centered ?? $confirm ? modal-dialog-centered,
+		$scrollable ? modal-dialog-scrollable,
+		$confirm ? modal-confirm,
+		$theme ? "theme-$theme",
+	]}>
+		<div class="modal-content">
+			<div n:if="$theme" class="modal-status"></div>
+
+			{if $confirm}
+				{include close}
+				<div class="modal-body">
+					<i n:if="$icon" class={[$icon, modal-confirm-icon]} aria-hidden="true"></i>
+					<h2 class="modal-title" id={$labelId}>{block title}{/block}</h2>
+					{block body}{/block}
+				</div>
+			{else}
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id={$labelId}>{include title}</h1>
+					{include close}
+				</div>
+				<div n:ifcontent class="modal-body">{include body}</div>
+			{/if}
+
+			<div n:ifcontent class="modal-footer">{block footer}{/block}</div>
+		</div>
+	</div>
+</div>

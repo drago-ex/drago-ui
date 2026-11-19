@@ -1,0 +1,92 @@
+{* Nette form in the compostrap look with its errors; block form, fields input, checkbox, checkboxList, radioList, password, submit. *}
+{parameters
+	string $name,
+	?string $class = null,
+	bool $grid = true,
+	?string $najaHistory = null,
+}
+
+<form n:name="$name" class={[$grid ? 'row g-3', $class]} data-naja-history={$najaHistory}>
+	<div n:if="$form->hasErrors()" class="col-12">
+		<ul class="alert alert-danger list-unstyled mb-0" role="alert">
+			<li n:foreach="$form->getErrors() as $error">{$error}</li>
+		</ul>
+	</div>
+
+	{block form}{/block}
+</form>
+
+{* text, email, number, …, select, textarea, range; adorn: a text or an icon (bi-…) inside the field, number: + and − buttons *}
+{define input, string $name, string $type = 'text', int $columns = 12, ?string $class = null, int $rows = 3, ?string $size = null,
+	?string $adorn = null, bool $adornEnd = false, bool $buttons = false}
+	{var $base = match ($type) { 'select' => 'form-select', 'range' => 'form-range', default => 'form-control' }}
+	{var $sized = $size && $type !== 'range' ? "$base-$size"}
+	<div class={["col-md-$columns", form-error]}>
+		{label $name, class: 'form-label fw-semibold' /}
+		{if $adorn}
+			<label class={[form-control, form-adorn, $adornEnd ? form-adorn-end, $size ? "form-control-$size"]}>
+				<span n:if="str_starts_with($adorn, 'bi-')" class="form-adorn-icon" aria-hidden="true"><i class="bi {$adorn}"></i></span>
+				<span n:else class="form-adorn-text" aria-hidden="true">{$adorn}</span>
+				{input $name, class: [form-ghost, $class]}
+			</label>
+		{elseif $buttons}
+			<div class={[number-input, $size ? "number-input-$size"]}>
+				<button type="button" class="number-input-btn" data-number-input="down" aria-label={_'Decrease'}></button>
+				{input $name, class: [form-control, $class]}
+				<button type="button" class="number-input-btn" data-number-input="up" aria-label={_'Increase'}></button>
+			</div>
+		{else}
+			{input $name, class: [$base, $sized, $class], rows: $type === 'textarea' ? $rows}
+		{/if}
+		{include description, name: $name}
+	</div>
+{/define}
+
+{define checkbox, string $name, int $columns = 12, ?string $class = null, bool $switch = false, bool $small = false}
+	<div class={["col-md-$columns", form-error]}>
+		<div class={[form-check, $switch ? form-switch, $small ? form-check-sm]}>
+			{input $name:, class: [form-check-input, $class], role: $switch ? switch}
+			{label $name:, class: form-check-label /}
+		</div>
+		{include description, name: $name}
+	</div>
+{/define}
+
+{* items of a CheckboxList or RadioList in a fieldset with the caption of the control as its legend *}
+{define checkboxList, string $name, int $columns = 12, bool $inline = false, bool $switch = false}
+	{var Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $control = field($name)}
+	<fieldset class={["col-md-$columns", form-error]}>
+		<legend n:if="$control->getCaption() !== null" class="form-label fw-semibold fs-6">{_$control->getCaption()}</legend>
+		<div n:foreach="$control->getItems() as $key => $text" class={[form-check, $inline ? form-check-inline, $switch ? form-switch]}>
+			{input $name:$key, class: form-check-input, role: $switch ? switch}
+			{label $name:$key, class: form-check-label /}
+		</div>
+		{include description, name: $name}
+	</fieldset>
+{/define}
+
+{define radioList, string $name, int $columns = 12, bool $inline = false}
+	{include checkboxList, name: $name, columns: $columns, inline: $inline}
+{/define}
+
+{* a password with a button that shows it (module password-toggle of compostrap) *}
+{define password, string $name, int $columns = 12, ?string $class = null}
+	<div class={["col-md-$columns", form-error]}>
+		{label $name, class: 'form-label fw-semibold' /}
+		<div class="password-toggle">
+			{input $name, class: [form-control, $class]}
+			<button type="button" class="password-toggle-btn" data-password-toggle aria-label={_'Show password'} aria-pressed="false"></button>
+		</div>
+		{include description, name: $name}
+	</div>
+{/define}
+
+{define submit, string $name, ?string $class = null}
+	{input $name, data-btn-submit: true, class: $class ?? 'btn btn-primary'}
+{/define}
+
+{* the description of a control: $form->addText(…)->setOption('description', '…') *}
+{define description, string $name}
+	{var $description = field($name)->getOption('description')}
+	<div n:if="$description" class="form-text">{_$description}</div>
+{/define}

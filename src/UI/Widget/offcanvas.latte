@@ -1,0 +1,34 @@
+{* Bootstrap offcanvas in the compostrap look; blocks title, header (e.g. tabs), body (left out when empty). *}
+{parameters
+	string $id,
+	string $placement = 'end',
+	string|false $size = '61rem',
+	?string $responsive = null,
+	bool $flush = false,
+	string|false $headerClass = 'bg-body-tertiary',
+	bool $scroll = false,
+	bool|string $backdrop = 'static',
+}
+
+{var $labelId = $id . '-label'}
+{var $sizeProperty = in_array($placement, ['top', 'bottom'], true) ? '--bs-offcanvas-height' : '--bs-offcanvas-width'}
+
+<div
+	class={[$responsive ? "offcanvas-$responsive" : offcanvas, "offcanvas-$placement", $flush ? offcanvas-flush]}
+	id={$id}
+	tabindex="-1"
+	aria-labelledby={$labelId}
+	style={[$sizeProperty => $size]}
+	data-bs-scroll={$scroll ?: null}
+	data-bs-backdrop={$backdrop}
+>
+	<div class={[offcanvas-header, $headerClass]}>
+		<h2 class="offcanvas-title h5" id={$labelId}>{block title}{/block}</h2>
+		{block header}{/block}
+		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#{$id}" aria-label={_'Close'}></button>
+	</div>
+
+	<div n:ifcontent class="offcanvas-body">
+		{block body}{/block}
+	</div>
+</div>

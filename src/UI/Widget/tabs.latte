@@ -1,0 +1,61 @@
+{* Bootstrap tabs in the compostrap look; tabs [key => label], a block per key with its pane, a block "<key>-label" replaces a label. *}
+{parameters
+	string $id,
+	array $tabs,
+	?string $active = null,
+	string $style = 'segmented',
+	bool|string $fill = false,
+	?string $label = null,
+	?string $only = null,
+	?string $class = null,
+	?string $navClass = null,
+	?string $contentClass = null,
+}
+
+{var $active = $active ?? array_key_first($tabs)}
+{var $segmented = $style === 'segmented'}
+
+<div n:tag-if="$class" class={$class}>
+	<ul
+		n:if="$only !== panes"
+		n:tag="$segmented ? div : ul"
+		class={[
+			$segmented ? 'btn-group btn-group-segmented' : "nav nav-$style",
+			$fill === true ? ($segmented ? w-100 : nav-fill),
+			$fill === justified ? nav-justified,
+			$navClass,
+		]}
+		role="tablist"
+		aria-label={$label?|translate}
+	>
+		<li n:foreach="$tabs as $key => $name" n:tag-if="!$segmented" class="nav-item" role="presentation">
+			<button
+				type="button"
+				class={[$segmented ? 'btn btn-secondary btn-sm' : nav-link, $key === $active ? active]}
+				id="{$id}-{$key}-tab"
+				role="tab"
+				data-bs-toggle={$style === tabs || $style === underline ? tab : pill}
+				data-bs-target="#{$id}-{$key}"
+				aria-controls="{$id}-{$key}"
+				aria-selected={$key === $active}
+			>
+				{ifset block "$key-label"}
+					{include block "$key-label"}{else}{_$name}
+				{/ifset}
+			</button>
+		</li>
+	</ul>
+
+	<div n:if="$only !== nav" class={[tab-content, $contentClass]}>
+		<div
+			n:foreach="$tabs as $key => $name"
+			class={[tab-pane, fade, $key === $active ? 'show active']}
+			id="{$id}-{$key}"
+			role="tabpanel"
+			aria-labelledby="{$id}-{$key}-tab"
+			tabindex="0"
+		>
+			{include block $key}
+		</div>
+	</div>
+</div>

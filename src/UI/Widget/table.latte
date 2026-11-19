@@ -1,0 +1,35 @@
+{* Bootstrap table in the compostrap look; blocks head, body and foot (left out when empty). *}
+{parameters
+	?string $id = null,
+	?string $caption = null,
+	bool|string $responsive = true,
+	bool $hover = true,
+	bool $striped = false,
+	bool|string $borders = true,
+	bool $small = false,
+	?string $theme = null,
+	?string $headTheme = null,
+	?string $class = null,
+}
+
+<div n:tag-if="$responsive" class={$responsive === true ? table-responsive : "table-responsive-$responsive"}>
+	<table
+		id={$id}
+		class={[
+			table,
+			align-middle,
+			$hover ? table-hover,
+			$striped ? table-striped,
+			$borders === true ? null : ($borders ? table-bordered : table-borderless),
+			$small ? table-sm,
+			$theme ? "table-$theme",
+			$caption ? caption-top,
+			$class,
+		]}
+	>
+		<caption n:if="$caption">{_$caption}</caption>
+		<thead n:ifcontent class={$headTheme ? "table-$headTheme"}>{block head}{/block}</thead>
+		<tbody>{block body}{/block}</tbody>
+		<tfoot n:ifcontent>{block foot}{/block}</tfoot>
+	</table>
+</div>
