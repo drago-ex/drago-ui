@@ -1,0 +1,3 @@
+latte:
+	extensions:
+		- Dragon\UI\Latte\WidgetLatteExtension
