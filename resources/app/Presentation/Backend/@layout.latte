@@ -78,6 +78,19 @@
 
 					<div class="ms-auto d-flex align-items-center gap-1">
 
+						{* search: opens the search dialog (.modal-search of the module dialogs), also by Ctrl+K *}
+						{var $searchAttrs = [
+							type: button,
+							class: navbar-icon,
+							aria-label: ('Search'|translate),
+							data-bs-toggle: modal,
+							data-bs-target: '#search',
+						]}
+						<button n:attr="$searchAttrs">
+							<i class="bi bi-search" aria-hidden="true"></i>
+							<span class="navbar-icon-text d-none d-lg-inline">{_'Search'}</span>
+						</button>
+
 						{* notifications: redrawn after every AJAX request (BackendPresenter) *}
 						<div n:snippet="notifications" class="d-flex">
 							{include notifications, notifications: $notifications}
@@ -116,6 +129,9 @@
 			</div>
 		</div>
 	</div>
+
+	{* search dialog: out of the sticky navbar, whose stacking would put it under its backdrop *}
+	{control search}
 
 	{* toasts of the flash messages, appended after an AJAX request *}
 	{control toasts}

@@ -5,6 +5,8 @@ namespace App\Presentation\Backend;
 use App\Presentation\Backend\Accessory\Breadcrumb\BreadcrumbControl;
 use App\Presentation\Backend\Accessory\Breadcrumb\BreadcrumbControlFactory;
 use App\Presentation\Backend\Accessory\Notification\Notifications;
+use App\Presentation\Backend\Accessory\Search\SearchControl;
+use App\Presentation\Backend\Accessory\Search\SearchControlFactory;
 use App\Presentation\Backend\Accessory\Sidebar\SidebarControl;
 use App\Presentation\Backend\Accessory\Sidebar\SidebarControlFactory;
 use App\Presentation\Backend\Accessory\Toast\ToastControl;
@@ -14,8 +16,8 @@ use Nette\DI\Attributes\Inject;
 
 
 /**
- * The base of the presenters of the administration: the sidebar, the breadcrumb, the notifications and the toasts of
- * the layout. A page deeper than its menu item adds its steps, e.g. $this['breadcrumb']->add('Edit'); a flash message
+ * The base of the presenters of the administration: the sidebar, the breadcrumb, the search, the notifications and the
+ * toasts of the layout. A page deeper than its menu item adds its steps, e.g. $this['breadcrumb']->add('Edit'); a flash message
  * of the presenter or of a component is a toast, also after an AJAX request, without redrawControl().
  * @property-read BackendTemplate $template
  */
@@ -32,6 +34,9 @@ class BackendPresenter extends BasePresenter
 
 	#[Inject]
 	public ToastControlFactory $toastFactory;
+
+	#[Inject]
+	public SearchControlFactory $searchFactory;
 
 
 	protected function beforeRender(): void
@@ -70,5 +75,11 @@ class BackendPresenter extends BasePresenter
 	protected function createComponentToasts(): ToastControl
 	{
 		return $this->toastFactory->create();
+	}
+
+
+	protected function createComponentSearch(): SearchControl
+	{
+		return $this->searchFactory->create();
 	}
 }

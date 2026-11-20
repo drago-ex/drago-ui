@@ -16,6 +16,7 @@ search:
 			- App\Presentation\Backend\Accessory\Menu\MenuProvider
 			- App\Presentation\Backend\Accessory\Notification\NotificationProvider
 			- App\Presentation\Backend\Accessory\Dashboard\DashboardProvider
+			- App\Presentation\Backend\Accessory\Search\SearchProvider
 
 
 services:
@@ -40,5 +41,10 @@ services:
 		providers: typed(App\Presentation\Backend\Accessory\Dashboard\DashboardProvider)
 	)
 
-	# whether the user may open a link of the menu, of a notification or of the dashboard
+	# the search of the navbar: the pages of the menu and every SearchProvider
+	- App\Presentation\Backend\Accessory\Search\Search(
+		providers: typed(App\Presentation\Backend\Accessory\Search\SearchProvider)
+	)
+
+	# whether the user may open a link of the menu, of a notification, of the dashboard or of a search result
 	- App\Presentation\Backend\Accessory\Access\Access
