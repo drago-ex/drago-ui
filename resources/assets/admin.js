@@ -5,6 +5,9 @@ import { registerNajaExtensions } from './core/base.js';
 import { Sidebar, SidebarMenu, ThemeSwitcher } from 'compostrap';
 import { MenuEditor } from './core/menu-editor.js';
 
+// drago-ex/application: shows the toasts of the flash messages, also the ones appended after an AJAX request
+import { ToastHandler } from 'drago-application';
+
 // compostrap: the charts of the dashboard (needs chart.js)
 import { Charts } from 'compostrap/chart';
 
@@ -30,5 +33,5 @@ naja.snippetHandler.addEventListener('afterUpdate', (event) => {
 });
 
 registerNajaExtensions(
-	// naja extensions
+	ToastHandler,
 );

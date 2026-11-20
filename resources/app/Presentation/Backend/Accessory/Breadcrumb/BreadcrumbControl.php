@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Backend\Accessory\Breadcrumb;
 
+use App\Presentation\Backend\Accessory\BaseControl;
 use App\Presentation\Backend\Accessory\Menu\Menu;
-use App\Presentation\Backend\Accessory\Menu\MenuControl;
 use App\Presentation\Backend\Accessory\Menu\MenuNode;
 
 
@@ -18,7 +18,7 @@ use App\Presentation\Backend\Accessory\Menu\MenuNode;
  * The last step is the current page, without a link.
  * @property-read BreadcrumbControlTemplate $template
  */
-class BreadcrumbControl extends MenuControl
+class BreadcrumbControl extends BaseControl
 {
 	/** the first step, the dashboard */
 	public const string Home = 'Backend:Admin:default';

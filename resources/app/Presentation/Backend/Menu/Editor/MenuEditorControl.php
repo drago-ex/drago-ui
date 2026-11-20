@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Backend\Menu\Editor;
 
+use App\Presentation\Backend\Accessory\BaseControl;
 use App\Presentation\Backend\Accessory\Menu\Menu;
-use App\Presentation\Backend\Accessory\Menu\MenuControl;
 use App\Presentation\Backend\Accessory\Menu\Storage\MenuLayout;
 use App\Presentation\Backend\Accessory\Menu\Storage\MenuLayoutException;
 use Nette\Application\Attributes\Requires;
@@ -20,7 +20,7 @@ use function is_string;
  * After it the editor is redrawn and onChange is called, e.g. for a flash message and the sidebar of the page.
  * @property-read MenuEditorControlTemplate $template
  */
-class MenuEditorControl extends MenuControl
+class MenuEditorControl extends BaseControl
 {
 	/** @var array<callable(string $message): void> */
 	public array $onChange = [];

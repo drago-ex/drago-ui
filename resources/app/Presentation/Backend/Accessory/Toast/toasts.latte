@@ -1,0 +1,30 @@
+{* Toasts of the flash messages (toast-status of compostrap); shown and removed by ToastHandler of drago-ex/application. *}
+{templateType App\Presentation\Backend\Accessory\Toast\ToastControlTemplate}
+
+{* container: appended by Naja, so the toasts still shown stay *}
+<div n:snippet="toasts" class="toast-container position-fixed bottom-0 end-0 p-3" data-naja-snippet-append>
+	{foreach $toasts as $toast}
+
+		{* toast: a warning and an error stay until closed and are announced at once *}
+		{var $stays = $toast->stays()}
+		{var $toastAttrs = [
+			class: [toast, toast-status, "theme-$toast->theme"],
+			role: $stays ? alert : status,
+			aria-live: $stays ? assertive : polite,
+			aria-atomic: true,
+			data-bs-autohide: !$stays,
+			data-bs-delay: 5000,
+		]}
+		<div n:attr="$toastAttrs">
+			<i class="bi {$toast->icon} toast-status-icon" aria-hidden="true"></i>
+			<div class="toast-status-body">
+
+				{* message: a text is translated, HTML (Html::el) printed as it is *}
+				<strong class="toast-status-title">
+					{if $toast->message instanceof Nette\HtmlStringable}{$toast->message}{else}{_$toast->message}{/if}
+				</strong>
+			</div>
+			<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label={_'Close'}></button>
+		</div>
+	{/foreach}
+</div>

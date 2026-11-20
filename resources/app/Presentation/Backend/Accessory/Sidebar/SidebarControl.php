@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Backend\Accessory\Sidebar;
 
+use App\Presentation\Backend\Accessory\BaseControl;
 use App\Presentation\Backend\Accessory\Menu\Menu;
-use App\Presentation\Backend\Accessory\Menu\MenuControl;
 use App\Presentation\Backend\Accessory\Menu\MenuNode;
 
 
@@ -13,7 +13,7 @@ use App\Presentation\Backend\Accessory\Menu\MenuNode;
  * their scripts; the whole menu is the snippet `menu` (after the menu editor saves).
  * @property-read SidebarControlTemplate $template
  */
-class SidebarControl extends MenuControl
+class SidebarControl extends BaseControl
 {
 	public function __construct(
 		private readonly Menu $menu,

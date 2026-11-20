@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace App\Presentation\Backend\Accessory\Menu;
+namespace App\Presentation\Backend\Accessory;
 
 use Nette\Application\UI\Control;
 use Nette\Application\UI\Template;
@@ -9,10 +9,11 @@ use Nette\Localization\Translator;
 
 
 /**
- * The base of the sidebar, the breadcrumb and the menu editor: their templates translate with the translator of the
- * presenter (TranslatorAdapter of drago-ex/translator gives it only to the template of the presenter).
+ * The base of the components of the administration (sidebar, breadcrumb, toasts, menu editor): their templates
+ * translate with the translator of the presenter (TranslatorAdapter of drago-ex/translator gives it only to the
+ * template of the presenter).
  */
-abstract class MenuControl extends Control
+abstract class BaseControl extends Control
 {
 	protected function createTemplate(?string $class = null): Template
 	{

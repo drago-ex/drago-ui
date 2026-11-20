@@ -1,6 +1,5 @@
 {* Layout of the administration: sidebar with the menu of the packages, navbar with the breadcrumb, content. *}
 {templateType App\Presentation\Backend\BackendTemplate}
-{varType Drago\Application\UI\Flashes[] $flashes}
 {varType Nette\Security\User $user}
 {import '../Accessory/Widget/@lang-switch.latte'}
 
@@ -105,12 +104,8 @@
 
 			<div class="container-fluid">
 
-				{* content with the flash messages *}
+				{* content *}
 				<main>
-					{snippet message}
-						{include '../Accessory/Widget/@flash-message.latte', flashes: $flashes}
-					{/snippet}
-
 					{include content}
 				</main>
 
@@ -121,6 +116,9 @@
 			</div>
 		</div>
 	</div>
+
+	{* toasts of the flash messages, appended after an AJAX request *}
+	{control toasts}
 </body>
 </html>
 

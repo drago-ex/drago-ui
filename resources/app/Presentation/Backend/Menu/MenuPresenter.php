@@ -24,7 +24,6 @@ final class MenuPresenter extends BackendPresenter
 		$editor = $this->menuEditorFactory->create();
 		$editor->onChange[] = function (string $message): void {
 			$this->flashMessage($message, 'success');
-			$this->redrawControl('message');
 			$this['sidebar']->redrawControl('menu');
 		};
 
