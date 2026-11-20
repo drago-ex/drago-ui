@@ -1,0 +1,17 @@
+# The menu editor; in the bare administration everyone may open it like the dashboard, project-auth leaves it
+# to the administrator.
+parameters:
+	# descriptions for the permissions page of drago-ex/project-permission
+	permissionLabels:
+		Backend:Menu:
+			default: Menu
+			save: Save the order of the menu
+
+
+security:
+	resources:
+		Backend:Menu:
+
+	rules:
+		allow:
+			- [guest, Backend:Menu]

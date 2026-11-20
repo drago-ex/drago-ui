@@ -1,0 +1,8 @@
+# The sample pages of DemoMenu; everyone may open them like the dashboard of the bare administration.
+security:
+	resources:
+		Backend:Demo:
+
+	rules:
+		allow:
+			- [guest, Backend:Demo]

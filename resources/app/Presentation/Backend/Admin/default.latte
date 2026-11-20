@@ -1,0 +1,21 @@
+{templateType App\Presentation\Backend\Admin\AdminTemplate}
+
+{block content}
+
+	{* welcome: as the dashboard of the demo of compostrap, the tiles of the packages come here *}
+	<div class="content-box mb-3">
+		<header class="mb-4 pb-2 border-bottom">
+			<h1 n:block="title" class="h5 mb-1">{_'Dashboard'}</h1>
+			<p class="small text-body-secondary mb-0">
+				{_'Welcome back. This is what happens in your administration.'}
+			</p>
+		</header>
+
+		{* empty: no package has its numbers here yet *}
+		<div class="empty">
+			<span class="empty-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+			<p class="empty-title">{_'No numbers yet'}</p>
+			<p class="empty-subtitle">{_'The packages add their tiles and charts to the dashboard.'}</p>
+		</div>
+	</div>
+{/block}

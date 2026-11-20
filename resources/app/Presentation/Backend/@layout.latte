@@ -1,0 +1,213 @@
+{* Layout of the administration: sidebar with the menu of the packages, navbar with the breadcrumb, content. *}
+{templateType App\Presentation\Backend\BackendTemplate}
+{varType Drago\Application\UI\Flashes[] $flashes}
+{varType Nette\Security\User $user}
+{import '../Accessory/Widget/@lang-switch.latte'}
+
+<!doctype html>
+<html lang={$lang}>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="text-scale" content="scale">
+	<meta name="robots" content="noindex, nofollow">
+	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
+	<title>{ifset title}{include title|stripHtml|firstUpper} &bull; {/ifset}Backend</title>
+
+	{* theme and compact sidebar before the page is drawn: nothing flashes or jumps *}
+	<script>
+		try {
+			let theme = localStorage.getItem('bootstrap-theme') || 'auto';
+			if (theme === 'auto') {
+				theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			if (theme === 'light' || theme === 'dark') {
+				document.documentElement.setAttribute('data-bs-theme', theme);
+			}
+			if (localStorage.getItem('sidebar-compact') === '1') {
+				document.documentElement.classList.add('sidebar-compact');
+			}
+		} catch (e) {
+		}
+	</script>
+
+	{asset 'admin.js'}
+</head>
+
+<body>
+	<div class="d-flex wrapper">
+
+		{* sidebar: brand and the menu of the packages *}
+		<nav class="sidebar" id="navigation">
+			<div class="sidebar-menu">
+				<div class="sidebar-menu-fixed">
+					{include brand, class: 'sidebar-brand sidebar-brand-page', size: 28}
+					<div class="scrollbar scrollbar-use-navbar">
+						{control sidebar}
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<div class="layout-content">
+
+			{* navbar over the content *}
+			<header class="navbar navbar-expand-md navbar-content sticky-top">
+				<div class="container-fluid">
+
+					{* brand on phones and tablets, where the sidebar is hidden *}
+					{include brand, class: navbar-brand-mobile, size: 26}
+
+					<div class="collapse navbar-collapse">
+
+						{* compact sidebar with the icons only (from md up), remembered in the browser *}
+						{var $compactAttrs = [
+							type: button,
+							class: 'navbar-icon me-2',
+							aria-label: ('Compact menu'|translate),
+							aria-pressed: false,
+							data-sidebar-compact: true,
+							data-tooltip: bottom,
+						]}
+						<button n:attr="$compactAttrs">
+							<i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+						</button>
+
+						{* breadcrumb: the steps of the menu to the current page *}
+						{control breadcrumb}
+					</div>
+
+					<div class="ms-auto d-flex align-items-center gap-1">
+
+						{* notifications: redrawn after every AJAX request (BackendPresenter) *}
+						<div n:snippet="notifications" class="d-flex">
+							{include notifications, notifications: $notifications}
+						</div>
+
+						{include language, lang: $lang}
+						{include user, user: $user}
+
+						{* sidebar toggle below md *}
+						{var $toggleAttrs = [
+							type: button,
+							class: 'navbar-toggler btn btn-link border-0 ms-1',
+							id: sidebar,
+							aria-label: ('Toggle navigation'|translate),
+							aria-controls: navigation,
+							aria-expanded: false,
+						]}
+						<button n:attr="$toggleAttrs">
+							<span class="navbar-toggler-icon"></span>
+						</button>
+					</div>
+				</div>
+			</header>
+
+			<div class="container-fluid">
+
+				{* content with the flash messages *}
+				<main>
+					{snippet message}
+						{include '../Accessory/Widget/@flash-message.latte', flashes: $flashes}
+					{/snippet}
+
+					{include content}
+				</main>
+
+				{* footer *}
+				<footer class="text-end mt-3 mb-3">
+					<p class="text-muted">Vite + Nette - ready to code!</p>
+				</footer>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
+
+{* notifications: a pulsing dot when something waits, the numbers in the dropdown; hidden when nothing waits *}
+{define notifications, array $notifications}
+	<div n:if="$notifications" class="dropdown">
+		{var $bellAttrs = [
+			type: button,
+			class: navbar-icon,
+			aria-expanded: false,
+			aria-label: ('Notifications'|translate),
+			data-bs-toggle: dropdown,
+		]}
+		<button n:attr="$bellAttrs">
+			<i class="bi bi-bell" aria-hidden="true"></i>
+			<span class="status-dot status-dot-pulse theme-danger"></span>
+			<span class="navbar-icon-text d-none d-lg-inline">{_'Notifications'}</span>
+		</button>
+
+		{* what waits: its label and its number *}
+		<ul class="dropdown-menu dropdown-menu-end">
+			<li>
+				<h6 class="dropdown-header">{_'Waiting for you'}</h6>
+			</li>
+			<li n:foreach="$notifications as $notification">
+				<a n:href="$notification->destination->link" class="dropdown-item d-flex align-items-center gap-3">
+					<span class="me-auto">{_$notification->label}</span>
+					<span class="badge badge-subtle theme-primary">{$notification->count}</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+{/define}
+
+{* language: an icon with the code of the current one, the languages in the dropdown, the current one checked *}
+{define language, string $lang}
+	<div class="dropdown">
+		<button type="button" class="navbar-icon" data-bs-toggle="dropdown" aria-expanded="false">
+			<i class="bi bi-translate" aria-hidden="true"></i><span class="visually-hidden">{_'Language'}: </span><span class="navbar-icon-text">{$lang|upper}</span>
+		</button>
+		<ul class="dropdown-menu dropdown-menu-end">
+			<li>
+				<h6 class="dropdown-header">{_'Language'}</h6>
+			</li>
+			{include lang-switch-item, lang: cs, name: 'Čeština', current: $lang}
+			{include lang-switch-item, lang: en, name: English, current: $lang}
+		</ul>
+	</div>
+{/define}
+
+{* user: avatar, name and role; the theme in the dropdown, which stays open while it is changed *}
+{define user, Nette\Security\User $user}
+	{var $name = $user->getIdentity()?->username ?? ('Guest'|translate)}
+	<div class="dropdown ms-1">
+		{var $userAttrs = [
+			type: button,
+			class: navbar-user,
+			aria-expanded: false,
+			data-bs-toggle: dropdown,
+			data-bs-auto-close: outside,
+		]}
+		<button n:attr="$userAttrs">
+			<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
+			<span class="d-none d-lg-block">
+				<span class="navbar-user-name">{$name}</span>
+				<span class="navbar-user-role">{_implode(', ', $user->getRoles())|firstUpper}</span>
+			</span>
+		</button>
+
+		{* theme: light, dark or the one of the system, one click *}
+		<ul class="dropdown-menu dropdown-menu-end">
+			<li class="dropdown-theme">
+				<span class="dropdown-theme-label">{_'Theme'}</span>
+				<div class="btn-group btn-group-segmented" role="group" aria-label={_'Theme'}>
+					<button type="button" class="btn btn-sm" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i>{_'Light'}</button>
+					<button type="button" class="btn btn-sm" data-theme-value="dark"><i class="bi bi-moon" aria-hidden="true"></i>{_'Dark'}</button>
+					<button type="button" class="btn btn-sm" data-theme-value="auto"><i class="bi bi-display" aria-hidden="true"></i>{_'Auto'}</button>
+				</div>
+			</li>
+		</ul>
+	</div>
+{/define}
+
+{* brand: logo and name, a link to the dashboard *}
+{define brand, string $class, int $size}
+	<a n:href=":Backend:Admin:default" class={$class}>
+		<img src="{$basePath}/favicon.svg" width={$size} height={$size} alt="">
+		<span>Backend</span>
+	</a>
+{/define}

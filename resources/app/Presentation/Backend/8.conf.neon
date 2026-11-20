@@ -1,0 +1,38 @@
+parameters:
+	backend:
+		menu:
+			# sections of the sidebar in their order (key => label); a package adds its own the same way, the configs
+			# are merged, and a section nobody lists comes last
+			sections:
+				content: Content
+				system: System
+
+
+# the MenuProviders and NotificationProviders of the packages: a package only writes its class, the search registers it
+search:
+	menu:
+		in: %appDir%
+		implements:
+			- App\Presentation\Backend\Accessory\Menu\MenuProvider
+			- App\Presentation\Backend\Accessory\Notification\NotificationProvider
+
+
+services:
+
+	router: {setup: {add(@router.backend)}}
+	router.backend: {factory: App\Presentation\Backend\BackendRouter::create, autowired: no}
+
+	# the sidebar, the breadcrumb and the editor: every MenuProvider, the order of the administrator in local/
+	- App\Presentation\Backend\Accessory\Menu\Menu(
+		providers: typed(App\Presentation\Backend\Accessory\Menu\MenuProvider)
+		sectionLabels: %backend.menu.sections%
+	)
+	- App\Presentation\Backend\Accessory\Menu\Storage\FileMenuStorage(%appDir%/../local/menu.json)
+
+	# the bell in the navbar and the numbers of the menu: every NotificationProvider
+	- App\Presentation\Backend\Accessory\Notification\Notifications(
+		providers: typed(App\Presentation\Backend\Accessory\Notification\NotificationProvider)
+	)
+
+	# whether the user may open a link of the menu or of a notification
+	- App\Presentation\Backend\Accessory\Access\Access
