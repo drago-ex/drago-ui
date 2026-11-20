@@ -1,0 +1,21 @@
+{* Field input of the form widget: text, email, number, …, select, textarea, range. *}
+
+{* input: the class by the type, text by default *}
+{define input,
+	string $name,
+	string $type = 'text',
+	int $columns = 12,
+	?string $class = null,
+	int $rows = 3,
+}
+	{var $base = match ($type) {
+		'select' => 'form-select',
+		'range' => 'form-range',
+		default => 'form-control',
+	}}
+
+	<div class={["col-md-$columns", form-error]}>
+		{label $name, class: 'form-label fw-semibold' /}
+		{input $name, class: [$base, $class], rows: $type === 'textarea' ? $rows}
+	</div>
+{/define}

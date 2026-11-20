@@ -1,7 +1,7 @@
 {
 	"name": "drago-ex/drago-ui",
 	"description": "Ready-made Latte widgets and components based on Bootstrap.",
-	"type": "library",
+	"type": "drago-tools-resource",
 	"license": "MIT",
 	"authors": [
 		{
@@ -26,6 +26,15 @@
 	"autoload": {
 		"psr-4": {
 			"Drago\\": "src"
+		}
+	},
+	"extra": {
+		"drago-tools": {
+			"install": {
+				"copy": {
+					"src/UI/Widget": "app/Presentation/Accessory/Widget"
+				}
+			}
 		}
 	},
 	"scripts": {

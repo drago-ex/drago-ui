@@ -1,58 +1,76 @@
-{* Bootstrap modal in the compostrap look; blocks title, body and footer (left out when empty). *}
+{* Bootstrap modal; blocks title, body and footer. *}
 {parameters
 	string $id,
 	?string $theme = null,
 	bool $confirm = false,
-	string|false|null $icon = null,
-	?string $size = null,
-	bool|string $fullscreen = false,
-	?bool $centered = null,
-	bool $scrollable = false,
-	bool|string $backdrop = 'static',
+	?string $icon = null,
 }
 
-{var $labelId = $id . '-label'}
-{var $icon = $icon ?? match ($theme) {
-	'danger' => 'bi bi-exclamation-triangle',
-	'warning' => 'bi bi-exclamation-circle',
-	'success' => 'bi bi-check-circle',
-	'info' => 'bi bi-info-circle',
-	default => 'bi bi-question-circle',
-}}
-
+{* close button, in the header or in the corner of a confirm *}
 {define close}
 	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label={_'Close'}></button>
 {/define}
 
-<div class="modal fade" id={$id} tabindex="-1" aria-labelledby={$labelId} aria-hidden="true" data-bs-backdrop={$backdrop}>
-	<div class={[
-		modal-dialog,
-		$size ? "modal-$size",
-		$fullscreen === true ? modal-fullscreen : ($fullscreen ? "modal-fullscreen-$fullscreen-down"),
-		$centered ?? $confirm ? modal-dialog-centered,
-		$scrollable ? modal-dialog-scrollable,
-		$confirm ? modal-confirm,
-		$theme ? "theme-$theme",
-	]}>
+{* modal: the title labels it *}
+{var $labelId = $id . '-label'}
+{var $modalAttrs = [
+	class: 'modal fade',
+	id: $id,
+	tabindex: -1,
+	aria-labelledby: $labelId,
+	aria-hidden: true,
+	data-bs-backdrop: static,
+]}
+<div n:attr="$modalAttrs">
+
+	{* dialog: a confirm is narrow and centered, theme colors it *}
+	{var $dialogClass = [modal-dialog, $confirm ? 'modal-dialog-centered modal-confirm', $theme ? "theme-$theme"]}
+	<div class={$dialogClass}>
 		<div class="modal-content">
+
+			{* status bar in the color of the theme *}
 			<div n:if="$theme" class="modal-status"></div>
 
 			{if $confirm}
+
+				{* confirm: icon, title and text in the body *}
+				{var $icon = $icon ?? match ($theme) {
+					'danger' => 'bi bi-exclamation-triangle',
+					'warning' => 'bi bi-exclamation-circle',
+					'success' => 'bi bi-check-circle',
+					'info' => 'bi bi-info-circle',
+					default => 'bi bi-question-circle',
+				}}
+
 				{include close}
 				<div class="modal-body">
-					<i n:if="$icon" class={[$icon, modal-confirm-icon]} aria-hidden="true"></i>
-					<h2 class="modal-title" id={$labelId}>{block title}{/block}</h2>
+					<i class={[$icon, modal-confirm-icon]} aria-hidden="true"></i>
+					<h2 class="modal-title" id={$labelId}>
+						{block title}{/block}
+					</h2>
 					{block body}{/block}
 				</div>
+
 			{else}
+
+				{* header: title and close *}
 				<div class="modal-header">
-					<h1 class="modal-title fs-5" id={$labelId}>{include title}</h1>
+					<h1 class="modal-title fs-5" id={$labelId}>
+						{include title}
+					</h1>
 					{include close}
 				</div>
-				<div n:ifcontent class="modal-body">{include body}</div>
+
+				{* body: no empty padding *}
+				<div n:ifcontent class="modal-body">
+					{include body}
+				</div>
 			{/if}
 
-			<div n:ifcontent class="modal-footer">{block footer}{/block}</div>
+			{* footer: no empty bar with a border *}
+			<div n:ifcontent class="modal-footer">
+				{block footer}{/block}
+			</div>
 		</div>
 	</div>
 </div>

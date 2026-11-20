@@ -10,69 +10,42 @@ require __DIR__ . '/../bootstrap.php';
 
 
 test('A dropdown has its button and items', function () {
-	$dom = render('{embed widget(dropdown), name: Actions, icon: "bi bi-gear", align: end, autoClose: outside, class: ms-1}
+	$dom = render('{embed widget(dropdown), name: Actions, icon: "bi bi-gear", align: end}
 		{block menu}
-			{include header, name: Menu}
-			{include item, name: Edit, link: "edit", icon: "bi bi-pencil", active: true}
+			{include item, name: Edit, link: "edit"}
 			{include divider}
-			{include item, name: Delete, link: "delete!", class: text-danger, disabled: true, blank: true}
+			{include item, name: Delete, link: "delete!"}
 		{/block}
 	{/embed}');
 
-	Assert::true(
-		$dom->has('div.dropdown.ms-1 > button.btn.btn-secondary.dropdown-toggle[data-bs-toggle=dropdown][data-bs-auto-close=outside]'),
-	);
+	Assert::true($dom->has('div.dropdown > button.btn.btn-secondary.dropdown-toggle[data-bs-toggle=dropdown][aria-expanded=false]'));
 	Assert::true($dom->has('button i.bi-gear'));
 	Assert::contains('[Actions]', (string) $dom->find('button')[0]);
-	Assert::true($dom->has('ul.dropdown-menu.dropdown-menu-end h6.dropdown-header'));
-	Assert::true($dom->has('a.dropdown-item.active[href="/edit"][aria-current=page] i.bi-pencil'));
+	Assert::true($dom->has('ul.dropdown-menu.dropdown-menu-end a.dropdown-item[href="/edit"]'));
 	Assert::true($dom->has('hr.dropdown-divider'));
-	Assert::true($dom->has('a.dropdown-item.disabled.text-danger[aria-disabled=true][target=_blank][rel=noopener]'));
-});
-
-
-test('A split dropdown has its action and a hidden name of its toggle', function () {
-	$dom = render('{embed widget(dropdown), name: More, split: true, direction: dropup}<button n:block="action" class="btn">Save</button>{block menu}{/block}{/embed}');
-
-	Assert::true($dom->has('div.btn-group.dropup > button.btn + button.dropdown-toggle-split span.visually-hidden'));
-	Assert::false($dom->has('div.dropdown'));
-});
-
-
-test('A button of its own replaces the name and the icon', function () {
-	$dom = render('{embed widget(dropdown), buttonClass: navbar-user}{block button}<span class="avatar">ZP</span>{/block}{block menu}{/block}{/embed}');
-	Assert::true($dom->has('button.navbar-user[class=navbar-user] span.avatar'));
+	Assert::same('[Delete]', (string) $dom->find('a[href="/delete!"]')[0]);
 });
 
 
 test('Tabs are a segmented group with a pane per key', function () {
-	$dom = render('{embed widget(tabs), id: product, tabs: [form: Product, variants: Variants], label: Sections}
-		{block variants-label}Variants (3){/block}
+	$dom = render('{embed widget(tabs), id: product, tabs: [form: Product, variants: Variants]}
 		<p n:block="form">Form</p>
 		{block variants}List{/block}
 	{/embed}');
 
-	Assert::true($dom->has('div.btn-group.btn-group-segmented[role=tablist][aria-label="[Sections]"]'));
+	Assert::true($dom->has('div.btn-group.btn-group-segmented[role=tablist]'));
 	Assert::true($dom->has('button#product-form-tab.btn.active[data-bs-toggle=pill][data-bs-target="#product-form"][aria-selected=true]'));
-	Assert::same('Variants (3)', trim((string) $dom->find('#product-variants-tab')[0]));
+	Assert::same('[Variants]', trim((string) $dom->find('#product-variants-tab')[0]));
 	Assert::true($dom->has('div#product-form.tab-pane.fade.show.active[aria-labelledby=product-form-tab] p'));
 	Assert::true($dom->has('div#product-variants.tab-pane:not(.active)'));
 });
 
 
-test('Tabs have their style, fill, active tab and parts', function () {
-	$dom = render('{embed widget(tabs), id: t, tabs: [a: A, b: B], style: tabs, fill: true, active: b}{block a}a{/block}{block b}b{/block}{/embed}');
-	Assert::true($dom->has('ul.nav.nav-tabs.nav-fill > li.nav-item > button.nav-link[data-bs-toggle=tab]'));
-	Assert::true($dom->has('#t-b-tab.active'));
+test('Tabs have their active tab', function () {
+	$dom = render('{embed widget(tabs), id: t, tabs: [a: A, b: B], active: b}{block a}a{/block}{block b}b{/block}{/embed}');
+	Assert::true($dom->has('#t-b-tab.active[aria-selected=true]'));
 	Assert::true($dom->has('#t-b.show.active'));
-
-	$dom = render('{embed widget(tabs), id: t, tabs: [a: A], only: nav}{/embed}');
-	Assert::true($dom->has('[role=tablist]'));
-	Assert::false($dom->has('.tab-content'));
-
-	$dom = render('{embed widget(tabs), id: t, tabs: [a: A], only: panes}{block a}a{/block}{/embed}');
-	Assert::false($dom->has('[role=tablist]'));
-	Assert::true($dom->has('.tab-content #t-a'));
+	Assert::false($dom->has('#t-a.active'));
 });
 
 

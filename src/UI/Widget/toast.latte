@@ -1,13 +1,9 @@
-{* Flash messages as toasts in the compostrap look (toast-status), shown and removed by the toast script. *}
+{* Flash messages as toasts (toast-status), shown and removed by toast.js. *}
 {parameters
 	array $flashes,
-	string $position = 'bottom-end',
-	int $delay = 3000,
-	bool $autohide = true,
-	string $label = 'Notifications',
-	?string $class = null,
 }
 
+{* icon by the type of the message *}
 {var $icons = [
 	success: 'bi bi-check-circle',
 	danger: 'bi bi-exclamation-octagon',
@@ -15,32 +11,29 @@
 	info: 'bi bi-info-circle',
 ]}
 
-{var $positions = [
-	top-start: 'top-0 start-0',
-	top-center: 'top-0 start-50 translate-middle-x',
-	top-end: 'top-0 end-0',
-	middle-start: 'top-50 start-0 translate-middle-y',
-	middle-center: 'top-50 start-50 translate-middle',
-	middle-end: 'top-50 end-0 translate-middle-y',
-	bottom-start: 'bottom-0 start-0',
-	bottom-center: 'bottom-0 start-50 translate-middle-x',
-	bottom-end: 'bottom-0 end-0',
-]}
+{* container: fixed at the bottom right *}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" role="region" aria-label={_'Notifications'}>
 
-<div class={[toast-container, position-fixed, p-3, $positions[$position], $class]} role="region" aria-label={_$label}>
-	<div
-		n:foreach="$flashes as $flash"
-		class={[toast, toast-status, "theme-$flash->type"]}
-		role={$flash->type === danger ? alert : status}
-		aria-live={$flash->type === danger ? assertive : polite}
-		aria-atomic="true"
-		data-bs-delay={$delay}
-		data-bs-autohide={$autohide}
-	>
-		<i class={[$icons[$flash->type] ?? $icons[info], toast-status-icon]} aria-hidden="true"></i>
-		<div class="toast-status-body">
-			<strong class="toast-status-title">{_$flash->message}</strong>
+	{foreach $flashes as $flash}
+
+		{* toast: danger is announced at once *}
+		{var $danger = $flash->type === danger}
+		{var $toastAttrs = [
+			class: [toast, toast-status, "theme-$flash->type"],
+			role: $danger ? alert : status,
+			aria-live: $danger ? assertive : polite,
+			aria-atomic: true,
+			data-bs-delay: 3000,
+			data-bs-autohide: true,
+		]}
+		<div n:attr="$toastAttrs">
+			<i class={[$icons[$flash->type] ?? $icons[info], toast-status-icon]} aria-hidden="true"></i>
+			<div class="toast-status-body">
+				<strong class="toast-status-title">
+					{_$flash->message}
+				</strong>
+			</div>
+			<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label={_'Close'}></button>
 		</div>
-		<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label={_'Close'}></button>
-	</div>
+	{/foreach}
 </div>

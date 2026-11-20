@@ -1,0 +1,4 @@
+# widget('name') returns <name>.latte of this folder, the widgets are the own copy of the project
+latte:
+	extensions:
+		- Drago\UI\Latte\WidgetLatteExtension(%appDir%/Presentation/Accessory/Widget)

@@ -1,3 +1,0 @@
-latte:
-	extensions:
-		- Drago\UI\Latte\WidgetLatteExtension

@@ -1,6 +1,10 @@
-{* Button that closes a modal, offcanvas, alert or toast: {import widget('dismiss-button')}, then {include dismiss-button, type: modal}; target: an element outside of which it stands. *}
-{define dismiss-button, string $type, string $label = 'Close', string $class = 'btn btn-secondary', ?string $icon = null, ?string $target = null}
-	<button type="button" class={$class} data-bs-dismiss={$type} data-bs-target={$target ? "#$target"}>
-		<i n:if="$icon" class={[$icon, me-1]} aria-hidden="true"></i>{_$label}
+{* Button closing a modal, offcanvas, alert or toast; define dismiss-button. *}
+{define dismiss-button,
+	string $type,
+	string $label = 'Close',
+	string $class = 'btn btn-secondary',
+}
+	<button type="button" class={$class} data-bs-dismiss={$type}>
+		{_$label}
 	</button>
 {/define}

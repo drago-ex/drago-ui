@@ -1,50 +1,40 @@
-{* Bootstrap dropdown in the compostrap look; blocks button, menu, action (main button of a split one) and items item, header, divider. *}
+{* Bootstrap dropdown; block menu with items item and divider. *}
 {parameters
-	?string $name = null,
+	string $name,
 	?string $icon = null,
-	string $buttonClass = 'btn btn-secondary dropdown-toggle',
-	?string $class = null,
-	string $direction = 'dropdown',
 	?string $align = null,
-	bool|string|null $autoClose = null,
-	bool $split = false,
 }
 
-<div class={[$split ? btn-group, $split && $direction === 'dropdown' ? null : $direction, $class]}>
-	{block action}{/block}
-	<button
-		type="button"
-		class={[$buttonClass, $split ? dropdown-toggle-split]}
-		data-bs-toggle="dropdown"
-		data-bs-auto-close={$autoClose}
-		aria-expanded="false"
-	>
-		<span n:tag-if="$split" class="visually-hidden">
-			{block button}<i n:if="$icon" class={$icon} aria-hidden="true"></i>{if $name} {_$name}{/if}{/block}
-		</span>
+<div class="dropdown">
+
+	{* toggle *}
+	{var $toggleAttrs = [
+		type: button,
+		class: 'btn btn-secondary dropdown-toggle',
+		aria-expanded: false,
+		data-bs-toggle: dropdown,
+	]}
+	<button n:attr="$toggleAttrs">
+		<i n:if="$icon" class={$icon} aria-hidden="true"></i>
+		{_$name}
 	</button>
+
+	{* menu: align end puts it to the right *}
 	<ul class={[dropdown-menu, $align ? "dropdown-menu-$align"]}>
 		{block menu}{/block}
 	</ul>
 </div>
 
-{define item, string $name, string $link, ?string $icon = null, ?string $class = null, bool $active = false, bool $disabled = false, bool $blank = false}
+{* item: a link of the menu *}
+{define item, string $name, string $link}
 	<li>
-		<a
-			n:href="$link"
-			class={[dropdown-item, $active ? active, $disabled ? disabled, $class]}
-			aria-current={$active ? page}
-			aria-disabled={$disabled ?: null}
-			target={$blank ? _blank}
-			rel={$blank ? noopener}
-		><i n:if="$icon" class={[$icon, me-2]} aria-hidden="true"></i>{_$name}</a>
+		<a n:href="$link" class="dropdown-item">{_$name}</a>
 	</li>
 {/define}
 
-{define header, string $name}
-	<li><h6 class="dropdown-header">{_$name}</h6></li>
-{/define}
-
+{* divider: a line between items *}
 {define divider}
-	<li><hr class="dropdown-divider"></li>
+	<li>
+		<hr class="dropdown-divider">
+	</li>
 {/define}

@@ -1,8 +1,9 @@
 # Drago UI
 
 Latte widgets in the look of [compostrap](https://github.com/compostrap/compostrap) (Bootstrap) for Nette, with their
-Naja extensions: modal, offcanvas, dropdown, tabs, flash messages, toasts, form fields, table and language links. A
-widget is a Latte template with parameters and blocks; a page puts it in by its name, without a path:
+Naja extensions: modal, offcanvas, dropdown, tabs, content box, flash messages, toasts, form fields, table and
+language links. The widgets are copied into the project and become its own templates: they have only the basic
+parameters, anything more is added to the copy by the project.
 
 ```latte
 {embed widget('modal'), id: $modalId, theme: danger, confirm: true}
@@ -17,6 +18,7 @@ widget is a Latte template with parameters and blocks; a page puts it in by its 
 - Latte 3.1, Nette Application and Forms 3.2
 - Bootstrap 5.3, [compostrap](https://github.com/compostrap/compostrap) and Naja 3 (npm)
 - a translator of Latte (`{_}`), e.g. [drago-ex/translator](https://github.com/drago-ex/translator)
+- [drago-ex/project-tools](https://github.com/drago-ex/project-tools), which copies the widgets (Drago Project has it)
 
 ## Installation
 
@@ -24,44 +26,31 @@ widget is a Latte template with parameters and blocks; a page puts it in by its 
 composer require drago-ex/drago-ui
 ```
 
-Register the Latte extension, which adds the functions `widget()` and `field()`:
-
-```neon
-latte:
-	extensions:
-		- Drago\UI\Latte\WidgetLatteExtension
-```
+`drago-install` of Project Tools copies `src/UI/Widget` into `app/Presentation/Accessory/Widget` of the project, only
+the files that are not there yet, so a later `composer update` keeps the changes of the project; `drago-diff` shows
+what the package changed since. The copied `conf.neon` registers the Latte extension with the functions `widget()`
+and `field()`.
 
 ## Widgets
 
-`widget('name')` returns the path of a widget, so it works wherever Latte takes a template: `{embed}` for a widget
-with blocks, `{include}` for one without blocks, `{import}` for a widget of helper blocks. A widget declares its
-parameters by `{parameters}` at its top; a block of the page sees all variables of the page. Texts of the widgets go
-through the translator.
+`widget('name')` returns the path of `<name>.latte` in the widget folder of the project, so it works wherever Latte
+takes a template: `{embed}` for a widget with blocks, `{include}` for one without blocks, `{import}` for a widget of
+helper blocks (in an `{embed}`, import it inside the embed). A widget declares its parameters by `{parameters}` at its
+top; a block of the page sees all variables of the page. Texts of the widgets go through the translator.
 
 ### Modal
 
 ```latte
-{embed widget('modal'), id: $modalId, size: lg}
+{embed widget('modal'), id: $modalId}
 	{block title}{_'Edit article'}{/block}
 	{block body}…{/block}
 	{block footer}…{/block}
 {/embed}
 ```
 
-| parameter | |
-|---|---|
-| `id` | id of the modal (required) |
-| `theme` | `danger`, `warning`, `success`, `info`, `primary`, …: a colored line at the top |
-| `confirm` | a narrow centered confirmation with a large icon of the theme and buttons of the same width |
-| `icon` | icon of a confirmation instead of the one of the theme, `false` hides it |
-| `size` | `sm`, `lg`, `xl` |
-| `fullscreen` | `true`, or a breakpoint below which it is fullscreen (`md` → `modal-fullscreen-md-down`) |
-| `centered` | vertically centered (by default only a confirmation) |
-| `scrollable` | the body scrolls instead of the page |
-| `backdrop` | `'static'` (default, a click outside does not close it), `true`, `false` |
-
-The body and the footer are left out when they are empty.
+`id` (required), `theme` (`danger`, `warning`, `success`, `info`, …: a colored line at the top), `confirm` (a narrow
+centered confirmation with a large icon of the theme), `icon` (icon of a confirmation instead of the one of the
+theme). A click outside does not close it. The body and the footer are left out when they are empty.
 
 ### Offcanvas
 
@@ -73,18 +62,8 @@ The body and the footer are left out when they are empty.
 {/embed}
 ```
 
-| parameter | |
-|---|---|
-| `id` | id of the panel (required) |
-| `placement` | `end` (default), `start`, `top`, `bottom` |
-| `size` | width of the panel, or its height at the top and bottom (`61rem` by default, `false` for none) |
-| `responsive` | breakpoint above which it is a part of the page instead of a panel (`lg` → `offcanvas-lg`) |
-| `flush` | stuck to the edge of the window instead of floating |
-| `headerClass` | classes of the header (`bg-body-tertiary` by default, `false` for none) |
-| `scroll` | the page scrolls while the panel is open |
-| `backdrop` | as in the modal |
-
-The block `header` stands between the title and the close button, e.g. for tabs.
+`id` (required), `size` (width of the panel, `61rem` by default, e.g. `100vw` for the whole screen). The block
+`header` stands between the title and the close button, e.g. for tabs.
 
 A component with the `Drago\Component\Component` trait of drago-ex/component opens the modal or the offcanvas from a
 signal and closes them: the Naja extensions below read its payload.
@@ -94,49 +73,29 @@ signal and closes them: the Naja extensions below read its payload.
 ```latte
 {embed widget('dropdown'), name: 'Actions', icon: 'bi bi-gear', align: end}
 	{block menu}
-		{include header, name: 'Article'}
-		{include item, name: 'Edit', link: 'edit', icon: 'bi bi-pencil'}
+		{include item, name: 'Edit', link: 'edit'}
 		{include divider}
-		{include item, name: 'Delete', link: 'delete!', class: 'text-danger'}
+		{include item, name: 'Delete', link: 'delete!'}
 	{/block}
 {/embed}
 ```
 
-| parameter | |
-|---|---|
-| `name`, `icon` | content of the button (the name is translated); the block `button` replaces it |
-| `buttonClass` | `btn btn-secondary dropdown-toggle` by default |
-| `class` | classes of the wrapper |
-| `direction` | `dropdown` (default), `dropup`, `dropstart`, `dropend`, `dropup-center`, `dropdown-center` |
-| `align` | alignment of the menu: `end`, `start`, `lg-end`, … |
-| `autoClose` | `true`, `false`, `inside`, `outside` |
-| `split` | a split button: the main button is the block `action` |
-
-Helper blocks of the menu: `item` (`name`, `link`, `icon`, `class`, `active`, `disabled`, `blank` for a new window),
-`header` (`name`) and `divider`. Anything else goes into the block `menu` as an `<li>`.
+`name` (required, translated), `icon`, `align` of the menu (`end`, …). Helper blocks of the menu: `item` (`name`,
+`link`) and `divider`; anything else goes into the block `menu` as an `<li>`.
 
 ### Tabs
 
 The keys of `tabs` are the ids of the tabs and the names of the blocks with their panes:
 
 ```latte
-{embed widget('tabs'), id: product, tabs: [form: 'Product', photos: 'Photos'], label: 'Product sections'}
-	{block photos-label}{_'Photos'} <span n:snippet="photoCount">({$photoCount})</span>{/block}
+{embed widget('tabs'), id: product, tabs: [form: 'Product', photos: 'Photos']}
 	{block form}…{/block}
 	{block photos}…{/block}
 {/embed}
 ```
 
-| parameter | |
-|---|---|
-| `id` | prefix of the ids of the tabs and panes (required) |
-| `tabs` | `[key => label]`, the labels are translated; a block `<key>-label` replaces a label |
-| `active` | key of the active tab, the first one by default |
-| `style` | `segmented` (default: a button group with pills), `tabs`, `pills`, `underline` |
-| `fill` | `true` (`nav-fill`, the whole width in a segmented group) or `justified` |
-| `label` | `aria-label` of the list of tabs |
-| `only` | `nav` or `panes`: only the tabs or only the panes, e.g. the tabs in the header of an offcanvas and the panes in its body |
-| `class`, `navClass`, `contentClass` | classes of a wrapper, of the tabs and of the panes |
+`id` (required, prefix of the ids of the tabs and panes), `tabs` (`[key => label]`, the labels are translated),
+`active` (key of the active tab, the first one by default). The tabs are a segmented button group of compostrap.
 
 ### Flash messages and toasts
 
@@ -146,8 +105,8 @@ The keys of `tabs` are the ids of the tabs and the names of the blocks with thei
 {/snippet}
 ```
 
-The flash messages as alerts with the color and the icon of their type (`success`, `danger`, `warning`, `info`):
-`dismissible` (`true`), `icon` (`true`), `class` (`mt-2`, `false` for none).
+The flash messages as dismissible alerts with the color and the icon of their type (`success`, `danger`, `warning`,
+`info`).
 
 ```latte
 {snippet message}
@@ -155,51 +114,38 @@ The flash messages as alerts with the color and the icon of their type (`success
 {/snippet}
 ```
 
-The flash messages as toasts in the corner of the window: `position` (`bottom-end` by default; `top-`, `middle-`,
-`bottom-` with `start`, `center`, `end`), `delay` (`3000`), `autohide` (`true`), `label` of the region
-(`Notifications`), `class`. Errors are announced at once (`role="alert"`), the others politely.
+The flash messages as toasts at the bottom right of the window, hidden after 3 seconds. Errors are announced at once
+(`role="alert"`), the others politely.
 
 ### Form
 
 ```latte
 {embed widget('form'), name: 'article', class: 'ajax', najaHistory: 'off'}
+	{import widget('form-input')}
+	{import widget('form-check')}
 	{block form}
 		{include input, name: 'title', columns: 6}
-		{include input, name: 'price', adorn: 'Kč', adornEnd: true, columns: 6}
-		{include input, type: 'select', name: 'category'}
+		{include input, name: 'category', type: 'select', columns: 6}
 		{include checkbox, name: 'published', switch: true}
 		{include submit, name: 'send'}
 	{/block}
 {/embed}
 ```
 
-The form gets `row g-3` (`grid: false` leaves it out) and shows its own errors at the top. The fields stand in
-columns (`columns`, 12 by default) with the class `form-error` for the messages of Live Form Validation, and a
-description set in PHP by `setOption('description', '…')` is shown under the field.
+The form gets `row g-3` (`grid: false` leaves it out) and shows its errors at the top, those of the form and of its
+fields, also of a field rendered by hand. The fields are imported by the page, each kind from its own file, and stand
+in columns (`columns`, 12 by default) with the class `form-error` for the messages of Live Form Validation.
 
-| block | parameters |
-|---|---|
-| `input` | `name`, `type` (`text`, `select`, `textarea`, `range`, …), `columns`, `class`, `rows`, `size` (`sm`, `lg`), `adorn` (a text or an icon `bi-…` inside the field), `adornEnd`, `buttons` (minus and plus buttons of a number) |
-| `checkbox` | `name`, `columns`, `class`, `switch`, `small` |
-| `checkboxList`, `radioList` | `name`, `columns`, `inline`, `switch` (checkboxList); the items in a fieldset with the caption as its legend |
-| `password` | `name`, `columns`, `class`; a button that shows the password |
-| `submit` | `name`, `class` (`btn btn-primary`) |
+| file | block | parameters |
+|---|---|---|
+| `form` | `submit` | `name`, `class` (`btn btn-primary`) |
+| `form-input` | `input` | `name`, `type` (`text` by default; `select`, `textarea`, `range` get their class), `columns`, `class`, `rows` (textarea) |
+| `form-check` | `checkbox` | `name`, `columns`, `class`, `switch` |
+| `form-check` | `checkboxList`, `radioList` | `name`, `columns`, `label` |
+| `form-password` | `password` | `name`, `columns`, `class`; a button that shows the password |
+| `form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs the script `tom-select` (below) |
 
-`field('name')` returns the control of the rendered form in your own blocks, e.g.
-`{field('title')->getOption('description')}`.
-
-### Tom Select
-
-```latte
-{embed widget('form'), name: 'article'}
-	{import widget('tom-select')}
-	{block form}
-		{include tom-select, name: 'tags', columns: 6}
-	{/block}
-{/embed}
-```
-
-A select or a multiselect turned into Tom Select: `columns`, `class`, `locked` (the values cannot be changed).
+`field('name')` returns the control of the rendered form in your own blocks.
 
 ### Dismiss button
 
@@ -209,21 +155,33 @@ A select or a multiselect turned into Tom Select: `columns`, `class`, `locked` (
 ```
 
 A button that closes a modal, offcanvas, alert or toast: `type` (required), `label` (`Close`), `class`
-(`btn btn-secondary`), `icon`, `target` (id of the element when the button stands outside of it). In an `{embed}`,
-import it inside the embed.
+(`btn btn-secondary`).
+
+### Box
+
+```latte
+{embed widget('box')}
+	{block title}{_'Blog articles'}{/block}
+	{block subtitle}{_'Articles of the website.'}{/block}
+	{block buttons}<a n:href="add!" class="btn btn-primary btn-sm ajax">{_'Add item'}</a>{/block}
+	{block content}{control articles}{/block}
+{/embed}
+```
+
+The content box of compostrap (`content-box`) with a header: the title and the subtitle on the left, the buttons on
+the right. The header is left out when the title, the subtitle and the buttons are empty, so a box with only
+`content` is a plain box.
 
 ### Table
 
 ```latte
-{embed widget('table'), caption: 'Orders', striped: true}
+{embed widget('table'), caption: 'Orders'}
 	<tr n:block="head"><th>{_'Name'}</th></tr>
 	{block body}<tr n:foreach="$orders as $order"><td>{$order->name}</td></tr>{/block}
 {/embed}
 ```
 
-`responsive` (`true`, a breakpoint or `false`), `hover` (`true`), `striped`, `borders` (`true`, `all`, `false`),
-`small`, `theme` and `headTheme` (`dark`, `light`, …), `caption`, `id`, `class`. The head and the foot are left out
-when they are empty.
+A responsive table with hover: `id`, `caption`. The head is left out when it is empty.
 
 ### Language links
 
@@ -270,6 +228,11 @@ them on `close`; `DropdownHandler` opens the dropdowns, also in snippets; `Toast
 response; `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent. Drago Project already
 calls `naja.initialize()` in `assets/core/base.js`.
 
+`DropdownHandler` toggles a dropdown by a listener on its button, which stops the click before the data API of
+Bootstrap on `document`. When the bundle has Bootstrap twice (`bootstrap` and `bootstrap/js/dist/dropdown`, e.g.
+from another package), each copy has its data API and its own instance, and one click opens the menu and closes it
+at once. Keep the handler while that can happen; it closes the other open dropdowns itself.
+
 ### Styles
 
 The widgets use the theme and the dialogs of compostrap (Drago Project already imports them in
@@ -280,19 +243,16 @@ The widgets use the theme and the dialogs of compostrap (Drago Project already i
 @import 'compostrap/src/scss/dialogs';
 ```
 
-The password and number fields of the form need the modules `password-toggle` and `number-input` of compostrap:
+The password field of the form needs the module `password-toggle` of compostrap:
 
 ```scss
 @import 'compostrap/src/scss/password-toggle';
-@import 'compostrap/src/scss/number-input';
 ```
 
 ```javascript
 import { PasswordToggle } from 'compostrap/password-toggle';
-import { NumberInput } from 'compostrap/number-input';
 
 PasswordToggle.init();
-NumberInput.init();
 ```
 
 ### Tom Select

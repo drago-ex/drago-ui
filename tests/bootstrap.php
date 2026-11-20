@@ -14,6 +14,10 @@ if (@!include __DIR__ . '/../vendor/autoload.php') { // @ dependencies may not b
 
 Tester\Environment::setup();
 Tester\Environment::setupFunctions();
+
+/** the widgets of the package; in a project, their copy (conf.neon) */
+const WidgetDir = __DIR__ . '/../src/UI/Widget';
+
 date_default_timezone_set('Europe/Prague');
 
 
@@ -93,7 +97,7 @@ function createLatte(string $page, array $forms = []): Engine
 	$latte = new Engine;
 	$latte->setLoader(new PageLoader($page));
 	$latte->setStrictParsing();
-	$latte->addExtension(new WidgetLatteExtension);
+	$latte->addExtension(new WidgetLatteExtension(WidgetDir));
 	$latte->addExtension(new UIExtension(null));
 	$latte->addExtension(new FormsExtension);
 	$latte->addExtension(new Latte\Essential\TranslatorExtension(fn(mixed $message): string => '[' . $message . ']'));

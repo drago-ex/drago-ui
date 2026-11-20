@@ -1,0 +1,41 @@
+{* Checks of the form widget: checkbox, checkboxList and radioList. *}
+
+{* checkbox: switch looks as a toggle *}
+{define checkbox,
+	string $name,
+	int $columns = 12,
+	?string $class = null,
+	bool $switch = false,
+}
+	<div class={["col-md-$columns", form-error]}>
+		<div class={[form-check, $switch ? form-switch]}>
+			{input $name:, class: [form-check-input, $class], role: $switch ? switch}
+			{label $name:, class: form-check-label /}
+		</div>
+	</div>
+{/define}
+
+{* checkboxList: each item as a check *}
+{define checkboxList,
+	string $name,
+	int $columns = 12,
+	?string $label = null,
+}
+	{var Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $control = field($name)}
+	<div class={["col-md-$columns", form-error]}>
+		<div n:if="$label" class="form-label fw-semibold">{_$label}</div>
+		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
+			{input $name:$key, class: form-check-input}
+			{label $name:$key, class: form-check-label /}
+		</div>
+	</div>
+{/define}
+
+{* radioList: the same as checkboxList *}
+{define radioList,
+	string $name,
+	int $columns = 12,
+	?string $label = null,
+}
+	{include checkboxList, name: $name, columns: $columns, label: $label}
+{/define}
