@@ -2,7 +2,7 @@
 
 {block content}
 
-	{* welcome: as the dashboard of the demo of compostrap, the tiles of the packages come here *}
+	{* welcome: as the dashboard of the demo of compostrap, with the tiles of the packages *}
 	<div class="content-box mb-3">
 		<header class="mb-4 pb-2 border-bottom">
 			<h1 n:block="title" class="h5 mb-1">{_'Dashboard'}</h1>
@@ -11,11 +11,41 @@
 			</p>
 		</header>
 
+		{* tiles: a number and a link to its page *}
+		<div n:if="$tiles" class="row g-3">
+			<div n:foreach="$tiles as $tile" class="col-6 col-lg-3">
+				<a n:href="$tile->destination->link" class="stat-tile theme-{$tile->theme}">
+					<span class="stat-icon"><i class="bi {$tile->icon}" aria-hidden="true"></i></span>
+					<span><span class="stat-value">{$tile->value}</span><span class="stat-label">{_$tile->label}</span></span>
+				</a>
+			</div>
+		</div>
+
 		{* empty: no package has its numbers here yet *}
-		<div class="empty">
+		<div n:if="!$tiles && !$charts" class="empty">
 			<span class="empty-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
 			<p class="empty-title">{_'No numbers yet'}</p>
 			<p class="empty-subtitle">{_'The packages add their tiles and charts to the dashboard.'}</p>
+		</div>
+	</div>
+
+	{* charts: wide (8 of 12 columns) or narrow (4) *}
+	<div n:if="$charts" class="row g-3 mb-3">
+		<div n:foreach="$charts as $chart" class={$chart->wide ? col-xl-8 : col-xl-4}>
+			<div class="content-box h-100">
+				<header class="mb-3 pb-2 border-bottom">
+					<h2 class="h5 mb-1">
+						<a n:href="$chart->destination->link" class="text-reset">{_$chart->title}</a>
+					</h2>
+					<p n:if="$chart->subtitle" class="small text-body-secondary mb-0">{_$chart->subtitle}</p>
+				</header>
+
+				{* chart of compostrap: the series names translated *}
+				{var $data = $chart->toData(fn(string $name): string => ($name|translate))}
+				<div class="chart" style="--chart-height: 17rem">
+					<canvas data-chart={$data} aria-label={_$chart->title}></canvas>
+				</div>
+			</div>
 		</div>
 	</div>
 {/block}

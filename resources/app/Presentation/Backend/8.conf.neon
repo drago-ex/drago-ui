@@ -8,13 +8,14 @@ parameters:
 				system: System
 
 
-# the MenuProviders and NotificationProviders of the packages: a package only writes its class, the search registers it
+# the providers of the packages (menu, notifications, dashboard): a package only writes its class, the search registers it
 search:
 	menu:
 		in: %appDir%
 		implements:
 			- App\Presentation\Backend\Accessory\Menu\MenuProvider
 			- App\Presentation\Backend\Accessory\Notification\NotificationProvider
+			- App\Presentation\Backend\Accessory\Dashboard\DashboardProvider
 
 
 services:
@@ -34,5 +35,10 @@ services:
 		providers: typed(App\Presentation\Backend\Accessory\Notification\NotificationProvider)
 	)
 
-	# whether the user may open a link of the menu or of a notification
+	# the tiles and the charts of the dashboard: every DashboardProvider
+	- App\Presentation\Backend\Accessory\Dashboard\Dashboard(
+		providers: typed(App\Presentation\Backend\Accessory\Dashboard\DashboardProvider)
+	)
+
+	# whether the user may open a link of the menu, of a notification or of the dashboard
 	- App\Presentation\Backend\Accessory\Access\Access

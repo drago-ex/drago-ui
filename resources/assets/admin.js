@@ -5,6 +5,9 @@ import { registerNajaExtensions } from './core/base.js';
 import { Sidebar, SidebarMenu, ThemeSwitcher } from 'compostrap';
 import { MenuEditor } from './core/menu-editor.js';
 
+// compostrap: the charts of the dashboard (needs chart.js)
+import { Charts } from 'compostrap/chart';
+
 // icons of the menu (Bootstrap Icons, also the arrows of the submenus)
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
@@ -16,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	Sidebar.init();
 	SidebarMenu.init();
 	new ThemeSwitcher().initialize();
+	Charts.init();
 	MenuEditor.init(document, naja);
 });
 
