@@ -23,7 +23,7 @@
 		<i class="{[$icon, toast-status-icon]}" aria-hidden="true"></i>
 		<div class="toast-status-body">
 			<strong class="toast-status-title">
-				{if $flash->message instanceof Nette\HtmlStringable}{$flash->message}{else}{$flash->message|translate}{/if}
+				{$flash->message|translate}
 			</strong>
 		</div>
 		{include close-button, dismiss: toast}

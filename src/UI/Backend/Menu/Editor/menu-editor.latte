@@ -38,7 +38,9 @@
 	</header>
 
 	{foreach $sections as $section}
-		<h3 class="h6 text-uppercase text-body-secondary small mb-2">{$section->label|translate}</h3>
+		<h3 class="h6 text-uppercase text-body-secondary small mb-2">
+			{$section->label|translate}
+		</h3>
 		<ul
 			class="list-group sortable mb-4"
 			data-menu-section="{$section->key}"
