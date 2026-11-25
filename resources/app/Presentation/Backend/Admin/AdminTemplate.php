@@ -2,14 +2,14 @@
 
 namespace App\Presentation\Backend\Admin;
 
-use App\Presentation\Backend\Accessory\Dashboard\Chart;
-use App\Presentation\Backend\Accessory\Dashboard\Tile;
 use App\Presentation\Backend\BackendTemplate;
+use Drago\UI\Backend\Dashboard\Chart;
+use Drago\UI\Backend\Dashboard\StatTile;
 
 
 class AdminTemplate extends BackendTemplate
 {
-	/** @var list<Tile> */
+	/** @var list<StatTile> */
 	public array $tiles = [];
 
 	/** @var list<Chart> */

@@ -1,13 +1,11 @@
 {templateType App\Presentation\Backend\Demo\DemoTemplate}
 
 {block content}
-
-	{* box: title and what the page shows, as the pages of the demo of compostrap *}
 	<div class="content-box mb-3">
 		<header class="mb-4 pb-2 border-bottom">
-			<h1 n:block="title" class="h5 mb-1">{_'Categories'}</h1>
+			<h1 n:block="title" class="h5 mb-1">{='Categories'|translate}</h1>
 			<p class="small text-body-secondary mb-0">
-				{_'A link of the group Blog on the same presenter as Articles, so each is current only on its own page.'}
+				{='A link of the group Blog on the same presenter as Articles, so each is current only on its own page.'|translate}
 			</p>
 		</header>
 	</div>

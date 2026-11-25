@@ -1,1 +1,4 @@
 * text=auto
+
+# development only, not in the installed package
+/stubs export-ignore

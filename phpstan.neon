@@ -5,7 +5,11 @@ parameters:
 	level: 8
 	paths:
 		- src
+		- resources/app
 		- tests
+	# the base classes of Drago Project, which resources/app extends
+	scanDirectories:
+		- stubs
 	excludePaths:
 		analyseAndScan:
 			- tests/tmp (?)

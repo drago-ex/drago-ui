@@ -1,7 +1,6 @@
-{* Layout of the administration: sidebar with the menu of the packages, navbar with the breadcrumb, content. *}
 {templateType App\Presentation\Backend\BackendTemplate}
 {varType Nette\Security\User $user}
-{import widget('lang-switch')}
+{import '../Accessory/Widget/@nav-lang-switch.latte'}
 
 <!doctype html>
 <html lang="{$lang}">
@@ -13,7 +12,7 @@
 	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
 	<title>{ifset title}{include title|stripHtml|firstUpper} &bull; {/ifset}Backend</title>
 
-	{* theme and compact sidebar before the page is drawn: nothing flashes or jumps *}
+	{* set before the page is drawn, so nothing flashes *}
 	<script>
 		try {
 			let theme = localStorage.getItem('bootstrap-theme') || 'auto';
@@ -28,8 +27,6 @@
 
 <body>
 	<div class="d-flex wrapper">
-
-		{* sidebar: brand and the menu of the packages *}
 		<nav class="sidebar" id="navigation">
 			<div class="sidebar-menu">
 				<div class="sidebar-menu-fixed">
@@ -42,44 +39,37 @@
 		</nav>
 
 		<div class="layout-content">
-
 			<header class="navbar navbar-expand-md navbar-content sticky-top">
 				<div class="container-fluid">
-
-					{* brand on phones and tablets, where the sidebar is hidden *}
 					{include brand, class: navbar-brand-mobile, size: 26}
 
 					<div class="collapse navbar-collapse">
-
-						{* compact sidebar with the icons only (from md up), remembered in the browser *}
 						<button
 							type="button"
 							class="navbar-icon me-2"
-							aria-label="{('Compact menu'|translate)}"
+							aria-label="{='Compact menu'|translate}"
 							aria-pressed="false"
 							data-sidebar-compact="true"
-							data-tooltip="bottom">
+							data-tooltip="bottom"
+						>
 							<i class="bi bi-layout-sidebar" aria-hidden="true"></i>
 						</button>
 
-						{* breadcrumb: the steps of the menu to the current page *}
 						{control breadcrumb}
 					</div>
 
 					<div class="ms-auto d-flex align-items-center gap-1">
-
-						{* search: opens the search dialog (.modal-search of the module dialogs), also by Ctrl+K *}
 						<button
 							type="button"
 							class="navbar-icon"
-							aria-label="{('Search'|translate)}"
+							aria-label="{='Search'|translate}"
 							data-bs-toggle="modal"
-							data-bs-target="#search">
+							data-bs-target="#search"
+						>
 							<i class="bi bi-search" aria-hidden="true"></i>
-							<span class="navbar-icon-text d-none d-lg-inline">{_'Search'}</span>
+							<span class="navbar-icon-text d-none d-lg-inline">{='Search'|translate}</span>
 						</button>
 
-						{* notifications: redrawn after every AJAX request (BackendPresenter) *}
 						<div n:snippet="notifications" class="d-flex">
 							{include notifications, notifications: $notifications}
 						</div>
@@ -91,9 +81,10 @@
 							type="button"
 							class="navbar-toggler btn btn-link border-0 ms-1"
 							id="sidebar"
-							aria-label="{('Toggle navigation'|translate)}"
+							aria-label="{='Toggle navigation'|translate}"
 							aria-controls="navigation"
-							aria-expanded="false">
+							aria-expanded="false"
+						>
 							<span class="navbar-toggler-icon"></span>
 						</button>
 					</div>
@@ -101,7 +92,6 @@
 			</header>
 
 			<div class="container-fluid">
-
 				<main>
 					{include content}
 				</main>
@@ -113,36 +103,43 @@
 		</div>
 	</div>
 
-	{* search dialog: out of the sticky navbar, whose stacking would put it under its backdrop *}
+	{* outside the sticky navbar, which would put the dialog under its backdrop *}
 	{control search}
 
-	{* toasts of the flash messages, appended after an AJAX request *}
-	{control toasts}
+	{* appended, so the toasts still shown stay *}
+	<div
+		n:snippet="message"
+		class="toast-container position-fixed bottom-0 end-0 p-3"
+		role="region"
+		aria-label="{='Notifications'|translate}"
+		data-naja-snippet-append
+	>
+		{include '../Accessory/Widget/@msg-toast.latte', flashes: $flashes}
+	</div>
 </body>
 </html>
 
-{* notifications: a pulsing dot when something waits, the numbers in the dropdown; hidden when nothing waits *}
 {define notifications, array $notifications}
 	<div n:if="$notifications" class="dropdown">
 		<button
 			type="button"
 			class="navbar-icon"
 			aria-expanded="false"
-			aria-label="{('Notifications'|translate)}"
-			data-bs-toggle="dropdown">
+			aria-label="{='Notifications'|translate}"
+			data-bs-toggle="dropdown"
+		>
 			<i class="bi bi-bell" aria-hidden="true"></i>
 			<span class="status-dot status-dot-pulse theme-danger"></span>
-			<span class="navbar-icon-text d-none d-lg-inline">{_'Notifications'}</span>
+			<span class="navbar-icon-text d-none d-lg-inline">{='Notifications'|translate}</span>
 		</button>
 
-		{* what waits: its label and its number *}
 		<ul class="dropdown-menu dropdown-menu-end">
 			<li>
-				<h6 class="dropdown-header">{_'Waiting for you'}</h6>
+				<h6 class="dropdown-header">{='Waiting for you'|translate}</h6>
 			</li>
 			<li n:foreach="$notifications as $notification">
 				<a n:href="$notification->destination->link" class="dropdown-item d-flex align-items-center gap-3">
-					<span class="me-auto">{_$notification->label}</span>
+					<span class="me-auto">{$notification->label|translate}</span>
 					<span class="badge badge-subtle theme-primary">{$notification->count}</span>
 				</a>
 			</li>
@@ -150,15 +147,14 @@
 	</div>
 {/define}
 
-{* language: an icon with the code of the current one, the languages in the dropdown, the current one checked *}
 {define language, string $lang}
 	<div class="dropdown">
 		<button type="button" class="navbar-icon" data-bs-toggle="dropdown" aria-expanded="false">
-			<i class="bi bi-translate" aria-hidden="true"></i><span class="visually-hidden">{_'Language'}: </span><span class="navbar-icon-text">{$lang|upper}</span>
+			<i class="bi bi-translate" aria-hidden="true"></i><span class="visually-hidden">{='Language'|translate}: </span><span class="navbar-icon-text">{$lang|upper}</span>
 		</button>
 		<ul class="dropdown-menu dropdown-menu-end">
 			<li>
-				<h6 class="dropdown-header">{_'Language'}</h6>
+				<h6 class="dropdown-header">{='Language'|translate}</h6>
 			</li>
 			{include lang-switch, lang: cs, name: 'Čeština'}
 			{include lang-switch, lang: en, name: 'English'}
@@ -166,7 +162,6 @@
 	</div>
 {/define}
 
-{* user: avatar, name and role; the theme in the dropdown, which stays open while it is changed *}
 {define user, Nette\Security\User $user}
 	{var $name = $user->getIdentity()?->username ?? ('Guest'|translate)}
 	<div class="dropdown ms-1">
@@ -175,29 +170,28 @@
 			class="navbar-user"
 			aria-expanded="false"
 			data-bs-toggle="dropdown"
-			data-bs-auto-close="outside">
+			data-bs-auto-close="outside"
+		>
 			<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
 			<span class="d-none d-lg-block">
 				<span class="navbar-user-name">{$name}</span>
-				<span class="navbar-user-role">{_implode(', ', $user->getRoles())|firstUpper}</span>
+				<span class="navbar-user-role">{=implode(', ', $user->getRoles())|translate|firstUpper}</span>
 			</span>
 		</button>
 
-		{* theme: light, dark or the one of the system, one click *}
 		<ul class="dropdown-menu dropdown-menu-end">
 			<li class="dropdown-theme">
-				<span class="dropdown-theme-label">{_'Theme'}</span>
-				<div class="btn-group btn-group-segmented" role="group" aria-label="{_'Theme'}">
-					<button type="button" class="btn btn-sm" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i>{_'Light'}</button>
-					<button type="button" class="btn btn-sm" data-theme-value="dark"><i class="bi bi-moon" aria-hidden="true"></i>{_'Dark'}</button>
-					<button type="button" class="btn btn-sm" data-theme-value="auto"><i class="bi bi-display" aria-hidden="true"></i>{_'Auto'}</button>
+				<span class="dropdown-theme-label">{='Theme'|translate}</span>
+				<div class="btn-group btn-group-segmented" role="group" aria-label="{='Theme'|translate}">
+					<button type="button" class="btn btn-sm" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i>{='Light'|translate}</button>
+					<button type="button" class="btn btn-sm" data-theme-value="dark"><i class="bi bi-moon" aria-hidden="true"></i>{='Dark'|translate}</button>
+					<button type="button" class="btn btn-sm" data-theme-value="auto"><i class="bi bi-display" aria-hidden="true"></i>{='Auto'|translate}</button>
 				</div>
 			</li>
 		</ul>
 	</div>
 {/define}
 
-{* brand: logo and name, a link to the dashboard *}
 {define brand, string $class, int $size}
 	<a n:href=":Backend:Admin:default" class="{$class}">
 		<img src="{$basePath}/favicon.svg" width="{$size}" height="{$size}" alt="">

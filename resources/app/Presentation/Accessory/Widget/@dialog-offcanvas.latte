@@ -1,0 +1,28 @@
+{* Offcanvas; blocks title, header and body. *}
+{parameters
+	string $id,
+	string $size = '61rem',
+}
+
+{import 'Shared/@close-button.latte'}
+
+{var $labelId = $id . '-label'}
+<div
+	id="{$id}"
+	tabindex="-1"
+	style="{['--bs-offcanvas-width' => $size]}"
+	class="offcanvas offcanvas-end"
+	aria-labelledby="{$labelId}"
+	data-bs-backdrop="static"
+>
+	<div class="offcanvas-header bg-body-tertiary">
+		<h2 class="offcanvas-title h5" id="{$labelId}">
+			{block title}{/block}
+		</h2>
+		{block header}{/block}
+		{include close-button, dismiss: offcanvas}
+	</div>
+	<div n:ifcontent class="offcanvas-body">
+		{block body}{/block}
+	</div>
+</div>

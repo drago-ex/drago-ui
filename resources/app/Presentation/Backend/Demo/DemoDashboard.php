@@ -2,15 +2,14 @@
 
 namespace App\Presentation\Backend\Demo;
 
-use App\Presentation\Backend\Accessory\Dashboard\Chart;
-use App\Presentation\Backend\Accessory\Dashboard\DashboardProvider;
-use App\Presentation\Backend\Accessory\Dashboard\Series;
-use App\Presentation\Backend\Accessory\Dashboard\Tile;
+use Drago\UI\Backend\Dashboard\Chart;
+use Drago\UI\Backend\Dashboard\DashboardProvider;
+use Drago\UI\Backend\Dashboard\Series;
+use Drago\UI\Backend\Dashboard\StatTile;
 
 
 /**
- * A sample of what a feature package shows on the dashboard: two tiles and two charts. The numbers are fixed here;
- * a package counts them, e.g. the comments of each day.
+ * Sample of a DashboardProvider with fixed numbers.
  */
 final class DemoDashboard implements DashboardProvider
 {
@@ -19,8 +18,8 @@ final class DemoDashboard implements DashboardProvider
 		$days = array_map(fn(int $day): string => "$day. 11.", range(7, 20));
 
 		return [
-			new Tile('Articles', 'Backend:Demo:default', 25, 'bi-newspaper', 'primary', order: 10),
-			new Tile('Comments to approve', 'Backend:Demo:comments', 5, 'bi-chat-left-text', 'warning', order: 20),
+			new StatTile('Articles', 'Backend:Demo:default', 25, 'bi-newspaper', 'primary', order: 10),
+			new StatTile('Comments to approve', 'Backend:Demo:comments', 5, 'bi-chat-left-text', 'warning', order: 20),
 			new Chart(
 				title: 'Comments per day',
 				link: 'Backend:Demo:comments',

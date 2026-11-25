@@ -1,4 +1,4 @@
-{* Nette form with its errors; block form and the fields input, checkbox, checkboxList, radioList and submit. *}
+{* Form with its errors; fields input, checkbox, checkboxList, radioList and submit. *}
 {parameters
 	string $name,
 	?string $class = null,
@@ -7,8 +7,6 @@
 }
 
 <form n:name="$name" n:class="$grid ? 'row g-3', $class" n:attr="data-naja-history: $najaHistory">
-
-	{* errors of the form, not of its fields *}
 	<div n:if="$form->hasErrors()" class="col-12">
 		<ul class="alert alert-danger list-unstyled mb-0" role="alert">
 			<li n:foreach="$form->getErrors() as $error">{$error|translate}</li>
@@ -17,7 +15,6 @@
 	{block form}{/block}
 </form>
 
-{* input: text, email, number, …, select, textarea, range; the class by the type, text by default *}
 {define input,
 	string $name,
 	string $type = 'text',
@@ -36,7 +33,6 @@
 	</div>
 {/define}
 
-{* checkbox: switch looks as a toggle *}
 {define checkbox,
 	string $name,
 	int $columns = 12,
@@ -51,14 +47,14 @@
 	</div>
 {/define}
 
-{* checkboxList: each item as a check; the control itself, a define does not see the $form of the page *}
+{* takes the control, a define does not see the $form of the page *}
 {define checkboxList,
 	Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $control,
 	int $columns = 12,
 	?string $label = null,
 }
 	<div class="{['col-md-' . $columns, form-error]}">
-		<div n:if="$label" class="form-label fw-semibold">{_$label}</div>
+		<div n:if="$label" class="form-label fw-semibold">{$label|translate}</div>
 		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
 			{input $control:$key, class: form-check-input}
 			{label $control:$key, class: form-check-label /}
@@ -74,7 +70,6 @@
 	{include checkboxList, control: $control, columns: $columns, label: $label}
 {/define}
 
-{* submit: disabled by form.js while sending *}
 {define submit, string $name, ?string $class = null}
 	{input $name, data-btn-submit: true, class: $class ?? 'btn btn-primary'}
 {/define}

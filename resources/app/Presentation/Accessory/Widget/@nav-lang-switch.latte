@@ -1,0 +1,22 @@
+{* Language item of a dropdown; the names are not translated. *}
+{define lang-switch,
+	string $lang,
+	string $name,
+}
+	{var $current = isLinkCurrent('this', [
+		lang: $lang
+	])}
+	<li>
+		<a
+			n:href="this, lang: $lang"
+			hreflang="{$lang}"
+			lang="{$lang}"
+			class="{[dropdown-item, d-flex, align-items-center, gap-3, $current ? active]}"
+			aria-current="{$current ? 'page' : null}"
+		>
+			<span class="me-auto">{$name}</span>
+			<span class="small text-body-secondary">{$lang|upper}</span>
+			<i n:class="bi, bi-check-lg, !$current ? invisible" aria-hidden="true"></i>
+		</a>
+	</li>
+{/define}

@@ -1,0 +1,37 @@
+{* Tabs; a block per key of tabs with its pane. *}
+{parameters
+	string $id,
+	array $tabs,
+	?string $active = null,
+}
+
+{var $current = $active ?? array_key_first($tabs)}
+<div class="btn-group btn-group-segmented" role="tablist">
+	{foreach $tabs as $key => $name}
+		<button
+			id="{$id}-{$key}-tab"
+			type="button"
+			role="tab"
+			class="{['btn btn-secondary btn-sm', $key === $current ? active]}"
+			aria-controls="{$id}-{$key}"
+			aria-selected="{$key === $current}"
+			data-bs-toggle="pill"
+			data-bs-target="#{$id}-{$key}"
+		>
+			{$name|translate}
+		</button>
+	{/foreach}
+</div>
+<div class="tab-content">
+	{foreach $tabs as $key => $name}
+		<div
+			id="{$id}-{$key}"
+			tabindex="0"
+			role="tabpanel"
+			class="{[tab-pane, fade, $key === $current ? 'show active']}"
+			aria-labelledby="{$id}-{$key}-tab"
+		>
+			{include block $key}
+		</div>
+	{/foreach}
+</div>

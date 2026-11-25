@@ -1,22 +1,21 @@
 parameters:
 	backend:
 		menu:
-			# sections of the sidebar in their order (key => label); a package adds its own the same way, the configs
-			# are merged, and a section nobody lists comes last
+			# key => label; a section nobody lists comes last
 			sections:
 				content: Content
 				system: System
 
 
-# the providers of the packages (menu, notifications, dashboard): a package only writes its class, the search registers it
+# registers the providers of the app
 search:
 	menu:
 		in: %appDir%
 		implements:
-			- App\Presentation\Backend\Accessory\Menu\MenuProvider
-			- App\Presentation\Backend\Accessory\Notification\NotificationProvider
-			- App\Presentation\Backend\Accessory\Dashboard\DashboardProvider
-			- App\Presentation\Backend\Accessory\Search\SearchProvider
+			- Drago\UI\Backend\Menu\MenuProvider
+			- Drago\UI\Backend\Notification\NotificationProvider
+			- Drago\UI\Backend\Dashboard\DashboardProvider
+			- Drago\UI\Backend\Search\SearchProvider
 
 
 services:
@@ -24,27 +23,24 @@ services:
 	router: {setup: {add(@router.backend)}}
 	router.backend: {factory: App\Presentation\Backend\BackendRouter::create, autowired: no}
 
-	# the sidebar, the breadcrumb and the editor: every MenuProvider, the order of the administrator in local/
-	- App\Presentation\Backend\Accessory\Menu\Menu(
-		providers: typed(App\Presentation\Backend\Accessory\Menu\MenuProvider)
+	- Drago\UI\Backend\Menu\Menu(
+		providers: typed(Drago\UI\Backend\Menu\MenuProvider)
 		sectionLabels: %backend.menu.sections%
 	)
-	- App\Presentation\Backend\Accessory\Menu\Storage\FileMenuStorage(%appDir%/../local/menu.json)
-
-	# the bell in the navbar and the numbers of the menu: every NotificationProvider
-	- App\Presentation\Backend\Accessory\Notification\Notifications(
-		providers: typed(App\Presentation\Backend\Accessory\Notification\NotificationProvider)
+	- Drago\UI\Backend\Menu\Storage\FileMenuStorage(%tempDir%/menu.json)
+	- Drago\UI\Backend\Notification\Notifications(
+		providers: typed(Drago\UI\Backend\Notification\NotificationProvider)
 	)
-
-	# the tiles and the charts of the dashboard: every DashboardProvider
-	- App\Presentation\Backend\Accessory\Dashboard\Dashboard(
-		providers: typed(App\Presentation\Backend\Accessory\Dashboard\DashboardProvider)
+	- Drago\UI\Backend\Dashboard\DashboardWidgets(
+		providers: typed(Drago\UI\Backend\Dashboard\DashboardProvider)
 	)
-
-	# the search of the navbar: the pages of the menu and every SearchProvider
-	- App\Presentation\Backend\Accessory\Search\Search(
-		providers: typed(App\Presentation\Backend\Accessory\Search\SearchProvider)
+	- Drago\UI\Backend\Search\Search(
+		providers: typed(Drago\UI\Backend\Search\SearchProvider)
 	)
+	- Drago\UI\Backend\Access\Access
 
-	# whether the user may open a link of the menu, of a notification, of the dashboard or of a search result
-	- App\Presentation\Backend\Accessory\Access\Access
+	# outside %appDir%, so the search does not find them
+	- Drago\UI\Backend\Menu\Sidebar\SidebarControlFactory
+	- Drago\UI\Backend\Breadcrumb\BreadcrumbControlFactory
+	- Drago\UI\Backend\Search\SearchControlFactory
+	- Drago\UI\Backend\Menu\Editor\MenuEditorControlFactory

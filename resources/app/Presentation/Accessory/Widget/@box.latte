@@ -1,17 +1,14 @@
-{* Content box of compostrap; blocks title, subtitle, buttons and content. *}
+{* Content box; blocks title, subtitle, buttons and content. *}
 <div class="content-box mb-3">
-
-	{* header: no empty bar with a border *}
-	{ifset block title, subtitle}
-		<header class="pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-			<h1 class="h5 mb-1">{block title}{/block}</h1>
-			<p class="small text-body-secondary mb-0">{block subtitle}{/block}</p>
-
-			{* buttons: no empty item with a gap *}
-			<div n:ifcontent class="d-flex flex-wrap align-items-center gap-2">
-				{block buttons}{/block}
-			</div>
-		</header>
-	{/ifset}
+	{var $headerClass = [pb-2, border-bottom, d-flex, flex-wrap, justify-content-between, align-items-end, gap-3, mb-4]}
+	<header n:ifcontent class={$headerClass}>
+		<div n:ifcontent>
+			<h1 n:ifcontent class="h5 mb-1">{block title}{/block}</h1>
+			<p n:ifcontent class="small text-body-secondary mb-0">{block subtitle}{/block}</p>
+		</div>
+		<div n:ifcontent class="d-flex flex-wrap align-items-center gap-2">
+			{block buttons}{/block}
+		</div>
+	</header>
 	{block content}{/block}
 </div>

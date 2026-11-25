@@ -3,16 +3,12 @@
 namespace App\Presentation\Backend\Menu;
 
 use App\Presentation\Backend\BackendPresenter;
-use App\Presentation\Backend\Menu\Editor\MenuEditorControl;
-use App\Presentation\Backend\Menu\Editor\MenuEditorControlFactory;
+use Drago\UI\Backend\Menu\Editor\MenuEditorControl;
+use Drago\UI\Backend\Menu\Editor\MenuEditorControlFactory;
 use Nette\DI\Attributes\Inject;
 
 
-/**
- * The administrator puts the menu in order. After saving, the sidebar of this page is drawn again, so the new order
- * shows at once.
- * @property-read MenuTemplate $template
- */
+/** @property-read MenuTemplate $template */
 final class MenuPresenter extends BackendPresenter
 {
 	#[Inject]

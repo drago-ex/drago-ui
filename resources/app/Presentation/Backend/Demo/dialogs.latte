@@ -1,0 +1,73 @@
+{templateType App\Presentation\Backend\Demo\DemoTemplate}
+
+{block content}
+	<div class="content-box mb-3">
+		<header class="mb-4 pb-2 border-bottom">
+			<h1 n:block="title" class="h5 mb-1">{='Dialogs'|translate}</h1>
+			<p class="small text-body-secondary mb-0">
+				{='Toasts of the flash messages, a modal and an offcanvas of the widgets.'|translate}
+			</p>
+		</header>
+
+		<h2 class="h6">{='Toasts'|translate}</h2>
+		<div class="d-flex flex-wrap gap-2 mb-4">
+			{foreach [success, info, warning, danger] as $type}
+				{var $toastAttrs = [class: [btn, btn-sm, 'btn-outline-' . $type, ajax], data-naja-history: off]}
+				<a n:href="toast!, type: $type" n:attr="$toastAttrs">{=ucfirst($type)|translate}</a>
+			{/foreach}
+		</div>
+
+		<h2 class="h6">{='Modal and offcanvas'|translate}</h2>
+		<div class="d-flex flex-wrap gap-2">
+			<button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#demo-modal">
+				{='Edit'|translate}
+			</button>
+			<button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#demo-confirm">
+				{='Delete'|translate}
+			</button>
+			<button type="button" class="btn btn-secondary btn-sm" data-bs-toggle="offcanvas" data-bs-target="#demo-offcanvas">
+				{='Comments'|translate}
+			</button>
+		</div>
+	</div>
+
+	{embed '../../Accessory/Widget/@dialog-modal.latte', id: 'demo-modal'}
+		{import '../../Accessory/Widget/@dialog-dismiss.latte'}
+		{block title}{='Edit article'|translate}{/block}
+		{block body}
+			<label for="demo-title" class="form-label fw-semibold">{='Title'|translate}</label>
+			<input id="demo-title" type="text" class="form-control" value="First steps with the new administration">
+		{/block}
+		{block footer}
+			{include dismiss-button, type: 'modal', label: 'Cancel'}
+			{var $saveAttrs = [class: [btn, btn-primary, ajax], data-bs-dismiss: modal, data-naja-history: off]}
+			<a n:href="toast!, type: success" n:attr="$saveAttrs">{='Save'|translate}</a>
+		{/block}
+	{/embed}
+
+	{embed '../../Accessory/Widget/@dialog-modal.latte', id: 'demo-confirm', theme: 'danger', confirm: true}
+		{import '../../Accessory/Widget/@dialog-dismiss.latte'}
+		{block title}{='Delete the article?'|translate}{/block}
+		{block body}
+			<p class="text-body-secondary mb-0">{='It cannot be restored.'|translate}</p>
+		{/block}
+		{block footer}
+			{include dismiss-button, type: 'modal', label: 'Cancel'}
+			{var $deleteAttrs = [class: [btn, btn-danger, ajax], data-bs-dismiss: modal, data-naja-history: off]}
+			<a n:href="delete!" n:attr="$deleteAttrs">{='Delete'|translate}</a>
+		{/block}
+	{/embed}
+
+	{embed '../../Accessory/Widget/@dialog-offcanvas.latte', id: 'demo-offcanvas', size: '32rem'}
+		{import '../../Accessory/Widget/@dialog-dismiss.latte'}
+		{block title}{='Comments'|translate}{/block}
+		{block body}
+			<p>{='Comments are open, a panel at the side keeps the page in view.'|translate}</p>
+			<div class="d-flex gap-2">
+				{include dismiss-button, type: 'offcanvas'}
+				{var $approveAttrs = [class: [btn, btn-primary, ajax], data-bs-dismiss: offcanvas, data-naja-history: off]}
+				<a n:href="toast!, type: success" n:attr="$approveAttrs">{='Approve all'|translate}</a>
+			</div>
+		{/block}
+	{/embed}
+{/block}

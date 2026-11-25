@@ -1,24 +1,25 @@
 # Drago UI
 
-Latte widgets in the look of [compostrap](https://github.com/compostrap/compostrap) (Bootstrap) for Nette, with their
-Naja extensions: modal, offcanvas, dropdown, tabs, content box, flash messages, toasts, form fields, table and
-language switch. The widgets are copied into the project and become its own templates: they have only the basic
-parameters, anything more is added to the copy by the project.
+The administration of Drago Project in the look of [compostrap](https://github.com/compostrap/compostrap)
+(Bootstrap): a sidebar with the menu of the packages, a navbar with the breadcrumb, the search (Ctrl+K), the
+notifications, the language and the theme, a dashboard with tiles and charts, a menu editor and toasts of the flash
+messages. Next to it Latte widgets for the pages: modal, offcanvas, dropdown, tabs, content box, flash messages,
+toasts, form fields, table and language switch.
 
-```latte
-{embed widget('modal'), id: $modalId, theme: danger, confirm: true}
-	{block title}{_'Confirm delete'}{/block}
-	<p n:block="body">{_'Are you sure?'}</p>
-{/embed}
-```
+The finished components stay in `vendor/` and the application only uses them: it tells them what it has (links of
+the menu, notifications, numbers of the dashboard, search results) by implementing their interfaces. What the
+application shapes itself, the layout, the pages and the widgets, is copied into it.
 
 ## Requirements
 
 - PHP >= 8.3, < 9
 - Latte 3.1, Nette Application and Forms 3.2
-- Bootstrap 5.3, [compostrap](https://github.com/compostrap/compostrap) and Naja 3 (npm)
-- a translator of Latte (`{_}`), e.g. [drago-ex/translator](https://github.com/drago-ex/translator)
-- [drago-ex/project-tools](https://github.com/drago-ex/project-tools), which copies the widgets (Drago Project has it)
+- [drago-ex/permission](https://github.com/drago-ex/permission): the menu, the notifications, the dashboard and the
+  search show only what the user may open
+- a translator of Latte (the filter `translate`), e.g. [drago-ex/translator](https://github.com/drago-ex/translator)
+- Bootstrap 5.3, [compostrap](https://github.com/compostrap/compostrap) 1.1, Naja 3, Bootstrap Icons and Chart.js (npm)
+- [drago-ex/project-tools](https://github.com/drago-ex/project-tools), which copies the files of the application
+  (Drago Project has it)
 
 ## Installation
 
@@ -26,24 +27,226 @@ parameters, anything more is added to the copy by the project.
 composer require drago-ex/drago-ui
 ```
 
-`drago-install` of Project Tools copies `src/UI/Widget` into `app/Presentation/Accessory/Widget` of the project, only
-the files that are not there yet, so a later `composer update` keeps the changes of the project; `drago-diff` shows
-what the package changed since. The copied `conf.neon` registers the Latte extension with the function `widget()`.
+`drago-install` of Project Tools copies `resources/app` into `app/` and `resources/assets` into `assets/` of the
+project, only the files that are not there yet, so a later `composer update` keeps the changes of the project;
+`drago-diff` shows what the package changed since.
+
+## What is where
+
+In `vendor/drago-ex/drago-ui` (namespace `Drago\UI\Backend`), not edited by the project:
+
+| folder | what it is |
+|---|---|
+| `src/UI/Backend/BackendLayout.php` | the trait of the base presenter: the components of the layout and the notifications |
+| `src/UI/Backend/Menu` | the menu: the items of every `MenuProvider` in the order of the administrator (`Storage`); the sidebar, the breadcrumb and the search read it |
+| `src/UI/Backend/Menu/Sidebar` | the sidebar: the menu in sections, groups with submenus, the numbers of the notifications |
+| `src/UI/Backend/Menu/Editor` | the editor of the order of the menu |
+| `src/UI/Backend/Breadcrumb` | the breadcrumb in the navbar, made from the menu |
+| `src/UI/Backend/Search` | the search dialog: the pages of the menu and the results of every `SearchProvider` |
+| `src/UI/Backend/Notification` | what waits for the user: the bell in the navbar and the numbers of the menu |
+| `src/UI/Backend/Dashboard` | the tiles and the charts of every `DashboardProvider` |
+| `src/UI/Backend/Access` | whether the user may open a link (ACL of drago-ex/permission) |
+| `src/assets` | the scripts of the search and of the menu editor (npm `drago-ui/search`, `drago-ui/menu-editor`) |
+
+Copied into the project, its own files from then on:
+
+| file | what it is |
+|---|---|
+| `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
+| `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
+| `app/Presentation/Backend/8.conf.neon` | the sections of the menu, the services and the factories of the components |
+| `app/Presentation/Backend/Admin` | the dashboard |
+| `app/Presentation/Backend/Menu` | the page of the menu editor and its ACL |
+| `app/Presentation/Backend/Demo` | a sample of a package: its menu, notifications, dashboard and search, and a page with the toasts, a modal and an offcanvas; delete it |
+| `app/Presentation/Accessory/Widget` | the widgets |
+| `assets/admin.js`, `assets/admin.scss` | the scripts and the styles of the administration |
+| `assets/widget` | the Naja extensions of the widgets |
+
+## Administration
+
+A package adds itself to the administration by classes implementing the interfaces below, somewhere in `app/`. The
+class is all it takes: `8.conf.neon` finds the implementations in `%appDir%` and gives them to the components. Links
+are presenter destinations (`Backend:Blog:default`); the presenter is the ACL resource and the action the privilege,
+so the user sees only the links, notifications, tiles, charts and results of the pages they may open.
+`app/Presentation/Backend/Demo` shows all of them.
+
+### Menu
+
+```php
+use Drago\UI\Backend\Menu\MenuItem;
+use Drago\UI\Backend\Menu\MenuProvider;
+
+final class BlogMenu implements MenuProvider
+{
+	public function getItems(): array
+	{
+		return [
+			new MenuItem(
+				key: 'blog',
+				label: 'Blog',
+				icon: 'bi-journal-text',
+				section: 'content',
+				order: 10,
+				children: [
+					new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default', order: 10),
+					new MenuItem('blog.categories', 'Categories', 'Backend:Blog:categories', order: 20),
+				],
+			),
+		];
+	}
+}
+```
+
+`key` (unique, the order of the administrator keeps it), `label` (translated), `link` (`null` for a group), `icon`
+(Bootstrap Icons without `bi`), `section`, `order` (lower first), `allow` (`[resource, privilege, …]` instead of the
+ones of the link), `children` (the links of a group; a group is shown when one of them is).
+
+The sections of the sidebar and their order are in `8.conf.neon`; a package adds its own the same way, the configs
+are merged, and a section nobody lists comes last:
+
+```neon
+parameters:
+	backend:
+		menu:
+			sections:
+				content: Content
+				system: System
+```
+
+The administrator puts the menu in order on the page `Backend:Menu:default` (drag and drop, then save); the order is
+in `temp/menu.json`, written by the web server. Without the file (a new deploy, a cleared `temp/`) the menu stands in
+its default order.
+
+### Notifications
+
+```php
+use Drago\UI\Backend\Notification\Notification;
+use Drago\UI\Backend\Notification\NotificationProvider;
+
+final class CommentNotifications implements NotificationProvider
+{
+	public function getNotifications(): array
+	{
+		return [
+			new Notification('Comments waiting for approval', 'Backend:Comment:default', 5, item: 'comments'),
+		];
+	}
+}
+```
+
+`label` (translated, a line of the bell), `link` (the page where it waits), `count` (zero shows nothing), `item` (the
+key of a menu item that shows the count too; a group sums its links). Called once a request, only in the
+administration; after every AJAX request the bell and the numbers of the menu are drawn again.
+
+### Dashboard
+
+```php
+use Drago\UI\Backend\Dashboard\Chart;
+use Drago\UI\Backend\Dashboard\DashboardProvider;
+use Drago\UI\Backend\Dashboard\Series;
+use Drago\UI\Backend\Dashboard\StatTile;
+
+final class BlogDashboard implements DashboardProvider
+{
+	public function getWidgets(): array
+	{
+		return [
+			new StatTile('Articles', 'Backend:Blog:default', 25, 'bi-newspaper', 'primary'),
+			new Chart(
+				title: 'Articles by category',
+				link: 'Backend:Blog:categories',
+				type: 'bar-horizontal',
+				labels: ['News', 'Tips'],
+				series: [new Series('Articles', [12, 7])],
+			),
+		];
+	}
+}
+```
+
+`StatTile`: `label`, `link`, `value` (a number or a formatted one), `icon`, `theme` (`primary`, `success`, `warning`,
+`danger`, `info`), `order`. `Chart` (the chart module of compostrap, Chart.js): `title`, `link`, `type` (`area`,
+`line`, `bar`, `bar-horizontal`, `sparkline`), `labels`, `series`, `subtitle`, `wide` (8 of 12 columns, else 4),
+`format` (options of `Intl.NumberFormat`), `order`. `Series`: `name` (translated), `data` (`null` is a missing value),
+`color` (1–4 or `muted`). Called only when the dashboard is drawn.
+
+### Search
+
+```php
+use Drago\UI\Backend\Search\Search;
+use Drago\UI\Backend\Search\SearchProvider;
+use Drago\UI\Backend\Search\SearchResult;
+
+final class ArticleSearch implements SearchProvider
+{
+	public function getTitle(): string
+	{
+		return 'Articles';
+	}
+
+
+	public function search(string $query, int $limit): array
+	{
+		// a repository: WHERE title LIKE ? LIMIT ?
+		return [new SearchResult('How to write', 'Backend:Blog:edit', ['id' => 5], detail: 'Tips', icon: 'bi-journal-text')];
+	}
+}
+```
+
+The results of a provider stand in a group under its title, after the pages of the menu that match. `SearchResult`:
+`title` and `detail` (data, not translated), `link` with `args`, `icon`, `theme`. `Search::matches($query, …$texts)`
+tells whether every word of the query is in the texts, without regard to case and diacritics.
+
+### Breadcrumb and toasts
+
+The breadcrumb is made from the menu: the dashboard, the group and the item of the current page. A page deeper than
+its item adds its steps in the presenter; the last step is the current page:
+
+```php
+$this['breadcrumb']->add('Edit');
+$this['breadcrumb']->add($article->title, translate: false);
+```
+
+A flash message is a toast (the widget `@msg-toast`), also after an AJAX request, without `redrawControl()`:
+`BackendLayout` redraws the snippet `message` when the request has a message, and the new toasts are appended to the
+ones still shown. A component adds its message to the presenter (`addFlashMessage()` of `ExtraControl` of
+drago-ex/application).
+
+### Access
+
+The pages of the administration are checked by the ACL of drago-ex/permission (`BasePresenter` of Drago Project): each
+presenter has its resource in the `acl.neon` next to it. In the bare administration everyone may open the dashboard,
+the menu editor and the demo; drago-ex/project-auth leaves them to the administrator.
 
 ## Widgets
 
-`widget('name')` returns the path of `<name>.latte` in the widget folder of the project, so it works wherever Latte
-takes a template: `{embed}` for a widget with blocks, `{include}` for one without blocks, `{import}` for a widget of
-helper blocks (in an `{embed}`, import it inside the embed). A widget declares its parameters by `{parameters}` at its
-top; a block of the page sees all variables of the page. Texts of the widgets go through the translator.
+The widgets are templates of the project in `app/Presentation/Accessory/Widget`, taken by their path relative to the
+template: `{embed}` for a widget with blocks, `{include}` for one without blocks, `{import}` for a widget of helper
+blocks (in an `{embed}`, import it inside the embed). A widget declares its parameters by `{parameters}` at its top; a
+block of the page sees all variables of the page. Texts of the widgets go through the filter `translate`. A widget has
+only the basic parameters; what a project misses, it adds to its copy.
+
+The name of a widget starts with its group, so the folder lists them sorted by meaning; the general content of a page
+has no prefix:
+
+| group | widgets |
+|---|---|
+| general content | `@box`, `@table` |
+| `dialog-` | `@dialog-modal`, `@dialog-offcanvas`, `@dialog-dismiss` |
+| `form` | `@form`, `@form-password`, `@form-tom-select` |
+| `msg-` | `@msg-flash`, `@msg-toast` |
+| `nav-` | `@nav-dropdown`, `@nav-tabs`, `@nav-lang-switch` |
+
+`Shared/` holds the parts imported only by the widgets themselves (the close button, the status icon).
+
+The paths below are written from a page in `app/Presentation/Backend/<Presenter>/`.
 
 ### Modal
 
 ```latte
-{embed widget('modal'), id: $modalId}
-	{block title}{_'Edit article'}{/block}
-	{block body}…{/block}
-	{block footer}…{/block}
+{embed '../../Accessory/Widget/@dialog-modal.latte', id: $modalId, theme: danger, confirm: true}
+	{block title}{='Confirm delete'|translate}{/block}
+	<p n:block="body">{='Are you sure?'|translate}</p>
 {/embed}
 ```
 
@@ -54,8 +257,8 @@ theme). A click outside does not close it. The body and the footer are left out 
 ### Offcanvas
 
 ```latte
-{embed widget('offcanvas'), id: $offcanvasId, size: '48rem'}
-	{block title}{_'Comments'}{/block}
+{embed '../../Accessory/Widget/@dialog-offcanvas.latte', id: $offcanvasId, size: '48rem'}
+	{block title}{='Comments'|translate}{/block}
 	<div n:block="header" class="btn-group" role="tablist">…</div>
 	{block body}…{/block}
 {/embed}
@@ -65,12 +268,13 @@ theme). A click outside does not close it. The body and the footer are left out 
 `header` stands between the title and the close button, e.g. for tabs.
 
 A component with the `Drago\Component\Component` trait of drago-ex/component opens the modal or the offcanvas from a
-signal and closes them: the Naja extensions below read its payload.
+signal and closes them: the Naja extensions of `assets/widget` read its payload (`modal` or `offcanvas` with the id,
+`close` to hide all).
 
 ### Dropdown
 
 ```latte
-{embed widget('dropdown'), name: 'Actions', icon: 'bi bi-gear', align: end}
+{embed '../../Accessory/Widget/@nav-dropdown.latte', name: 'Actions', icon: 'bi bi-gear', align: end}
 	{block menu}
 		{include item, name: 'Edit', link: 'edit'}
 		{include divider}
@@ -87,7 +291,7 @@ signal and closes them: the Naja extensions below read its payload.
 The keys of `tabs` are the ids of the tabs and the names of the blocks with their panes:
 
 ```latte
-{embed widget('tabs'), id: product, tabs: [form: 'Product', photos: 'Photos']}
+{embed '../../Accessory/Widget/@nav-tabs.latte', id: product, tabs: [form: 'Product', photos: 'Photos']}
 	{block form}…{/block}
 	{block photos}…{/block}
 {/embed}
@@ -96,74 +300,13 @@ The keys of `tabs` are the ids of the tabs and the names of the blocks with thei
 `id` (required, prefix of the ids of the tabs and panes), `tabs` (`[key => label]`, the labels are translated),
 `active` (key of the active tab, the first one by default). The tabs are a segmented button group of compostrap.
 
-### Flash messages and toasts
-
-```latte
-{snippet message}
-	{include widget('flash-message'), flashes: $flashes}
-{/snippet}
-```
-
-The flash messages as dismissible alerts with the color and the icon of their type (`success`, `danger`, `warning`,
-`info`).
-
-```latte
-{snippet message}
-	{include widget('toast'), flashes: $flashes}
-{/snippet}
-```
-
-The flash messages as toasts at the bottom right of the window. Success and info hide after 3 seconds and are announced
-politely; a warning and an error stay until closed and are announced at once (`role="alert"`).
-
-### Form
-
-```latte
-{embed widget('form'), name: 'article', class: 'ajax', najaHistory: 'off'}
-	{import widget('form-input')}
-	{import widget('form-check')}
-	{block form}
-		{include input, name: 'title', columns: 6}
-		{include input, name: 'category', type: 'select', columns: 6}
-		{include checkbox, name: 'published', switch: true}
-		{include submit, name: 'send'}
-	{/block}
-{/embed}
-```
-
-The form gets `row g-3` (`grid: false` leaves it out) and shows its errors at the top, those of the form and of its
-fields, also of a field rendered by hand. The fields are imported by the page, each kind from its own file, and stand
-in columns (`columns`, 12 by default) with the class `form-error` for the messages of Live Form Validation.
-
-| file | block | parameters |
-|---|---|---|
-| `form` | `submit` | `name`, `class` (`btn btn-primary`) |
-| `form-input` | `input` | `name`, `type` (`text` by default; `select`, `textarea`, `range` get their class), `columns`, `class`, `rows` (textarea) |
-| `form-check` | `checkbox` | `name`, `columns`, `class`, `switch` |
-| `form-check` | `checkboxList`, `radioList` | `control` (the control itself, `$form[tags]`), `columns`, `label` |
-| `form-password` | `password` | `name`, `columns`, `class`; a button that shows the password |
-| `form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs the script `tom-select` (below) |
-
-The lists take the control itself, because they loop over its items and a `{define}` does not see the `$form` of
-the page: `{include checkboxList, control: $form[tags], columns: 6}`.
-
-### Dismiss button
-
-```latte
-{import widget('dismiss-button')}
-{include dismiss-button, type: modal, label: 'Cancel'}
-```
-
-A button that closes a modal, offcanvas, alert or toast: `type` (required), `label` (`Close`), `class`
-(`btn btn-secondary`).
-
 ### Box
 
 ```latte
-{embed widget('box')}
-	{block title}{_'Blog articles'}{/block}
-	{block subtitle}{_'Articles of the website.'}{/block}
-	{block buttons}<a n:href="add!" class="btn btn-primary btn-sm ajax">{_'Add item'}</a>{/block}
+{embed '../../Accessory/Widget/@box.latte'}
+	{block title}{='Blog articles'|translate}{/block}
+	{block subtitle}{='Articles of the website.'|translate}{/block}
+	{block buttons}<a n:href="add!" class="btn btn-primary btn-sm ajax">{='Add item'|translate}</a>{/block}
 	{block content}{control articles}{/block}
 {/embed}
 ```
@@ -175,18 +318,87 @@ the right. The header is left out when the title, the subtitle and the buttons a
 ### Table
 
 ```latte
-{embed widget('table'), caption: 'Orders'}
-	<tr n:block="head"><th>{_'Name'}</th></tr>
+{embed '../../Accessory/Widget/@table.latte', caption: 'Orders'}
+	<tr n:block="head"><th>{='Name'|translate}</th></tr>
 	{block body}<tr n:foreach="$orders as $order"><td>{$order->name}</td></tr>{/block}
 {/embed}
 ```
 
-A responsive table with hover: `id`, `caption`. The head is left out when it is empty.
+A responsive table with hover: `id`, `caption` (translated). The head is left out when it is empty.
+
+### Flash messages and toasts
+
+```latte
+{snippet message}
+	{include '../../Accessory/Widget/@msg-flash.latte', flashes: $flashes}
+{/snippet}
+```
+
+The flash messages as dismissible alerts with the color and the icon of their type (`success`, `danger`, `warning`,
+`info`).
+
+```latte
+{* appended, so the toasts still shown stay *}
+<div
+	n:snippet="message"
+	class="toast-container position-fixed bottom-0 end-0 p-3"
+	role="region"
+	aria-label="{='Notifications'|translate}"
+	data-naja-snippet-append
+>
+	{include '../Accessory/Widget/@msg-toast.latte', flashes: $flashes}
+</div>
+```
+
+The flash messages as toasts at the bottom right of the window; the layout holds the container, so the toasts of
+another request are appended. A message in HTML (`Html::el()`) is printed as it is. Success and info hide after 3 seconds and are announced politely; a warning and an error stay until
+closed and are announced at once (`role="alert"`).
+
+### Form
+
+```latte
+{embed '../../Accessory/Widget/@form.latte', name: 'article', class: 'ajax', najaHistory: 'off'}
+	{import '../../Accessory/Widget/@form-password.latte'}
+	{block form}
+		{include input, name: 'title', columns: 6}
+		{include input, name: 'category', type: 'select', columns: 6}
+		{include password, name: 'password'}
+		{include checkbox, name: 'published', switch: true}
+		{include submit, name: 'send'}
+	{/block}
+{/embed}
+```
+
+The form gets `row g-3` (`grid: false` leaves it out) and shows its errors at the top, those of the form and of its
+fields, also of a field rendered by hand. The fields stand in columns (`columns`, 12 by default) with the class
+`form-error` for the messages of Live Form Validation.
+
+| file | block | parameters |
+|---|---|---|
+| `@form` | `input` | `name`, `type` (`text` by default; `select`, `textarea`, `range` get their class), `columns`, `class`, `rows` (textarea) |
+| `@form` | `checkbox` | `name`, `columns`, `class`, `switch` |
+| `@form` | `checkboxList`, `radioList` | `control` (the control itself, `$form[tags]`), `columns`, `label` |
+| `@form` | `submit` | `name`, `class` (`btn btn-primary`); disabled while the form is sent |
+| `@form-password` | `password` | `name`, `columns`, `class`; a button that shows the password |
+| `@form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs `TomSelectHandler` |
+
+The lists take the control itself, because they loop over its items and a `{define}` does not see the `$form` of
+the page: `{include checkboxList, control: $form[tags], columns: 6}`.
+
+### Dismiss button
+
+```latte
+{import '../../Accessory/Widget/@dialog-dismiss.latte'}
+{include dismiss-button, type: modal, label: 'Cancel'}
+```
+
+A button that closes a modal, offcanvas, alert or toast: `type` (required), `label` (`Close`), `class`
+(`btn btn-secondary`).
 
 ### Language switch
 
 ```latte
-{import widget('lang-switch')}
+{import '../Accessory/Widget/@nav-lang-switch.latte'}
 <ul class="dropdown-menu">
 	{include lang-switch, lang: cs, name: 'Čeština'}
 	{include lang-switch, lang: en, name: 'English'}
@@ -194,65 +406,58 @@ A responsive table with hover: `id`, `caption`. The head is left out when it is 
 ```
 
 The block `lang-switch` is an item of a dropdown with the name, the code and a check at the current language
-(`active` and `aria-current="page"`, found by `isLinkCurrent('this', [lang: …])`); the name is written in its own
-language and is not translated.
+(`active` and `aria-current="page"`); the name is written in its own language and is not translated. The layout of
+the administration uses it in the navbar.
 
 ## Assets
 
-Add the Composer package as a local npm dependency in `package.json` (Drago Project installs it by itself), so the
-bundler knows `drago-ui`:
+Add the Composer package as a local npm dependency in `package.json` (`npm-loader.js` of Drago Project does it by
+itself on `npm install`), so the bundler knows `drago-ui`, and the libraries of the administration:
 
 ```json
 {
 	"type": "module",
 	"dependencies": {
+		"bootstrap-icons": "^1.13.2",
+		"chart.js": "^4.6.2",
 		"drago-ui": "file:vendor/drago-ex/drago-ui"
 	}
 }
 ```
 
-Then run `npm install`.
-
-### Naja extensions
+The copied `assets/admin.js` starts the sidebar, the theme switcher, the charts, the search and the menu editor:
 
 ```javascript
-import { ModalHandler, OffcanvasHandler, DropdownHandler, ToastHandler, SubmitDisableHandler } from 'drago-ui';
+import { MenuEditor } from 'drago-ui/menu-editor';
+import { Search } from 'drago-ui/search';
+```
 
-naja.registerExtension(new ModalHandler());
-naja.registerExtension(new OffcanvasHandler());
-naja.registerExtension(new DropdownHandler());
-naja.registerExtension(new ToastHandler());
-naja.registerExtension(new SubmitDisableHandler());
+and `assets/admin.scss` imports the modules of compostrap it needs (`sidebar`, `sidebar-menu`, `dashboard`, `chart`,
+`sortable`, `empty`, `elements`, `tooltip`); Drago Project imports its theme and the module `dialogs` in
+`assets/core/base.scss`.
+
+### Naja extensions of the widgets
+
+The scripts of the widgets are copied into `assets/widget`; register those the pages use:
+
+```javascript
+import { ModalHandler, OffcanvasHandler, DropdownHandler, SubmitDisableHandler } from './widget/index.js';
+
+registerNajaExtensions(ModalHandler, OffcanvasHandler, DropdownHandler, SubmitDisableHandler);
 ```
 
 `ModalHandler` and `OffcanvasHandler` open the element whose id comes in the payload `modal` or `offcanvas` and close
-them on `close`; `DropdownHandler` opens the dropdowns, also in snippets; `ToastHandler` shows the toasts of each
-response; `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent. Drago Project already
-calls `naja.initialize()` in `assets/core/base.js`.
+them on `close`; `DropdownHandler` opens the dropdowns, also in snippets; `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent;
+`TomSelectHandler` turns the selects of the field `tom-select` into Tom Select (with
+`@import 'widget/tom-select';` in the styles). The toasts of the widget `msg-toast` are shown by
+`ToastHandler` of drago-ex/application.
 
 `DropdownHandler` toggles a dropdown by a listener on its button, which stops the click before the data API of
 Bootstrap on `document`. When the bundle has Bootstrap twice (`bootstrap` and `bootstrap/js/dist/dropdown`, e.g.
 from another package), each copy has its data API and its own instance, and one click opens the menu and closes it
 at once. Keep the handler while that can happen; it closes the other open dropdowns itself.
 
-### Styles
-
-The widgets use the theme and the dialogs of compostrap (Drago Project already imports them in
-`assets/core/base.scss`):
-
-```scss
-@import 'compostrap/src/scss/theme';
-@import 'compostrap/src/scss/dialogs';
-```
-
-The box needs the module `dashboard` of compostrap, where `content-box` is (Backend UI and Front UI already
-import it):
-
-```scss
-@import 'compostrap/src/scss/dashboard';
-```
-
-The password field of the form needs the module `password-toggle` of compostrap:
+The password field needs the module `password-toggle` of compostrap:
 
 ```scss
 @import 'compostrap/src/scss/password-toggle';
@@ -262,16 +467,4 @@ The password field of the form needs the module `password-toggle` of compostrap:
 import { PasswordToggle } from 'compostrap/password-toggle';
 
 PasswordToggle.init();
-```
-
-### Tom Select
-
-```javascript
-import TomSelectHandler from 'drago-ui/tom-select';
-
-naja.registerExtension(new TomSelectHandler());
-```
-
-```scss
-@import 'drago-ui/styles/tom-select';
 ```

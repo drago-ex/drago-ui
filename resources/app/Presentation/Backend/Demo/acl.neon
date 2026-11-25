@@ -1,4 +1,4 @@
-# The sample pages of DemoMenu; everyone may open them like the dashboard of the bare administration.
+# open to everyone until project-auth restricts the administration
 security:
 	resources:
 		Backend:Demo:

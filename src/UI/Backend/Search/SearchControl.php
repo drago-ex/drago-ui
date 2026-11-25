@@ -1,0 +1,47 @@
+<?php declare(strict_types=1);
+
+namespace Drago\UI\Backend\Search;
+
+use Drago\UI\Backend\BaseControl;
+use Nette\Application\Attributes\Requires;
+
+
+/**
+ * Search dialog; the results of the signal `search` are sent as the snippet `results`.
+ *
+ * @property-read SearchControlTemplate $template
+ */
+class SearchControl extends BaseControl
+{
+	public const string Id = 'search';
+
+	private string $query = '';
+
+	/** @var list<SearchGroup> */
+	private array $groups = [];
+
+
+	public function __construct(
+		private readonly Search $search,
+	) {
+	}
+
+
+	public function render(): void
+	{
+		$this->template->id = self::Id;
+		$this->template->query = $this->query;
+		$this->template->groups = $this->groups;
+		$this->template->maxLength = Search::MaxLength;
+		$this->template->render(__DIR__ . '/search.latte');
+	}
+
+
+	#[Requires(ajax: true)]
+	public function handleSearch(string $q = ''): void
+	{
+		$this->query = Search::normalizeQuery($q);
+		$this->groups = $this->search->search($this->query, $this->translate(...));
+		$this->redrawControl('results');
+	}
+}

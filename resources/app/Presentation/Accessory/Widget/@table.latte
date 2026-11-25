@@ -1,4 +1,4 @@
-{* Bootstrap table with a horizontal scroll; blocks head and body. *}
+{* Responsive table; blocks head and body. *}
 {parameters
 	?string $id = null,
 	?string $caption = null,
@@ -8,7 +8,6 @@
 	<table n:class="'table align-middle table-hover', $caption ? 'caption-top'" n:attr="id: $id">
 		<caption n:if="$caption">{$caption|translate}</caption>
 
-		{* head: no empty row with a border *}
 		<thead n:ifcontent>{block head}{/block}</thead>
 		<tbody>{block body}{/block}</tbody>
 	</table>

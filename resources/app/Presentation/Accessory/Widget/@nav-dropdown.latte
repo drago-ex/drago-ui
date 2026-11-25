@@ -1,0 +1,25 @@
+{* Dropdown; block menu with the items item and divider. *}
+{parameters
+	string $name,
+	?string $icon = null,
+	?string $align = null,
+}
+
+<div class="dropdown">
+	<button type="button" class="btn btn-secondary dropdown-toggle" aria-expanded="false" data-bs-toggle="dropdown">
+		<i n:if="$icon" class="{$icon}" aria-hidden="true"></i>
+		{$name|translate}
+	</button>
+
+	<ul n:class="dropdown-menu, $align ? 'dropdown-menu-' . $align">
+		{block menu}{/block}
+	</ul>
+</div>
+
+{define item, string $name, string $link}
+	<li><a n:href="$link" class="dropdown-item">{$name|translate}</a></li>
+{/define}
+
+{define divider}
+	<li><hr class="dropdown-divider"></li>
+{/define}

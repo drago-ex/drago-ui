@@ -1,0 +1,10 @@
+{* Button closing a modal, offcanvas, alert or toast. *}
+{define dismiss-button,
+	string $type,
+	string $label = 'Close',
+	string $class = 'btn btn-secondary',
+}
+	<button type="button" class="{$class}" data-bs-dismiss="{$type}">
+		{$label|translate}
+	</button>
+{/define}

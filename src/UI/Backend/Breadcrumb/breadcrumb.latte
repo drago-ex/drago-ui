@@ -1,0 +1,18 @@
+{templateType Drago\UI\Backend\Breadcrumb\BreadcrumbControlTemplate}
+
+<ol class="breadcrumb" aria-label="{='Breadcrumb'|translate}">
+	{foreach $crumbs as $crumb}
+		<li n:if="!$iterator->first" class="breadcrumb-divider" aria-hidden="true"></li>
+
+		{var $label = $crumb->translate ? ($crumb->label|translate) : $crumb->label}
+		<li class="breadcrumb-item">
+			<a
+				n:attr="href: !$iterator->last && $crumb->link ? $presenter->link($crumb->link, $crumb->args)"
+				class="{[breadcrumb-link, $iterator->last ? active]}"
+				aria-current="{$iterator->last ? 'page' : null}"
+			>
+				{$label}
+			</a>
+		</li>
+	{/foreach}
+</ol>

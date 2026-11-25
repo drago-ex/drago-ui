@@ -1,0 +1,55 @@
+{templateType Drago\UI\Backend\Menu\Sidebar\SidebarControlTemplate}
+
+{define label, Drago\UI\Backend\Menu\MenuNode $node}
+	<div class="clearfix">
+		<div class="float-start">
+			<span n:if="$node->item->icon" class="list-icon"><i class="bi {$node->item->icon} bell" aria-hidden="true"></i></span>{$node->item->label|translate}
+		</div>
+
+		{* counts are redrawn without the links *}
+		<div n:snippet="badge-{$node->item->key}" class="float-end">
+			<span n:if="$node->badge" class="badge badge-sm badge-subtle theme-primary rounded-pill">{$node->badge}</span>
+		</div>
+	</div>
+{/define}
+
+{define link, Drago\UI\Backend\Menu\MenuNode $node}
+	{var $current = $control->isCurrent($node)}
+	<li>
+		{if $node->item->isGroup()}
+			<a class="{[list-link, link-arrow, $current ? link-current]}">
+				{include label, node: $node}
+			</a>
+			<ul class="list-unstyled list-hidden">
+				{foreach $node->children as $child}
+					{include link, node: $child}
+				{/foreach}
+			</ul>
+		{else}
+			<a
+				href="{$presenter->link($node->item->destination->link)}"
+				class="{[list-link, $current ? link-current]}"
+				aria-current="{$current ? 'page' : null}"
+			>
+				{include label, node: $node}
+			</a>
+		{/if}
+	</li>
+{/define}
+
+<div n:snippet="menu">
+	{snippetArea badges}
+		{foreach $sections as $section}
+			<ul class="list list-unstyled mb-0">
+				<li class="list-item">
+					<p class="list-title text-uppercase">{$section->label|translate}</p>
+					<ul class="list-unstyled">
+						{foreach $section->nodes as $node}
+							{include link, node: $node}
+						{/foreach}
+					</ul>
+				</li>
+			</ul>
+		{/foreach}
+	{/snippetArea}
+</div>

@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Backend;
 
-use App\Presentation\Backend\Accessory\Notification\Notification;
 use App\Presentation\BaseTemplate;
+use Drago\UI\Backend\Notification\Notification;
 
 
 class BackendTemplate extends BaseTemplate

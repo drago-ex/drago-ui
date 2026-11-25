@@ -1,6 +1,6 @@
 @import 'core/base';
 
-// the modules of the administration in the order of compostrap, the layout comes last
+// in the order of compostrap, the layout last
 @import 'compostrap/src/scss/tooltip';
 @import 'compostrap/src/scss/elements';
 @import 'compostrap/src/scss/sortable';
@@ -10,11 +10,7 @@
 @import 'compostrap/src/scss/sidebar-menu';
 @import 'compostrap/src/scss/dashboard';
 
-//
-// admin style
-//
-
-// without Perfect scrollbar (an optional peer of compostrap) the menu scrolls natively instead of being cut off
+// without Perfect Scrollbar the menu scrolls natively instead of being cut off
 .sidebar .scrollbar {
 	overflow-y: auto;
 }

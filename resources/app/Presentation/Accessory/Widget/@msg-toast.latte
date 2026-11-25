@@ -1,0 +1,24 @@
+{* Flash messages as toasts, shown by ToastHandler; the layout holds them in an appended toast-container. *}
+{import 'Shared/@status-icon.latte'}
+{import 'Shared/@close-button.latte'}
+
+{varType Drago\Application\UI\Flashes[] $flashes}
+{foreach $flashes as $flash}
+	{var $stays = in_array($flash->type, [danger, warning], true)}
+	<div
+		class="{['toast', 'toast-status', 'theme-' . $flash->type]}"
+		role="{$stays ? 'alert' : 'status'}"
+		aria-live="{$stays ? 'assertive' : 'polite'}"
+		aria-atomic="true"
+		data-bs-delay="3000"
+		data-bs-autohide="{$stays ? false : true}"
+	>
+		{include status-icon, type: $flash->type, class: toast-status-icon}
+		<div class="toast-status-body">
+			<strong class="toast-status-title">
+				{if $flash->message instanceof Nette\HtmlStringable}{$flash->message}{else}{$flash->message|translate}{/if}
+			</strong>
+		</div>
+		{include close-button, dismiss: toast}
+	</div>
+{/foreach}

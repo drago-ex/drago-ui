@@ -1,0 +1,110 @@
+<?php declare(strict_types=1);
+
+/**
+ * Test: Drago\UI\Backend\Menu\Menu
+ */
+
+use Drago\UI\Backend\Menu\MenuItem;
+use Drago\UI\Backend\Menu\MenuSection;
+use Drago\UI\Backend\Menu\Storage\MenuOrder;
+use Drago\UI\Backend\Notification\Notification;
+use Tester\Assert;
+
+require __DIR__ . '/../bootstrap.php';
+
+
+/** @return list<MenuItem> */
+function items(): array
+{
+	return [
+		new MenuItem('comments', 'Comments', 'Backend:Comment:default', order: 20),
+		new MenuItem('blog', 'Blog', order: 10, children: [
+			new MenuItem('blog.categories', 'Categories', 'Backend:Blog:categories', order: 20),
+			new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default', order: 10),
+		]),
+		new MenuItem('dashboard', 'Dashboard', 'Backend:Admin:default', section: 'system'),
+		new MenuItem('settings', 'Settings', 'Backend:Settings:default', section: 'system', allow: ['Backend:Admin', 'default']),
+	];
+}
+
+
+/**
+ * @param list<MenuSection> $tree
+ * @return array<string, array<string, int|list<string>|null>> section => item => links or badge
+ */
+function keys(array $tree): array
+{
+	$keys = [];
+	foreach ($tree as $section) {
+		foreach ($section->nodes as $node) {
+			$keys[$section->key][$node->item->key] = $node->children
+				? array_map(fn($child) => $child->item->key, $node->children)
+				: $node->badge;
+		}
+	}
+
+	return $keys;
+}
+
+
+test('The tree has every item sorted by its order', function () {
+	$menu = createMenu(items(), createUser());
+
+	Assert::same([
+		'content' => ['blog' => ['blog.articles', 'blog.categories'], 'comments' => null],
+		'system' => ['dashboard' => null, 'settings' => null],
+	], keys($menu->getTree()));
+});
+
+
+test('The sidebar shows only what the user may open', function () {
+	$menu = createMenu(items(), createUser('Backend:Blog', 'Backend:Admin'));
+
+	Assert::same([
+		'content' => ['blog' => ['blog.articles', 'blog.categories']],
+		'system' => ['dashboard' => null, 'settings' => null],
+	], keys($menu->getSidebar()));
+});
+
+
+test('A group and a section without a link the user may open are left out', function () {
+	$menu = createMenu(items(), createUser('Backend:Comment'));
+
+	Assert::same(['content' => ['comments' => null]], keys($menu->getSidebar()));
+});
+
+
+test('The counts come from the notifications, a group sums its links', function () {
+	$notifications = [
+		new Notification('Articles to review', 'Backend:Blog:default', 3, item: 'blog.articles'),
+		new Notification('Categories to fill', 'Backend:Blog:categories', 2, item: 'blog.categories'),
+		new Notification('Comments to approve', 'Backend:Comment:default', 5, item: 'comments'),
+		new Notification('Hidden', 'Backend:Secret:default', 9, item: 'comments'),
+		new Notification('Nothing', 'Backend:Comment:default', 0, item: 'comments'),
+	];
+	$menu = createMenu(items(), createUser('Backend:Blog', 'Backend:Comment'), notifications: $notifications);
+
+	$sidebar = $menu->getSidebar();
+	Assert::same(5, $sidebar[0]->nodes[0]->badge);
+	Assert::same(3, $sidebar[0]->nodes[0]->children[0]->badge);
+	Assert::same(5, $sidebar[0]->nodes[1]->badge);
+});
+
+
+test('A later item replaces an earlier one with the same key', function () {
+	$items = [...items(), new MenuItem('comments', 'Reviews', 'Backend:Review:default', order: 20)];
+	$menu = createMenu($items, createUser());
+
+	Assert::same('Reviews', $menu->getTree()[0]->nodes[1]->item->label);
+});
+
+
+test('A saved order is used at once', function () {
+	$menu = createMenu(items(), createUser('Backend:Blog', 'Backend:Comment', 'Backend:Admin'));
+	$menu->getSidebar();
+
+	$menu->save(MenuOrder::fromArray(['order' => ['content' => [['id' => 'comments'], ['id' => 'blog']]]]));
+
+	Assert::same(['comments', 'blog'], array_keys(keys($menu->getSidebar())['content']));
+	Assert::same(['comments', 'blog'], array_keys(keys($menu->getTree())['content']));
+});

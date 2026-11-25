@@ -2,24 +2,21 @@
 
 namespace App\Presentation\Backend\Admin;
 
-use App\Presentation\Backend\Accessory\Dashboard\Dashboard;
 use App\Presentation\Backend\BackendPresenter;
+use Drago\UI\Backend\Dashboard\DashboardWidgets;
 use Nette\DI\Attributes\Inject;
 
 
-/**
- * The dashboard: a welcome with the tiles of the packages, their charts under it.
- * @property-read AdminTemplate $template
- */
+/** @property-read AdminTemplate $template */
 final class AdminPresenter extends BackendPresenter
 {
 	#[Inject]
-	public Dashboard $dashboard;
+	public DashboardWidgets $dashboardWidgets;
 
 
 	public function renderDefault(): void
 	{
-		$this->template->tiles = $this->dashboard->getTiles();
-		$this->template->charts = $this->dashboard->getCharts();
+		$this->template->tiles = $this->dashboardWidgets->getTiles();
+		$this->template->charts = $this->dashboardWidgets->getCharts();
 	}
 }

@@ -2,14 +2,13 @@
 
 namespace App\Presentation\Backend\Demo;
 
-use App\Presentation\Backend\Accessory\Search\Search;
-use App\Presentation\Backend\Accessory\Search\SearchProvider;
-use App\Presentation\Backend\Accessory\Search\SearchResult;
+use Drago\UI\Backend\Search\Search;
+use Drago\UI\Backend\Search\SearchProvider;
+use Drago\UI\Backend\Search\SearchResult;
 
 
 /**
- * A sample of what a feature package finds: articles by their title and category. The articles are fixed here;
- * a package asks its repository, e.g. WHERE title LIKE ?.
+ * Sample of a SearchProvider over fixed articles; a real one asks its repository.
  */
 final class DemoSearch implements SearchProvider
 {

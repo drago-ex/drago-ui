@@ -13,7 +13,12 @@
 		"php": ">=8.3 <9",
 		"latte/latte": "^3.1",
 		"nette/application": "^3.2",
-		"nette/forms": "^3.2"
+		"nette/forms": "^3.2",
+		"nette/http": "^3.3",
+		"nette/security": "^3.1",
+		"nette/utils": "^4.0",
+	  	"nette/di": "^3.2",
+		"drago-ex/permission": "^2.0"
 	},
 	"suggest": {
 		"drago-ex/translator": "Configures Latte translation support for the widgets, which translate their texts."
@@ -32,7 +37,8 @@
 		"drago-tools": {
 			"install": {
 				"copy": {
-					"src/UI/Widget": "app/Presentation/Accessory/Widget"
+					"resources/app": "app",
+					"resources/assets": "assets"
 				}
 			}
 		}

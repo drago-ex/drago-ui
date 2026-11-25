@@ -3,25 +3,20 @@
 	"version": "1.0.0",
 	"type": "module",
 	"exports": {
-		".": "./src/assets/index.js",
-		"./modal": "./src/assets/modal.js",
-		"./offcanvas": "./src/assets/offcanvas.js",
-		"./dropdown": "./src/assets/dropdown.js",
-		"./toast": "./src/assets/toast.js",
-		"./form": "./src/assets/form.js",
-		"./tom-select": "./src/assets/tom-select.js",
-		"./styles/tom-select": "./src/assets/tom-select.scss"
+		"./search": "./src/assets/search.js",
+		"./menu-editor": "./src/assets/menu-editor.js"
 	},
-	"sideEffects": ["**/*.scss"],
 	"dependencies": {
 		"tom-select": "^2.4.3"
 	},
 	"devDependencies": {
 		"bootstrap": "^5.3.8",
+		"compostrap": "^1.1.0",
 		"naja": "^3.3.3"
 	},
 	"peerDependencies": {
 		"bootstrap": ">=5.3.0",
+		"compostrap": ">=1.1.0",
 		"naja": ">=3.0.0"
 	}
 }

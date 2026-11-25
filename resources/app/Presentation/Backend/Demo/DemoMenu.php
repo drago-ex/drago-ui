@@ -2,13 +2,12 @@
 
 namespace App\Presentation\Backend\Demo;
 
-use App\Presentation\Backend\Accessory\Menu\MenuItem;
-use App\Presentation\Backend\Accessory\Menu\MenuProvider;
+use Drago\UI\Backend\Menu\MenuItem;
+use Drago\UI\Backend\Menu\MenuProvider;
 
 
 /**
- * A sample of what a feature package adds to the menu: the group Blog with two links and the comments as a link of
- * its own. Their numbers come from DemoNotifications.
+ * Sample of a MenuProvider: a group with two links and two single links.
  */
 final class DemoMenu implements MenuProvider
 {
@@ -35,6 +34,15 @@ final class DemoMenu implements MenuProvider
 			order: 20,
 		);
 
-		return [$blog, $comments];
+		$dialogs = new MenuItem(
+			key: 'dialogs',
+			label: 'Dialogs',
+			link: 'Backend:Demo:dialogs',
+			icon: 'bi-window-stack',
+			section: 'content',
+			order: 30,
+		);
+
+		return [$blog, $comments, $dialogs];
 	}
 }

@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Backend\Admin;
 
-use App\Presentation\Backend\Accessory\Menu\MenuItem;
-use App\Presentation\Backend\Accessory\Menu\MenuProvider;
+use Drago\UI\Backend\Menu\MenuItem;
+use Drago\UI\Backend\Menu\MenuProvider;
 
 
 /** The links of the administration itself: the dashboard and the menu editor; feature packages add theirs. */

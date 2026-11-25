@@ -2,13 +2,12 @@
 
 namespace App\Presentation\Backend\Demo;
 
-use App\Presentation\Backend\Accessory\Notification\Notification;
-use App\Presentation\Backend\Accessory\Notification\NotificationProvider;
+use Drago\UI\Backend\Notification\Notification;
+use Drago\UI\Backend\Notification\NotificationProvider;
 
 
 /**
- * A sample of what a feature package tells the user: two notifications with the number of a menu item too, one only
- * in the bell. The counts are fixed here; a package counts them, e.g. the comments waiting for approval.
+ * Sample of a NotificationProvider with fixed counts.
  */
 final class DemoNotifications implements NotificationProvider
 {

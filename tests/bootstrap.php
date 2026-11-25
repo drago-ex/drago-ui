@@ -1,11 +1,23 @@
 <?php declare(strict_types=1);
 
-use Drago\UI\Latte\WidgetLatteExtension;
+use Drago\UI\Backend\Access\Access;
+use Drago\UI\Backend\Menu\Menu;
+use Drago\UI\Backend\Menu\MenuItem;
+use Drago\UI\Backend\Menu\MenuProvider;
+use Drago\UI\Backend\Menu\Storage\MenuOrder;
+use Drago\UI\Backend\Menu\Storage\MenuStorage;
+use Drago\UI\Backend\Notification\Notification;
+use Drago\UI\Backend\Notification\NotificationProvider;
+use Drago\UI\Backend\Notification\Notifications;
 use Latte\Engine;
 use Latte\Loaders\FileLoader;
 use Nette\Bridges\ApplicationLatte\UIExtension;
 use Nette\Bridges\FormsLatte\FormsExtension;
 use Nette\Forms\Form;
+use Nette\Security\IIdentity;
+use Nette\Security\Permission;
+use Nette\Security\User;
+use Nette\Security\UserStorage;
 
 if (@!include __DIR__ . '/../vendor/autoload.php') { // @ dependencies may not be installed
 	echo 'Install Nette Tester using `composer install`';
@@ -15,14 +27,17 @@ if (@!include __DIR__ . '/../vendor/autoload.php') { // @ dependencies may not b
 Tester\Environment::setup();
 Tester\Environment::setupFunctions();
 
-/** the widgets of the package; in a project, their copy (conf.neon) */
-const WidgetDir = __DIR__ . '/../src/UI/Widget';
+/** the widgets copied into the project */
+const WidgetDir = __DIR__ . '/../resources/app/Presentation/Accessory/Widget';
+
+/** the components staying in vendor */
+const ComponentDir = __DIR__ . '/../src/UI/Backend';
 
 date_default_timezone_set('Europe/Prague');
 
 
 /**
- * The control of a presenter for n:href and n:name of the widgets: links are "/<destination>?<args>", forms are found by name.
+ * Links are "/<destination>?<args>", forms are found by name.
  * @implements ArrayAccess<string, Form>
  */
 final readonly class ControlStub implements ArrayAccess
@@ -64,13 +79,15 @@ final readonly class ControlStub implements ArrayAccess
 }
 
 
-/** Loads the tested page from a string and the widgets from their files. */
+/**
+ * Loads the tested page from a string; it takes the widgets by their path relative to the widget folder.
+ */
 final class PageLoader extends FileLoader
 {
 	public function __construct(
 		private readonly string $page,
 	) {
-		parent::__construct();
+		parent::__construct(WidgetDir);
 	}
 
 
@@ -88,16 +105,14 @@ final class PageLoader extends FileLoader
 
 
 /**
- * Latte with the extension of drago-ui, a translator marking the texts as [text], links of ControlStub and
- * isLinkCurrent() true for the language cs.
+ * Translator marks the texts as [text], isLinkCurrent() is true for the language cs.
  * @param array<string, Form> $forms
  */
-function createLatte(string $page, array $forms = []): Engine
+function createLatte(string $page = '', array $forms = []): Engine
 {
 	$latte = new Engine;
 	$latte->setLoader(new PageLoader($page));
 	$latte->setStrictParsing();
-	$latte->addExtension(new WidgetLatteExtension(WidgetDir));
 	$latte->addExtension(new UIExtension(null));
 	$latte->addExtension(new FormsExtension);
 	$latte->addExtension(new Latte\Essential\TranslatorExtension(fn(mixed $message): string => '[' . $message . ']'));
@@ -114,4 +129,136 @@ function createLatte(string $page, array $forms = []): Engine
 function render(string $page, array $params = [], array $forms = []): Tester\DomQuery
 {
 	return Tester\DomQuery::fromHtml(createLatte($page, $forms)->renderToString('page', $params));
+}
+
+
+/** A guest who is never logged in. */
+final class GuestStorage implements UserStorage
+{
+	public function saveAuthentication(IIdentity $identity): void
+	{
+	}
+
+
+	public function clearAuthentication(bool $clearIdentity): void
+	{
+	}
+
+
+	/** @return array{bool, ?IIdentity, ?int} */
+	public function getState(): array
+	{
+		return [false, null, null];
+	}
+
+
+	public function setExpiration(?string $expire, bool $clearIdentity): void
+	{
+	}
+}
+
+
+final class MemoryMenuStorage implements MenuStorage
+{
+	public function __construct(
+		public ?MenuOrder $order = null,
+	) {
+	}
+
+
+	public function load(): ?MenuOrder
+	{
+		return $this->order;
+	}
+
+
+	public function save(MenuOrder $order): void
+	{
+		$this->order = $order;
+	}
+}
+
+
+/** Guest allowed all privileges of the given resources. */
+function createUser(string ...$resources): User
+{
+	$acl = new Permission;
+	$acl->addRole('guest');
+	foreach ($resources as $resource) {
+		$acl->addResource($resource);
+		$acl->allow('guest', $resource);
+	}
+
+	return new User(new GuestStorage, null, $acl);
+}
+
+
+/**
+ * @param list<MenuItem> $items
+ * @param list<Notification> $notifications
+ * @param array<string, string> $sections
+ */
+function createMenu(
+	array $items,
+	User $user,
+	?MenuOrder $order = null,
+	array $notifications = [],
+	array $sections = ['content' => 'Content', 'system' => 'System'],
+): Menu
+{
+	$access = new Access($user);
+	$menuProvider = new class ($items) implements MenuProvider {
+		/** @param list<MenuItem> $items */
+		public function __construct(
+			private array $items,
+		) {
+		}
+
+
+		public function getItems(): array
+		{
+			return $this->items;
+		}
+	};
+
+	$notifications = createNotifications($notifications, $user);
+	return new Menu([$menuProvider], $sections, new MemoryMenuStorage($order), $access, $notifications);
+}
+
+
+/** @param list<Notification> $notifications */
+function createNotifications(array $notifications, User $user): Notifications
+{
+	$provider = new class ($notifications) implements NotificationProvider {
+		/** @param list<Notification> $notifications */
+		public function __construct(
+			private array $notifications,
+		) {
+		}
+
+
+		public function getNotifications(): array
+		{
+			return $this->notifications;
+		}
+	};
+
+	return new Notifications([$provider], new Access($user));
+}
+
+
+final class LayoutTemplate extends Nette\Bridges\ApplicationLatte\Template
+{
+	/** @var list<Notification> */
+	public array $notifications = [];
+
+	/** @var array<int, stdClass> */
+	public array $flashes = [];
+}
+
+
+/** @property-read LayoutTemplate $template */
+final class LayoutPresenter extends Nette\Application\UI\Presenter
+{
+	use Drago\UI\Backend\BackendLayout;
 }
