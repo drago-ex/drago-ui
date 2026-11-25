@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Test: functions widget() and field()
+ * Test: function widget()
  */
 
 use Drago\UI\Latte\WidgetLatteExtension;
@@ -33,13 +33,3 @@ test('Every widget compiles', function () {
 	}
 });
 
-
-test('field() returns the control of the rendered form', function () {
-	$form = new Form('sign');
-	$form->addText('email', 'E-mail')->setOption('description', 'Your address');
-
-	$html = createLatte('<form n:name="sign">{field(email)->getOption(description)}</form>', ['sign' => $form])
-		->renderToString('page');
-
-	Assert::contains('Your address', $html);
-});

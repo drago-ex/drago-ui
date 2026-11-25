@@ -4,30 +4,26 @@
 	string $size = '61rem',
 }
 
+{import 'Shared/@close-button.latte'}
+
 {* offcanvas: size is its width, e.g. 100vw for the whole screen *}
 {var $labelId = $id . '-label'}
-{var $offcanvasAttrs = [
-	class: 'offcanvas offcanvas-end',
-	id: $id,
-	tabindex: -1,
-	style: ['--bs-offcanvas-width' => $size],
-	aria-labelledby: $labelId,
-	data-bs-backdrop: static,
-]}
-<div n:attr="$offcanvasAttrs">
+<div
+	id="{$id}"
+	tabindex="-1"
+	style="{['--bs-offcanvas-width' => $size]}"
+	class="offcanvas offcanvas-end"
+	aria-labelledby="{$labelId}"
+	data-bs-backdrop="static">
 
 	{* header: title, own content (tabs) and close *}
 	<div class="offcanvas-header bg-body-tertiary">
-		<h2 class="offcanvas-title h5" id={$labelId}>
+		<h2 class="offcanvas-title h5" id="{$labelId}">
 			{block title}{/block}
 		</h2>
-
 		{block header}{/block}
-
-		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label={_'Close'}></button>
+		{include close-button, dismiss: offcanvas}
 	</div>
-
-	{* body: no empty padding *}
 	<div n:ifcontent class="offcanvas-body">
 		{block body}{/block}
 	</div>

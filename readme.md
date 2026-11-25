@@ -2,7 +2,7 @@
 
 Latte widgets in the look of [compostrap](https://github.com/compostrap/compostrap) (Bootstrap) for Nette, with their
 Naja extensions: modal, offcanvas, dropdown, tabs, content box, flash messages, toasts, form fields, table and
-language links. The widgets are copied into the project and become its own templates: they have only the basic
+language switch. The widgets are copied into the project and become its own templates: they have only the basic
 parameters, anything more is added to the copy by the project.
 
 ```latte
@@ -28,8 +28,7 @@ composer require drago-ex/drago-ui
 
 `drago-install` of Project Tools copies `src/UI/Widget` into `app/Presentation/Accessory/Widget` of the project, only
 the files that are not there yet, so a later `composer update` keeps the changes of the project; `drago-diff` shows
-what the package changed since. The copied `conf.neon` registers the Latte extension with the functions `widget()`
-and `field()`.
+what the package changed since. The copied `conf.neon` registers the Latte extension with the function `widget()`.
 
 ## Widgets
 
@@ -114,8 +113,8 @@ The flash messages as dismissible alerts with the color and the icon of their ty
 {/snippet}
 ```
 
-The flash messages as toasts at the bottom right of the window, hidden after 3 seconds. Errors are announced at once
-(`role="alert"`), the others politely.
+The flash messages as toasts at the bottom right of the window. Success and info hide after 3 seconds and are announced
+politely; a warning and an error stay until closed and are announced at once (`role="alert"`).
 
 ### Form
 
@@ -141,11 +140,12 @@ in columns (`columns`, 12 by default) with the class `form-error` for the messag
 | `form` | `submit` | `name`, `class` (`btn btn-primary`) |
 | `form-input` | `input` | `name`, `type` (`text` by default; `select`, `textarea`, `range` get their class), `columns`, `class`, `rows` (textarea) |
 | `form-check` | `checkbox` | `name`, `columns`, `class`, `switch` |
-| `form-check` | `checkboxList`, `radioList` | `name`, `columns`, `label` |
+| `form-check` | `checkboxList`, `radioList` | `control` (the control itself, `$form[tags]`), `columns`, `label` |
 | `form-password` | `password` | `name`, `columns`, `class`; a button that shows the password |
 | `form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs the script `tom-select` (below) |
 
-`field('name')` returns the control of the rendered form in your own blocks.
+The lists take the control itself, because they loop over its items and a `{define}` does not see the `$form` of
+the page: `{include checkboxList, control: $form[tags], columns: 6}`.
 
 ### Dismiss button
 
@@ -183,17 +183,19 @@ the right. The header is left out when the title, the subtitle and the buttons a
 
 A responsive table with hover: `id`, `caption`. The head is left out when it is empty.
 
-### Language links
+### Language switch
 
 ```latte
 {import widget('lang-switch')}
-{include lang-switch, lang: cs, name: 'Čeština', class: 'nav-link'}
-{include lang-switch, lang: en, name: 'English', class: 'nav-link'}
+<ul class="dropdown-menu">
+	{include lang-switch, lang: cs, name: 'Čeština'}
+	{include lang-switch, lang: en, name: 'English'}
+</ul>
 ```
 
-The block `lang-switch-item` is an item of a dropdown with the name, the code and a check at the current language.
-The current language is found by `isLinkCurrent('this', [lang: …])`; the name is written in its own language and is
-not translated.
+The block `lang-switch` is an item of a dropdown with the name, the code and a check at the current language
+(`active` and `aria-current="page"`, found by `isLinkCurrent('this', [lang: …])`); the name is written in its own
+language and is not translated.
 
 ## Assets
 
@@ -241,6 +243,13 @@ The widgets use the theme and the dialogs of compostrap (Drago Project already i
 ```scss
 @import 'compostrap/src/scss/theme';
 @import 'compostrap/src/scss/dialogs';
+```
+
+The box needs the module `dashboard` of compostrap, where `content-box` is (Backend UI and Front UI already
+import it):
+
+```scss
+@import 'compostrap/src/scss/dashboard';
 ```
 
 The password field of the form needs the module `password-toggle` of compostrap:

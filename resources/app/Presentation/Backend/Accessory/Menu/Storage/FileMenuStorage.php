@@ -10,8 +10,7 @@ use Nette\Utils\Helpers;
 /**
  * The order in a JSON file (pretty printed, so it can be read and compared). It is written to a temporary file first
  * and renamed over the old one, so a request reading it never gets half of it. A file that cannot be read as an order
- * (edited by hand, an old version) raises a warning, which Tracy logs, and the menu falls back to the default order
- * instead of breaking the administration; the next save replaces the file.
+ * (edited by hand, an old version) throws MenuLayoutException: an error is seen, as in Nette.
  */
 final readonly class FileMenuStorage implements MenuStorage
 {
@@ -27,12 +26,7 @@ final readonly class FileMenuStorage implements MenuStorage
 			return null;
 		}
 
-		try {
-			return MenuLayout::fromJson(FileSystem::read($this->file));
-		} catch (MenuLayoutException $e) {
-			trigger_error("Menu order '$this->file' is ignored: {$e->getMessage()}", E_USER_WARNING);
-			return null;
-		}
+		return MenuLayout::fromJson(FileSystem::read($this->file));
 	}
 
 

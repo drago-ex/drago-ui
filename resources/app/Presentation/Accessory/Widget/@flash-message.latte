@@ -1,0 +1,15 @@
+{* Flash messages as Bootstrap alerts with the icon of their type. *}
+{import 'Shared/@status-icon.latte'}
+{import 'Shared/@close-button.latte'}
+
+{varType Drago\Application\UI\Flashes[] $flashes}
+{foreach $flashes as $flash}
+	<div
+		class="{['alert', 'alert-' . $flash->type, 'd-flex', 'align-items-center', 'gap-2', 'alert-dismissible', 'fade', 'show', 'mt-2']}"
+		role="{in_array($flash->type, [danger, warning], true) ? 'alert' : 'status'}"
+	>
+		{include status-icon, type: $flash->type}
+		<span>{$flash->message|translate}</span>
+		{include close-button, dismiss: alert}
+	</div>
+{/foreach}

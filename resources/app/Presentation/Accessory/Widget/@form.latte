@@ -1,0 +1,80 @@
+{* Nette form with its errors; block form and the fields input, checkbox, checkboxList, radioList and submit. *}
+{parameters
+	string $name,
+	?string $class = null,
+	bool $grid = true,
+	?string $najaHistory = null,
+}
+
+<form n:name="$name" n:class="$grid ? 'row g-3', $class" n:attr="data-naja-history: $najaHistory">
+
+	{* errors of the form, not of its fields *}
+	<div n:if="$form->hasErrors()" class="col-12">
+		<ul class="alert alert-danger list-unstyled mb-0" role="alert">
+			<li n:foreach="$form->getErrors() as $error">{$error|translate}</li>
+		</ul>
+	</div>
+	{block form}{/block}
+</form>
+
+{* input: text, email, number, …, select, textarea, range; the class by the type, text by default *}
+{define input,
+	string $name,
+	string $type = 'text',
+	int $columns = 12,
+	?string $class = null,
+	int $rows = 3,
+}
+	{var $base = match ($type) {
+		'select' => 'form-select',
+		'range' => 'form-range',
+		default => 'form-control',
+	}}
+	<div class="{['col-md-' . $columns, form-error]}">
+		{label $name, class: 'form-label fw-semibold' /}
+		{input $name, class: [$base, $class], rows: $type === 'textarea' ? $rows}
+	</div>
+{/define}
+
+{* checkbox: switch looks as a toggle *}
+{define checkbox,
+	string $name,
+	int $columns = 12,
+	?string $class = null,
+	bool $switch = false,
+}
+	<div class="{['col-md-' . $columns, form-error]}">
+		<div n:class="form-check, $switch ? form-switch">
+			{input $name:, class: [form-check-input, $class], role: $switch ? switch}
+			{label $name:, class: form-check-label /}
+		</div>
+	</div>
+{/define}
+
+{* checkboxList: each item as a check; the control itself, a define does not see the $form of the page *}
+{define checkboxList,
+	Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $control,
+	int $columns = 12,
+	?string $label = null,
+}
+	<div class="{['col-md-' . $columns, form-error]}">
+		<div n:if="$label" class="form-label fw-semibold">{_$label}</div>
+		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
+			{input $control:$key, class: form-check-input}
+			{label $control:$key, class: form-check-label /}
+		</div>
+	</div>
+{/define}
+
+{define radioList,
+	Nette\Forms\Controls\RadioList $control,
+	int $columns = 12,
+	?string $label = null,
+}
+	{include checkboxList, control: $control, columns: $columns, label: $label}
+{/define}
+
+{* submit: disabled by form.js while sending *}
+{define submit, string $name, ?string $class = null}
+	{input $name, data-btn-submit: true, class: $class ?? 'btn btn-primary'}
+{/define}

@@ -1,0 +1,9 @@
+{* Close button (a cross) of the widgets modal, offcanvas, flash-message and toast; dismiss is what it closes. *}
+{define close-button, string $dismiss}
+	<button
+			type="button"
+			class="btn-close"
+			data-bs-dismiss="{$dismiss}"
+			aria-label="{='Close'|translate}"
+	></button>
+{/define}

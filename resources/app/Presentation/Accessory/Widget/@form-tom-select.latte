@@ -1,5 +1,3 @@
-{* Tom Select field of the form widget, needs the script tom-select.js. *}
-
 {* tom-select: locked, the values cannot be changed *}
 {define tom-select,
 	string $name,
@@ -7,10 +5,8 @@
 	?string $class = null,
 	bool $locked = false,
 }
-	<div class={["col-md-$columns", form-error]}>
+	<div class="{['col-md-' . $columns, form-error]}">
 		{label $name, class: 'form-label fw-semibold' /}
-
-		{* select-tom and data-locked are read by tom-select.js *}
 		{input $name, class: [form-select, select-tom, $class], data-locked: $locked ?: null}
 	</div>
 {/define}

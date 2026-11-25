@@ -1,10 +1,10 @@
 {* Layout of the administration: sidebar with the menu of the packages, navbar with the breadcrumb, content. *}
 {templateType App\Presentation\Backend\BackendTemplate}
 {varType Nette\Security\User $user}
-{import '../Accessory/Widget/@lang-switch.latte'}
+{import widget('lang-switch')}
 
 <!doctype html>
-<html lang={$lang}>
+<html lang="{$lang}">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,17 +17,10 @@
 	<script>
 		try {
 			let theme = localStorage.getItem('bootstrap-theme') || 'auto';
-			if (theme === 'auto') {
-				theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-			}
-			if (theme === 'light' || theme === 'dark') {
-				document.documentElement.setAttribute('data-bs-theme', theme);
-			}
-			if (localStorage.getItem('sidebar-compact') === '1') {
-				document.documentElement.classList.add('sidebar-compact');
-			}
-		} catch (e) {
-		}
+			if (theme === 'auto') { theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+			if (theme === 'light' || theme === 'dark') { document.documentElement.setAttribute('data-bs-theme', theme); }
+			if (localStorage.getItem('sidebar-compact') === '1') { document.documentElement.classList.add('sidebar-compact'); }
+		} catch (e) {}
 	</script>
 
 	{asset 'admin.js'}
@@ -50,7 +43,6 @@
 
 		<div class="layout-content">
 
-			{* navbar over the content *}
 			<header class="navbar navbar-expand-md navbar-content sticky-top">
 				<div class="container-fluid">
 
@@ -60,15 +52,13 @@
 					<div class="collapse navbar-collapse">
 
 						{* compact sidebar with the icons only (from md up), remembered in the browser *}
-						{var $compactAttrs = [
-							type: button,
-							class: 'navbar-icon me-2',
-							aria-label: ('Compact menu'|translate),
-							aria-pressed: false,
-							data-sidebar-compact: true,
-							data-tooltip: bottom,
-						]}
-						<button n:attr="$compactAttrs">
+						<button
+							type="button"
+							class="navbar-icon me-2"
+							aria-label="{('Compact menu'|translate)}"
+							aria-pressed="false"
+							data-sidebar-compact="true"
+							data-tooltip="bottom">
 							<i class="bi bi-layout-sidebar" aria-hidden="true"></i>
 						</button>
 
@@ -79,14 +69,12 @@
 					<div class="ms-auto d-flex align-items-center gap-1">
 
 						{* search: opens the search dialog (.modal-search of the module dialogs), also by Ctrl+K *}
-						{var $searchAttrs = [
-							type: button,
-							class: navbar-icon,
-							aria-label: ('Search'|translate),
-							data-bs-toggle: modal,
-							data-bs-target: '#search',
-						]}
-						<button n:attr="$searchAttrs">
+						<button
+							type="button"
+							class="navbar-icon"
+							aria-label="{('Search'|translate)}"
+							data-bs-toggle="modal"
+							data-bs-target="#search">
 							<i class="bi bi-search" aria-hidden="true"></i>
 							<span class="navbar-icon-text d-none d-lg-inline">{_'Search'}</span>
 						</button>
@@ -99,16 +87,13 @@
 						{include language, lang: $lang}
 						{include user, user: $user}
 
-						{* sidebar toggle below md *}
-						{var $toggleAttrs = [
-							type: button,
-							class: 'navbar-toggler btn btn-link border-0 ms-1',
-							id: sidebar,
-							aria-label: ('Toggle navigation'|translate),
-							aria-controls: navigation,
-							aria-expanded: false,
-						]}
-						<button n:attr="$toggleAttrs">
+						<button
+							type="button"
+							class="navbar-toggler btn btn-link border-0 ms-1"
+							id="sidebar"
+							aria-label="{('Toggle navigation'|translate)}"
+							aria-controls="navigation"
+							aria-expanded="false">
 							<span class="navbar-toggler-icon"></span>
 						</button>
 					</div>
@@ -117,12 +102,10 @@
 
 			<div class="container-fluid">
 
-				{* content *}
 				<main>
 					{include content}
 				</main>
 
-				{* footer *}
 				<footer class="text-end mt-3 mb-3">
 					<p class="text-muted">Vite + Nette - ready to code!</p>
 				</footer>
@@ -141,14 +124,12 @@
 {* notifications: a pulsing dot when something waits, the numbers in the dropdown; hidden when nothing waits *}
 {define notifications, array $notifications}
 	<div n:if="$notifications" class="dropdown">
-		{var $bellAttrs = [
-			type: button,
-			class: navbar-icon,
-			aria-expanded: false,
-			aria-label: ('Notifications'|translate),
-			data-bs-toggle: dropdown,
-		]}
-		<button n:attr="$bellAttrs">
+		<button
+			type="button"
+			class="navbar-icon"
+			aria-expanded="false"
+			aria-label="{('Notifications'|translate)}"
+			data-bs-toggle="dropdown">
 			<i class="bi bi-bell" aria-hidden="true"></i>
 			<span class="status-dot status-dot-pulse theme-danger"></span>
 			<span class="navbar-icon-text d-none d-lg-inline">{_'Notifications'}</span>
@@ -179,8 +160,8 @@
 			<li>
 				<h6 class="dropdown-header">{_'Language'}</h6>
 			</li>
-			{include lang-switch-item, lang: cs, name: 'Čeština', current: $lang}
-			{include lang-switch-item, lang: en, name: English, current: $lang}
+			{include lang-switch, lang: cs, name: 'Čeština'}
+			{include lang-switch, lang: en, name: 'English'}
 		</ul>
 	</div>
 {/define}
@@ -189,14 +170,12 @@
 {define user, Nette\Security\User $user}
 	{var $name = $user->getIdentity()?->username ?? ('Guest'|translate)}
 	<div class="dropdown ms-1">
-		{var $userAttrs = [
-			type: button,
-			class: navbar-user,
-			aria-expanded: false,
-			data-bs-toggle: dropdown,
-			data-bs-auto-close: outside,
-		]}
-		<button n:attr="$userAttrs">
+		<button
+			type="button"
+			class="navbar-user"
+			aria-expanded="false"
+			data-bs-toggle="dropdown"
+			data-bs-auto-close="outside">
 			<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
 			<span class="d-none d-lg-block">
 				<span class="navbar-user-name">{$name}</span>
@@ -208,7 +187,7 @@
 		<ul class="dropdown-menu dropdown-menu-end">
 			<li class="dropdown-theme">
 				<span class="dropdown-theme-label">{_'Theme'}</span>
-				<div class="btn-group btn-group-segmented" role="group" aria-label={_'Theme'}>
+				<div class="btn-group btn-group-segmented" role="group" aria-label="{_'Theme'}">
 					<button type="button" class="btn btn-sm" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i>{_'Light'}</button>
 					<button type="button" class="btn btn-sm" data-theme-value="dark"><i class="bi bi-moon" aria-hidden="true"></i>{_'Dark'}</button>
 					<button type="button" class="btn btn-sm" data-theme-value="auto"><i class="bi bi-display" aria-hidden="true"></i>{_'Auto'}</button>
@@ -220,8 +199,8 @@
 
 {* brand: logo and name, a link to the dashboard *}
 {define brand, string $class, int $size}
-	<a n:href=":Backend:Admin:default" class={$class}>
-		<img src="{$basePath}/favicon.svg" width={$size} height={$size} alt="">
+	<a n:href=":Backend:Admin:default" class="{$class}">
+		<img src="{$basePath}/favicon.svg" width="{$size}" height="{$size}" alt="">
 		<span>Backend</span>
 	</a>
 {/define}

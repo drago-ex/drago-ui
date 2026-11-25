@@ -7,15 +7,13 @@
 
 		{* toast: a warning and an error stay until closed and are announced at once *}
 		{var $stays = $toast->stays()}
-		{var $toastAttrs = [
-			class: [toast, toast-status, "theme-$toast->theme"],
-			role: $stays ? alert : status,
-			aria-live: $stays ? assertive : polite,
-			aria-atomic: true,
-			data-bs-autohide: !$stays,
-			data-bs-delay: 5000,
-		]}
-		<div n:attr="$toastAttrs">
+		<div
+			class="{[toast, toast-status, 'theme-' . $toast->theme]}"
+			role="{$stays ? 'alert' : 'status'}"
+			aria-live="{$stays ? 'assertive' : 'polite'}"
+			aria-atomic="{=true}"
+			data-bs-autohide="{$stays ? false : true}"
+			data-bs-delay="5000">
 			<i class="bi {$toast->icon} toast-status-icon" aria-hidden="true"></i>
 			<div class="toast-status-body">
 
@@ -24,7 +22,7 @@
 					{if $toast->message instanceof Nette\HtmlStringable}{$toast->message}{else}{_$toast->message}{/if}
 				</strong>
 			</div>
-			<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label={_'Close'}></button>
+			<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="{_'Close'}"></button>
 		</div>
 	{/foreach}
 </div>

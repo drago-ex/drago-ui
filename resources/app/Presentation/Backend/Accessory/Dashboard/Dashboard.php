@@ -3,14 +3,11 @@
 namespace App\Presentation\Backend\Accessory\Dashboard;
 
 use App\Presentation\Backend\Accessory\Access\Access;
-use Throwable;
-use Tracy\Debugger;
-use Tracy\ILogger;
 
 
 /**
  * The widgets of all DashboardProviders: the tiles and the charts the user may open, each sorted by its order. A
- * provider that fails (e.g. its table does not exist yet) is logged and left out, so the dashboard still works.
+ * provider that fails throws: an error is seen, as in Nette.
  */
 final class Dashboard
 {
@@ -49,14 +46,7 @@ final class Dashboard
 
 		$tiles = $charts = [];
 		foreach ($this->providers as $provider) {
-			try {
-				$widgets = $provider->getWidgets();
-			} catch (Throwable $e) {
-				Debugger::log($e, ILogger::EXCEPTION);
-				continue;
-			}
-
-			foreach ($widgets as $widget) {
+			foreach ($provider->getWidgets() as $widget) {
 				if (!$this->access->isAllowed($widget->destination)) {
 					continue;
 				} elseif ($widget instanceof Tile) {

@@ -1,0 +1,10 @@
+{* Icon of a status (success, danger, warning, info) for the widgets flash-message, toast and modal. *}
+{define status-icon, ?string $type, ?string $class = null, string $fallback = 'bi bi-info-circle'}
+	{var $icons = [
+		success: 'bi bi-check-circle',
+		danger: 'bi bi-exclamation-triangle',
+		warning: 'bi bi-exclamation-circle',
+		info: 'bi bi-info-circle',
+	]}
+	<i class="{[$icons[$type ?? ''] ?? $fallback, $class]}" aria-hidden="true"></i>
+{/define}

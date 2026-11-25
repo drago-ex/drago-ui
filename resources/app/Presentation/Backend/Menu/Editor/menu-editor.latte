@@ -4,18 +4,17 @@
 {* item: handle, icon and label; a group holds its links *}
 {define item, App\Presentation\Backend\Accessory\Menu\MenuNode $node}
 	{var $item = $node->item}
-	<li class="list-group-item sortable-item" data-id={$item->key}>
+	<li class="list-group-item sortable-item" data-id="{$item->key}">
 		<button type="button" class="sortable-handle" aria-label="{_'Move'} {_$item->label}"></button>
 		<i n:if="$item->icon" class="bi {$item->icon}" aria-hidden="true"></i>
 		<span class="list-row-text">{_$item->label}<small n:if="$item->isGroup()">{_'A group of links'}</small></span>
 
 		{* links of a group: a nested list of the same sortable group *}
-		{var $nestedAttrs = [
-			class: 'list-group sortable sortable-nested',
-			data-sortable-group: menu,
-			data-sortable-empty: ('Drop a link here'|translate),
-		]}
-		<ul n:if="$item->isGroup()" n:attr="$nestedAttrs">
+		<ul
+			n:if="$item->isGroup()"
+			class="list-group sortable sortable-nested"
+			data-sortable-group="menu"
+			data-sortable-empty="{('Drop a link here'|translate)}">
 			{foreach $node->children as $child}
 				{include item, node: $child}
 			{/foreach}
@@ -24,12 +23,11 @@
 {/define}
 
 {* editor: the url of Save for the script *}
-{var $editorAttrs = [
-	class: content-box,
-	data-menu-editor: true,
-	data-save-url: $control->link('save!'),
-]}
-<div n:snippet="editor" n:attr="$editorAttrs">
+<div
+	n:snippet="editor"
+	class="content-box"
+	data-menu-editor="true"
+	data-save-url="{$control->link('save!')}">
 
 	{* header: title, what the page does and Save; nothing changes until it *}
 	<header class="mb-4 pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3">
@@ -45,14 +43,12 @@
 	{foreach $sections as $section}
 
 		{* section: its label and its items *}
-		{var $listAttrs = [
-			class: 'list-group sortable mb-4',
-			data-menu-section: $section->key,
-			data-sortable-group: menu,
-			data-sortable-empty: ('Drop a link here'|translate),
-		]}
 		<h3 class="h6 text-uppercase text-body-secondary small mb-2">{_$section->label}</h3>
-		<ul n:attr="$listAttrs">
+		<ul
+			class="list-group sortable mb-4"
+			data-menu-section="{$section->key}"
+			data-sortable-group="menu"
+			data-sortable-empty="{('Drop a link here'|translate)}">
 			{foreach $section->nodes as $node}
 				{include item, node: $node}
 			{/foreach}

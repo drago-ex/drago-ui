@@ -1,0 +1,30 @@
+{* Flash messages as toasts (toast-status), shown and removed by toast.js. *}
+{import 'Shared/@status-icon.latte'}
+{import 'Shared/@close-button.latte'}
+
+{* container: fixed at the bottom right *}
+<div class="toast-container position-fixed bottom-0 end-0 p-3" role="region" aria-label="{='Notifications'|translate}">
+	{varType Drago\Application\UI\Flashes[] $flashes}
+	{foreach $flashes as $flash}
+
+		{* toast: a warning and an error stay until closed and are announced at once, so they are not missed *}
+		{var $stays = in_array($flash->type, [danger, warning], true)}
+		<div
+			class="{['toast', 'toast-status', 'theme-' . $flash->type]}"
+			role="{$stays ? 'alert' : 'status'}"
+			aria-live="{$stays ? 'assertive' : 'polite'}"
+			aria-atomic="true"
+			data-bs-delay="3000"
+			data-bs-autohide="{$stays ? false : true}"
+		>
+			{include status-icon, type: $flash->type, class: toast-status-icon}
+			<div class="toast-status-body">
+				<strong class="toast-status-title">
+					{$flash->message|translate}
+				</strong>
+			</div>
+			{include close-button, dismiss: toast}
+		</div>
+	{/foreach}
+</div>
+

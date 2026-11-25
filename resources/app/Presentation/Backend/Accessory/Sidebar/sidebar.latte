@@ -22,7 +22,7 @@
 		{if $node->item->isGroup()}
 
 			{* group: open by itself when one of its links is the current page (SidebarMenu of compostrap) *}
-			<a class={[list-link, link-arrow, $current ? link-current]}>
+			<a class="{[list-link, link-arrow, $current ? link-current]}">
 				{include label, node: $node}
 			</a>
 			<ul class="list-unstyled list-hidden">
@@ -32,12 +32,10 @@
 			</ul>
 
 		{else}
-			{var $linkAttrs = [
-				href: $presenter->link($node->item->destination->link),
-				class: [list-link, $current ? link-current],
-				aria-current: $current ? page,
-			]}
-			<a n:attr="$linkAttrs">
+			<a
+				href="{$presenter->link($node->item->destination->link)}"
+				class="{[list-link, $current ? link-current]}"
+				aria-current="{$current ? 'page' : null}">
 				{include label, node: $node}
 			</a>
 		{/if}

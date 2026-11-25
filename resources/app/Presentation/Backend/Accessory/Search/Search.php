@@ -6,15 +6,12 @@ use App\Presentation\Backend\Accessory\Access\Access;
 use App\Presentation\Backend\Accessory\Menu\Menu;
 use App\Presentation\Backend\Accessory\Menu\MenuNode;
 use Nette\Utils\Strings;
-use Throwable;
-use Tracy\Debugger;
-use Tracy\ILogger;
 
 
 /**
  * The search of the administration: the pages of the menu the user sees (by their translated labels) and the results
- * of every SearchProvider, each group at most $limit results the user may open. A provider that fails is logged and
- * left out, so the search still works.
+ * of every SearchProvider, each group at most $limit results the user may open. A provider that fails throws: an error is
+ * seen, as in Nette.
  */
 final class Search
 {
@@ -72,15 +69,8 @@ final class Search
 		}
 
 		foreach ($this->providers as $provider) {
-			try {
-				$results = $provider->search($query, $this->limit);
-			} catch (Throwable $e) {
-				Debugger::log($e, ILogger::EXCEPTION);
-				continue;
-			}
-
 			$results = array_values(array_filter(
-				$results,
+				$provider->search($query, $this->limit),
 				fn(SearchResult $result): bool => $this->access->isAllowed($result->destination),
 			));
 			if ($results !== []) {

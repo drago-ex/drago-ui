@@ -6,7 +6,6 @@ use App\Presentation\Backend\Accessory\Access\Access;
 use App\Presentation\Backend\Accessory\Menu\Storage\MenuLayout;
 use App\Presentation\Backend\Accessory\Menu\Storage\MenuStorage;
 use App\Presentation\Backend\Accessory\Notification\Notifications;
-use Nette\Application\UI\InvalidLinkException;
 use Nette\Application\UI\Presenter;
 
 
@@ -114,8 +113,8 @@ final class Menu
 	/**
 	 * Whether the page of the item is the current one; a group when one of its links is. A link is current on every
 	 * page of its presenter (its edit and detail pages too), unless more links lead to the same presenter: then each
-	 * only on its own action, or all of them would be marked. A link to a presenter that does not exist (a package
-	 * removed, a typo in its provider) is never current instead of breaking every page of the administration.
+	 * only on its own action, or all of them would be marked. A link to a presenter that does not exist is an
+	 * error (InvalidLinkException), as in Nette.
 	 */
 	public function isCurrent(Presenter $presenter, MenuNode $node): bool
 	{
@@ -135,11 +134,7 @@ final class Menu
 		}
 
 		$shared = isset($this->collect()['shared'][$destination->resource]);
-		try {
-			return $presenter->isLinkCurrent($shared ? $destination->link : $destination->getPresenterPattern());
-		} catch (InvalidLinkException) {
-			return false;
-		}
+		return $presenter->isLinkCurrent($shared ? $destination->link : $destination->getPresenterPattern());
 	}
 
 

@@ -21,7 +21,6 @@
 			</div>
 		</div>
 
-		{* empty: no package has its numbers here yet *}
 		<div n:if="!$tiles && !$charts" class="empty">
 			<span class="empty-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
 			<p class="empty-title">{_'No numbers yet'}</p>
@@ -31,7 +30,7 @@
 
 	{* charts: wide (8 of 12 columns) or narrow (4) *}
 	<div n:if="$charts" class="row g-3 mb-3">
-		<div n:foreach="$charts as $chart" class={$chart->wide ? col-xl-8 : col-xl-4}>
+		<div n:foreach="$charts as $chart" class="{$chart->wide ? col-xl-8 : col-xl-4}">
 			<div class="content-box h-100">
 				<header class="mb-3 pb-2 border-bottom">
 					<h2 class="h5 mb-1">
@@ -43,7 +42,7 @@
 				{* chart of compostrap: the series names translated *}
 				{var $data = $chart->toData(fn(string $name): string => ($name|translate))}
 				<div class="chart" style="--chart-height: 17rem">
-					<canvas data-chart={$data} aria-label={_$chart->title}></canvas>
+					<canvas data-chart="{$data}" aria-label="{_$chart->title}"></canvas>
 				</div>
 			</div>
 		</div>
