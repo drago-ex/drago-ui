@@ -249,9 +249,6 @@ function createNotifications(array $notifications, User $user): Notifications
 
 final class LayoutTemplate extends Nette\Bridges\ApplicationLatte\Template
 {
-	/** @var list<Notification> */
-	public array $notifications = [];
-
 	/** @var array<int, stdClass> */
 	public array $flashes = [];
 }

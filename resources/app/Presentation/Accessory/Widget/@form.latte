@@ -28,7 +28,7 @@
 		default => 'form-control',
 	}}
 	<div class="{['col-md-' . $columns, form-error]}">
-		{label $name, class: 'form-label fw-semibold' /}
+		{label $name, class: form-label /}
 		{input $name, class: [$base, $class], rows: $type === 'textarea' ? $rows}
 	</div>
 {/define}
@@ -54,7 +54,7 @@
 	?string $label = null,
 }
 	<div class="{['col-md-' . $columns, form-error]}">
-		<div n:if="$label" class="form-label fw-semibold">{$label|translate}</div>
+		<div n:if="$label" class="form-label">{$label|translate}</div>
 		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
 			{input $control:$key, class: form-check-input}
 			{label $control:$key, class: form-check-label /}

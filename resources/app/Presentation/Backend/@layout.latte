@@ -1,5 +1,4 @@
 {templateType App\Presentation\Backend\BackendTemplate}
-{varType Nette\Security\User $user}
 {import '../Accessory/Widget/@nav-lang-switch.latte'}
 
 <!doctype html>
@@ -54,25 +53,13 @@
 						>
 							<i class="bi bi-layout-sidebar" aria-hidden="true"></i>
 						</button>
-
 						{control breadcrumb}
 					</div>
 
 					<div class="ms-auto d-flex align-items-center gap-1">
-						<button
-							type="button"
-							class="navbar-icon"
-							aria-label="{='Search'|translate}"
-							data-bs-toggle="modal"
-							data-bs-target="#search"
-						>
-							<i class="bi bi-search" aria-hidden="true"></i>
-							<span class="navbar-icon-text d-none d-lg-inline">{='Search'|translate}</span>
-						</button>
 
-						<div n:snippet="notifications" class="d-flex">
-							{include notifications, notifications: $notifications}
-						</div>
+						{control search:button}
+						{control notifications}
 
 						{include language, lang: $lang}
 						{include user, user: $user}
@@ -92,13 +79,9 @@
 			</header>
 
 			<div class="container-fluid">
-				<main>
+				<main class="mb-3">
 					{include content}
 				</main>
-
-				<footer class="text-end mt-3 mb-3">
-					<p class="text-muted">Vite + Nette - ready to code!</p>
-				</footer>
 			</div>
 		</div>
 	</div>
@@ -111,7 +94,7 @@
 		n:snippet="message"
 		class="toast-container position-fixed bottom-0 end-0 p-3"
 		role="region"
-		aria-label="{='Notifications'|translate}"
+		aria-label="{='Messages'|translate}"
 		data-naja-snippet-append
 	>
 		{include '../Accessory/Widget/@msg-toast.latte', flashes: $flashes}
@@ -119,38 +102,17 @@
 </body>
 </html>
 
-{define notifications, array $notifications}
-	<div n:if="$notifications" class="dropdown">
+{define language, string $lang}
+	<div class="dropdown">
 		<button
 			type="button"
 			class="navbar-icon"
 			aria-expanded="false"
-			aria-label="{='Notifications'|translate}"
 			data-bs-toggle="dropdown"
 		>
-			<i class="bi bi-bell" aria-hidden="true"></i>
-			<span class="status-dot status-dot-pulse theme-danger"></span>
-			<span class="navbar-icon-text d-none d-lg-inline">{='Notifications'|translate}</span>
-		</button>
-
-		<ul class="dropdown-menu dropdown-menu-end">
-			<li>
-				<h6 class="dropdown-header">{='Waiting for you'|translate}</h6>
-			</li>
-			<li n:foreach="$notifications as $notification">
-				<a n:href="$notification->destination->link" class="dropdown-item d-flex align-items-center gap-3">
-					<span class="me-auto">{$notification->label|translate}</span>
-					<span class="badge badge-subtle theme-primary">{$notification->count}</span>
-				</a>
-			</li>
-		</ul>
-	</div>
-{/define}
-
-{define language, string $lang}
-	<div class="dropdown">
-		<button type="button" class="navbar-icon" data-bs-toggle="dropdown" aria-expanded="false">
-			<i class="bi bi-translate" aria-hidden="true"></i><span class="visually-hidden">{='Language'|translate}: </span><span class="navbar-icon-text">{$lang|upper}</span>
+			<i class="bi bi-translate" aria-hidden="true"></i>
+			<span class="visually-hidden">{='Language'|translate}: </span>
+			<span class="navbar-icon-text">{$lang|upper}</span>
 		</button>
 		<ul class="dropdown-menu dropdown-menu-end">
 			<li>
@@ -183,9 +145,18 @@
 			<li class="dropdown-theme">
 				<span class="dropdown-theme-label">{='Theme'|translate}</span>
 				<div class="btn-group btn-group-segmented" role="group" aria-label="{='Theme'|translate}">
-					<button type="button" class="btn btn-sm" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i>{='Light'|translate}</button>
-					<button type="button" class="btn btn-sm" data-theme-value="dark"><i class="bi bi-moon" aria-hidden="true"></i>{='Dark'|translate}</button>
-					<button type="button" class="btn btn-sm" data-theme-value="auto"><i class="bi bi-display" aria-hidden="true"></i>{='Auto'|translate}</button>
+					<button type="button" class="btn btn-sm" data-theme-value="light">
+						<i class="bi bi-sun" aria-hidden="true"></i>
+						{='Light'|translate}
+					</button>
+					<button type="button" class="btn btn-sm" data-theme-value="dark">
+						<i class="bi bi-moon" aria-hidden="true"></i>
+						{='Dark'|translate}
+					</button>
+					<button type="button" class="btn btn-sm" data-theme-value="auto">
+						<i class="bi bi-display" aria-hidden="true"></i>
+						{='Auto'|translate}
+					</button>
 				</div>
 			</li>
 		</ul>

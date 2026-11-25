@@ -1,0 +1,30 @@
+{templateType Drago\UI\Backend\Notification\NotificationControlTemplate}
+
+<div n:snippet="bell" class="d-flex">
+	<div n:if="$notifications" class="dropdown">
+		<button
+			type="button"
+			class="navbar-icon"
+			aria-expanded="false"
+			aria-label="{='Notifications'|translate}"
+			data-bs-toggle="dropdown"
+		>
+			<i class="bi bi-bell" aria-hidden="true"></i>
+			<span class="status-dot status-dot-pulse theme-danger"></span>
+			<span class="navbar-icon-text d-none d-lg-inline">{='Notifications'|translate}</span>
+		</button>
+
+		<ul class="dropdown-menu dropdown-menu-end">
+			<li><h6 class="dropdown-header">{='Waiting for you'|translate}</h6></li>
+			<li n:foreach="$notifications as $notification">
+				<a
+					href="{$presenter->link($notification->destination->link)}"
+					class="dropdown-item d-flex align-items-center gap-3"
+				>
+					<span class="me-auto">{$notification->label|translate}</span>
+					<span class="badge badge-subtle theme-primary">{$notification->count}</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+</div>

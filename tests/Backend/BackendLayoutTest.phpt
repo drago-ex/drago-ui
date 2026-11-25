@@ -12,6 +12,9 @@ use Drago\UI\Backend\Menu\MenuItem;
 use Drago\UI\Backend\Menu\Sidebar\SidebarControl;
 use Drago\UI\Backend\Menu\Sidebar\SidebarControlFactory;
 use Drago\UI\Backend\Notification\Notification;
+use Drago\UI\Backend\Notification\NotificationControl;
+use Drago\UI\Backend\Notification\NotificationControlFactory;
+use Drago\UI\Backend\Notification\Notifications;
 use Drago\UI\Backend\Search\Search;
 use Drago\UI\Backend\Search\SearchControl;
 use Drago\UI\Backend\Search\SearchControlFactory;
@@ -58,7 +61,6 @@ function createPresenter(bool $ajax): LayoutPresenter
 	);
 
 	$presenter->injectBackendLayout(
-		createNotifications($notifications, $user),
 		new class ($menu) implements SidebarControlFactory {
 			public function __construct(
 				private Menu $menu,
@@ -95,6 +97,18 @@ function createPresenter(bool $ajax): LayoutPresenter
 				return new SearchControl($this->search);
 			}
 		},
+		new class (createNotifications($notifications, $user)) implements NotificationControlFactory {
+			public function __construct(
+				private Notifications $notifications,
+			) {
+			}
+
+
+			public function create(): NotificationControl
+			{
+				return new NotificationControl($this->notifications);
+			}
+		},
 	);
 
 	return $presenter;
@@ -107,16 +121,16 @@ test('The components of the layout come from their factories', function () {
 	Assert::type(SidebarControl::class, $presenter['sidebar']);
 	Assert::type(BreadcrumbControl::class, $presenter['breadcrumb']);
 	Assert::type(SearchControl::class, $presenter['search']);
+	Assert::type(NotificationControl::class, $presenter['notifications']);
 });
 
 
-test('Before rendering the template gets the notifications the user may open', function () {
+test('A request without AJAX redraws nothing', function () {
 	$presenter = createPresenter(ajax: false);
 	Arrays::invoke($presenter->onRender, $presenter);
 
-	Assert::count(1, $presenter->template->notifications);
-	Assert::same('Articles to review', $presenter->template->notifications[0]->label);
-	Assert::false($presenter->isControlInvalid('notifications'));
+	Assert::false($presenter['notifications']->isControlInvalid());
+	Assert::false($presenter['sidebar']->isControlInvalid());
 });
 
 
@@ -124,7 +138,7 @@ test('An AJAX request redraws the notifications and the badges, not the whole si
 	$presenter = createPresenter(ajax: true);
 	Arrays::invoke($presenter->onRender, $presenter);
 
-	Assert::true($presenter->isControlInvalid('notifications'));
+	Assert::true($presenter['notifications']->isControlInvalid());
 	Assert::true($presenter['sidebar']->isControlInvalid('badges'));
 	Assert::false($presenter['sidebar']->isControlInvalid('menu'));
 	Assert::false($presenter->isControlInvalid('message'));

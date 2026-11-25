@@ -3,7 +3,7 @@
 {define label, Drago\UI\Backend\Menu\MenuNode $node}
 	<div class="clearfix">
 		<div class="float-start">
-			<span n:if="$node->item->icon" class="list-icon"><i class="bi {$node->item->icon} bell" aria-hidden="true"></i></span>{$node->item->label|translate}
+			<span n:if="$node->item->icon" class="list-icon"><i class="bi {$node->item->icon}" aria-hidden="true"></i></span>{$node->item->label|translate}
 		</div>
 
 		{* counts are redrawn without the links *}

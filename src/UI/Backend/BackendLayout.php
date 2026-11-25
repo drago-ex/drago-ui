@@ -6,7 +6,8 @@ use Drago\UI\Backend\Breadcrumb\BreadcrumbControl;
 use Drago\UI\Backend\Breadcrumb\BreadcrumbControlFactory;
 use Drago\UI\Backend\Menu\Sidebar\SidebarControl;
 use Drago\UI\Backend\Menu\Sidebar\SidebarControlFactory;
-use Drago\UI\Backend\Notification\Notifications;
+use Drago\UI\Backend\Notification\NotificationControl;
+use Drago\UI\Backend\Notification\NotificationControlFactory;
 use Drago\UI\Backend\Search\SearchControl;
 use Drago\UI\Backend\Search\SearchControlFactory;
 use Nette\Application\UI\Presenter;
@@ -14,7 +15,7 @@ use Nette\Application\UI\Presenter;
 
 /**
  * Components of the backend layout: sidebar, breadcrumb, search and notifications.
- * The template needs the property `array $notifications`, the layout the snippets `notifications` and `message`.
+ * The layout needs the snippet `message` for the toasts.
  *
  * @phpstan-require-extends Presenter
  */
@@ -23,25 +24,25 @@ trait BackendLayout
 	private SidebarControlFactory $sidebarFactory;
 	private BreadcrumbControlFactory $breadcrumbFactory;
 	private SearchControlFactory $searchFactory;
+	private NotificationControlFactory $notificationFactory;
 
 
 	public function injectBackendLayout(
-		Notifications $notifications,
 		SidebarControlFactory $sidebarFactory,
 		BreadcrumbControlFactory $breadcrumbFactory,
 		SearchControlFactory $searchFactory,
+		NotificationControlFactory $notificationFactory,
 	): void
 	{
 		$this->sidebarFactory = $sidebarFactory;
 		$this->breadcrumbFactory = $breadcrumbFactory;
 		$this->searchFactory = $searchFactory;
+		$this->notificationFactory = $notificationFactory;
 
-		$this->onRender[] = function () use ($notifications): void {
-			$this->template->notifications = $notifications->getNotifications();
-
+		$this->onRender[] = function (): void {
 			// any AJAX request may change the counts; only the badges are redrawn, the links keep their scripts
 			if ($this->isAjax()) {
-				$this->redrawControl('notifications');
+				$this['notifications']->redrawControl();
 				$this['sidebar']->redrawControl('badges');
 
 				// the flash messages of this request, appended as toasts
@@ -68,5 +69,11 @@ trait BackendLayout
 	protected function createComponentSearch(): SearchControl
 	{
 		return $this->searchFactory->create();
+	}
+
+
+	protected function createComponentNotifications(): NotificationControl
+	{
+		return $this->notificationFactory->create();
 	}
 }

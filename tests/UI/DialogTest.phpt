@@ -16,7 +16,7 @@ test('A modal has a header with the title and the close button', function () {
 	{/embed}");
 
 	Assert::true($dom->has('div#edit.modal.fade[data-bs-backdrop=static][aria-labelledby=edit-label]'));
-	Assert::same('Edit', (string) $dom->find('.modal-header h1#edit-label.modal-title')[0]);
+	Assert::same('Edit', (string) $dom->find('.modal-dialog-centered .modal-header h2#edit-label.modal-title.h5')[0]);
 	Assert::true($dom->has('.modal-header button.btn-close[data-bs-dismiss=modal][aria-label="[Close]"]'));
 	Assert::true($dom->has('.modal-body > p'));
 	Assert::false($dom->has('.modal-footer'));

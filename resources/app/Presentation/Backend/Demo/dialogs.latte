@@ -35,7 +35,7 @@
 		{import '../../Accessory/Widget/@dialog-dismiss.latte'}
 		{block title}{='Edit article'|translate}{/block}
 		{block body}
-			<label for="demo-title" class="form-label fw-semibold">{='Title'|translate}</label>
+			<label for="demo-title" class="form-label">{='Title'|translate}</label>
 			<input id="demo-title" type="text" class="form-control" value="First steps with the new administration">
 		{/block}
 		{block footer}
@@ -63,8 +63,8 @@
 		{block title}{='Comments'|translate}{/block}
 		{block body}
 			<p>{='Comments are open, a panel at the side keeps the page in view.'|translate}</p>
-			<div class="d-flex gap-2">
-				{include dismiss-button, type: 'offcanvas'}
+			<div class="offcanvas-actions">
+				{include dismiss-button, type: 'offcanvas', label: 'Cancel'}
 				{var $approveAttrs = [class: [btn, btn-primary, ajax], data-bs-dismiss: offcanvas, data-naja-history: off]}
 				<a n:href="toast!, type: success" n:attr="$approveAttrs">{='Approve all'|translate}</a>
 			</div>

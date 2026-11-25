@@ -6,7 +6,7 @@
 	bool $locked = false,
 }
 	<div class="{['col-md-' . $columns, form-error]}">
-		{label $name, class: 'form-label fw-semibold' /}
+		{label $name, class: form-label /}
 		{input $name, class: [form-select, select-tom, $class], data-locked: $locked ?: null}
 	</div>
 {/define}

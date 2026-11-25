@@ -18,7 +18,7 @@
 	aria-hidden="true"
 	data-bs-backdrop="static"
 >
-	<div n:class="'modal-dialog', $confirm ? 'modal-dialog-centered modal-confirm', $theme ? 'theme-' . $theme">
+	<div n:class="'modal-dialog modal-dialog-centered', $confirm ? modal-confirm, $theme ? 'theme-' . $theme">
 		<div class="modal-content">
 			<div n:if="$theme" class="modal-status"></div>
 			{if $confirm}
@@ -32,7 +32,7 @@
 				</div>
 			{else}
 				<div class="modal-header">
-					<h1 class="modal-title fs-5" id="{$labelId}">{include title}</h1>
+					<h2 class="modal-title h5" id="{$labelId}">{include title}</h2>
 					{include close-button, dismiss: modal}
 				</div>
 				<div n:ifcontent class="modal-body">

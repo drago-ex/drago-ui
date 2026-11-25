@@ -43,4 +43,5 @@ services:
 	- Drago\UI\Backend\Menu\Sidebar\SidebarControlFactory
 	- Drago\UI\Backend\Breadcrumb\BreadcrumbControlFactory
 	- Drago\UI\Backend\Search\SearchControlFactory
+	- Drago\UI\Backend\Notification\NotificationControlFactory
 	- Drago\UI\Backend\Menu\Editor\MenuEditorControlFactory

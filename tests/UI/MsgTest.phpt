@@ -52,6 +52,7 @@ test('A success toast hides, an error stays and is announced at once', function 
 	Assert::same('alert', (string) $danger['role']);
 	Assert::same('assertive', (string) $danger['aria-live']);
 	Assert::same('false', (string) $danger['data-bs-autohide']);
+	Assert::true($dom->has('.theme-danger > i.bi-exclamation-octagon.toast-status-icon'));
 });
 
 

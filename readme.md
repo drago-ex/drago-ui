@@ -37,13 +37,13 @@ In `vendor/drago-ex/drago-ui` (namespace `Drago\UI\Backend`), not edited by the 
 
 | folder | what it is |
 |---|---|
-| `src/UI/Backend/BackendLayout.php` | the trait of the base presenter: the components of the layout and the notifications |
+| `src/UI/Backend/BackendLayout.php` | the trait of the base presenter: the components of the layout (sidebar, breadcrumb, search, notifications) |
 | `src/UI/Backend/Menu` | the menu: the items of every `MenuProvider` in the order of the administrator (`Storage`); the sidebar, the breadcrumb and the search read it |
 | `src/UI/Backend/Menu/Sidebar` | the sidebar: the menu in sections, groups with submenus, the numbers of the notifications |
 | `src/UI/Backend/Menu/Editor` | the editor of the order of the menu |
 | `src/UI/Backend/Breadcrumb` | the breadcrumb in the navbar, made from the menu |
 | `src/UI/Backend/Search` | the search dialog: the pages of the menu and the results of every `SearchProvider` |
-| `src/UI/Backend/Notification` | what waits for the user: the bell in the navbar and the numbers of the menu |
+| `src/UI/Backend/Notification` | what waits for the user: the bell in the navbar (a control) and the numbers of the menu |
 | `src/UI/Backend/Dashboard` | the tiles and the charts of every `DashboardProvider` |
 | `src/UI/Backend/Access` | whether the user may open a link (ACL of drago-ex/permission) |
 | `src/assets` | the scripts of the search and of the menu editor (npm `drago-ui/search`, `drago-ui/menu-editor`) |
@@ -252,7 +252,8 @@ The paths below are written from a page in `app/Presentation/Backend/<Presenter>
 
 `id` (required), `theme` (`danger`, `warning`, `success`, `info`, …: a colored line at the top), `confirm` (a narrow
 centered confirmation with a large icon of the theme), `icon` (icon of a confirmation instead of the one of the
-theme). A click outside does not close it. The body and the footer are left out when they are empty.
+theme). The modal is centered and a click outside does not close it. The body and the footer are left out when
+they are empty.
 
 ### Offcanvas
 
@@ -324,7 +325,8 @@ the right. The header is left out when the title, the subtitle and the buttons a
 {/embed}
 ```
 
-A responsive table with hover: `id`, `caption` (translated). The head is left out when it is empty.
+A responsive table with hover: `id`, `caption` (translated, also the name of the scrolled region). A wide table
+scrolls by the keyboard too. The head is left out when it is empty.
 
 ### Flash messages and toasts
 
@@ -343,7 +345,7 @@ The flash messages as dismissible alerts with the color and the icon of their ty
 	n:snippet="message"
 	class="toast-container position-fixed bottom-0 end-0 p-3"
 	role="region"
-	aria-label="{='Notifications'|translate}"
+	aria-label="{='Messages'|translate}"
 	data-naja-snippet-append
 >
 	{include '../Accessory/Widget/@msg-toast.latte', flashes: $flashes}

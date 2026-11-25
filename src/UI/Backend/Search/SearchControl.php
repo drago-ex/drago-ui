@@ -37,6 +37,14 @@ class SearchControl extends BaseControl
 	}
 
 
+	/** Renders the button opening the dialog: {control search:button}. */
+	public function renderButton(): void
+	{
+		$this->template->id = self::Id;
+		$this->template->render(__DIR__ . '/search-button.latte');
+	}
+
+
 	#[Requires(ajax: true)]
 	public function handleSearch(string $q = ''): void
 	{
