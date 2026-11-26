@@ -4,10 +4,10 @@
 	{foreach $crumbs as $crumb}
 		<li n:if="!$iterator->first" class="breadcrumb-divider" aria-hidden="true"></li>
 		<li class="breadcrumb-item">
+			{var $href = !$iterator->last && $crumb->link ? $presenter->link($crumb->link, $crumb->args)}
 			<a
-				n:attr="href: !$iterator->last && $crumb->link ? $presenter->link($crumb->link, $crumb->args)"
-				class="{[breadcrumb-link, $iterator->last ? active]}"
-				aria-current="{$iterator->last ? 'page' : null}"
+				n:attr="href: $href, aria-current: $iterator->last ? 'page'"
+				class="{['breadcrumb-link', $iterator->last ? 'active']}"
 			>
 				{$crumb->label|translate}
 			</a>

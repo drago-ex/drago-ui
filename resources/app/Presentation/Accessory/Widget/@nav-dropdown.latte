@@ -11,7 +11,7 @@
 		{$name|translate}
 	</button>
 
-	<ul n:class="dropdown-menu, $align ? 'dropdown-menu-' . $align">
+	<ul class="{['dropdown-menu', $align ? 'dropdown-menu-' . $align]}">
 		{block menu}{/block}
 	</ul>
 </div>

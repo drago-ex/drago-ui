@@ -6,10 +6,12 @@
 {foreach $flashes as $flash}
 	<div
 		class="{['alert', 'alert-' . $flash->type, 'd-flex', 'align-items-center', 'gap-2', 'alert-dismissible', 'fade', 'show', 'mt-2']}"
-		role="{in_array($flash->type, [danger, warning], true) ? 'alert' : 'status'}"
+		role="{in_array($flash->type, ['danger', 'warning'], true) ? 'alert' : 'status'}"
 	>
 		{include status-icon, type: $flash->type}
-		<span>{$flash->message|translate}</span>
-		{include close-button, dismiss: alert}
+		{* a message in HTML is printed as it is, a text is translated *}
+		{var $message = $flash->message instanceof Nette\HtmlStringable ? $flash->message : ($flash->message|translate)}
+		<span>{$message}</span>
+		{include close-button, dismiss: 'alert'}
 	</div>
 {/foreach}

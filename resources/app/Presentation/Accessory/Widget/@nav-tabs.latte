@@ -12,7 +12,7 @@
 			id="{$id}-{$key}-tab"
 			type="button"
 			role="tab"
-			class="{['btn btn-secondary btn-sm', $key === $current ? active]}"
+			class="{['btn', 'btn-secondary', 'btn-sm', $key === $current ? 'active']}"
 			aria-controls="{$id}-{$key}"
 			aria-selected="{$key === $current}"
 			data-bs-toggle="pill"
@@ -28,7 +28,7 @@
 			id="{$id}-{$key}"
 			tabindex="0"
 			role="tabpanel"
-			class="{[tab-pane, fade, $key === $current ? 'show active']}"
+			class="{['tab-pane', 'fade', $key === $current ? 'show active']}"
 			aria-labelledby="{$id}-{$key}-tab"
 		>
 			{include block $key}

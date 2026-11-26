@@ -22,7 +22,7 @@
 	{var $current = $control->isCurrent($node)}
 	<li>
 		{if $node->item->isGroup()}
-			<a class="{[list-link, link-arrow, $current ? link-current]}">
+			<a class="{['list-link', 'link-arrow', $current ? 'link-current']}">
 				{include label, node: $node}
 			</a>
 			<ul class="list-unstyled list-hidden">
@@ -32,9 +32,9 @@
 			</ul>
 		{else}
 			<a
+				n:attr="aria-current: $current ? 'page'"
 				href="{$presenter->link($node->item->destination->link)}"
-				class="{[list-link, $current ? link-current]}"
-				aria-current="{$current ? 'page' : null}"
+				class="{['list-link', $current ? 'link-current']}"
 			>
 				{include label, node: $node}
 			</a>

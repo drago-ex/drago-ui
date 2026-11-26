@@ -6,11 +6,11 @@
 
 {* focusable, so a wide table scrolls by the keyboard *}
 <div
-	n:attr="role: $caption ? region, aria-label: $caption ? ($caption|translate)"
+	n:attr="role: $caption ? 'region', aria-label: $caption ? ($caption|translate)"
 	class="table-responsive"
 	tabindex="0"
 >
-	<table n:class="'table align-middle table-hover mb-0', $caption ? 'caption-top'" n:attr="id: $id">
+	<table n:attr="id: $id" class="{['table', 'align-middle', 'table-hover', 'mb-0', $caption ? 'caption-top']}">
 		<caption n:if="$caption">{$caption|translate}</caption>
 		<thead n:ifcontent>{block head}{/block}</thead>
 		<tbody>{block body}{/block}</tbody>

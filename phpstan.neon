@@ -7,6 +7,10 @@ parameters:
 		- src
 		- resources/app
 		- tests
+	# the tests of Nette Tester are .phpt
+	fileExtensions:
+		- php
+		- phpt
 	# the base classes of Drago Project, which resources/app extends
 	scanDirectories:
 		- stubs

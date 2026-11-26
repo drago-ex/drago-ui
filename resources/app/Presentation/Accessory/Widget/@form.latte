@@ -6,7 +6,7 @@
 	?string $najaHistory = null,
 }
 
-<form n:name="$name" n:class="$grid ? 'row g-3', $class" n:attr="data-naja-history: $najaHistory">
+<form n:name="$name" n:attr="data-naja-history: $najaHistory" class="{[$grid ? 'row g-3', $class]}">
 	<div n:if="$form->hasErrors()" class="col-12">
 		<ul class="alert alert-danger list-unstyled mb-0" role="alert">
 			<li n:foreach="$form->getErrors() as $error">{$error|translate}</li>
@@ -22,13 +22,10 @@
 	?string $class = null,
 	int $rows = 3,
 }
-	{var $base = match ($type) {
-		'select' => 'form-select',
-		'range' => 'form-range',
-		default => 'form-control',
-	}}
-	<div class="{['col-md-' . $columns, form-error]}">
-		{label $name, class: form-label /}
+	{* a map, not match: the Latte plugin of PhpStorm does not read braces inside a tag *}
+	{var $base = ['select' => 'form-select', 'range' => 'form-range'][$type] ?? 'form-control'}
+	<div class="{['col-md-' . $columns, 'form-error']}">
+		{label $name, class: 'form-label' /}
 		{input $name, class: [$base, $class], rows: $type === 'textarea' ? $rows}
 	</div>
 {/define}
@@ -39,10 +36,10 @@
 	?string $class = null,
 	bool $switch = false,
 }
-	<div class="{['col-md-' . $columns, form-error]}">
-		<div n:class="form-check, $switch ? form-switch">
-			{input $name:, class: [form-check-input, $class], role: $switch ? switch}
-			{label $name:, class: form-check-label /}
+	<div class="{['col-md-' . $columns, 'form-error']}">
+		<div class="{['form-check', $switch ? 'form-switch']}">
+			{input $name:, class: ['form-check-input', $class], role: $switch ? 'switch'}
+			{label $name:, class: 'form-check-label' /}
 		</div>
 	</div>
 {/define}
@@ -53,11 +50,11 @@
 	int $columns = 12,
 	?string $label = null,
 }
-	<div class="{['col-md-' . $columns, form-error]}">
+	<div class="{['col-md-' . $columns, 'form-error']}">
 		<div n:if="$label" class="form-label">{$label|translate}</div>
 		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
-			{input $control:$key, class: form-check-input}
-			{label $control:$key, class: form-check-label /}
+			{input $control:$key, class: 'form-check-input'}
+			{label $control:$key, class: 'form-check-label' /}
 		</div>
 	</div>
 {/define}

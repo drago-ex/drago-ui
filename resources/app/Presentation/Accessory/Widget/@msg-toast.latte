@@ -10,7 +10,7 @@
 	info: 'bi bi-info-circle',
 ]}
 {foreach $flashes as $flash}
-	{var $stays = in_array($flash->type, [danger, warning], true)}
+	{var $stays = in_array($flash->type, ['danger', 'warning'], true)}
 	<div
 		class="{['toast', 'toast-status', 'theme-' . $flash->type]}"
 		role="{$stays ? 'alert' : 'status'}"
@@ -19,13 +19,15 @@
 		data-bs-delay="3000"
 		data-bs-autohide="{$stays ? false : true}"
 	>
-		{var $icon = $icons[$flash->type] ?? $icons[info]}
-		<i class="{[$icon, toast-status-icon]}" aria-hidden="true"></i>
+		{var $icon = $icons[$flash->type] ?? $icons['info']}
+		<i class="{[$icon, 'toast-status-icon']}" aria-hidden="true"></i>
+		{* a message in HTML is printed as it is, a text is translated *}
+		{var $message = $flash->message instanceof Nette\HtmlStringable ? $flash->message : ($flash->message|translate)}
 		<div class="toast-status-body">
 			<strong class="toast-status-title">
-				{$flash->message|translate}
+				{$message}
 			</strong>
 		</div>
-		{include close-button, dismiss: toast}
+		{include close-button, dismiss: 'toast'}
 	</div>
 {/foreach}

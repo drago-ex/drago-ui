@@ -244,7 +244,7 @@ The paths below are written from a page in `app/Presentation/Backend/<Presenter>
 ### Modal
 
 ```latte
-{embed '../../Accessory/Widget/@dialog-modal.latte', id: $modalId, theme: danger, confirm: true}
+{embed '../../Accessory/Widget/@dialog-modal.latte', id: $modalId, theme: 'danger', confirm: true}
 	{block title}{='Confirm delete'|translate}{/block}
 	<p n:block="body">{='Are you sure?'|translate}</p>
 {/embed}
@@ -268,14 +268,41 @@ they are empty.
 `id` (required), `size` (width of the panel, `61rem` by default, e.g. `100vw` for the whole screen). The block
 `header` stands between the title and the close button, e.g. for tabs.
 
-A component with the `Drago\Component\Component` trait of drago-ex/component opens the modal or the offcanvas from a
-signal and closes them: the Naja extensions of `assets/widget` read its payload (`modal` or `offcanvas` with the id,
-`close` to hide all).
+A control with the trait `Drago\UI\Dialog` opens the modal or the offcanvas from an AJAX signal and closes them; the
+Naja extensions of `assets/widget` read its payload (`modal` or `offcanvas` with the id, `close` to hide all):
+
+```php
+class ArticleControl extends Control
+{
+	use Dialog;
+
+	public function render(): void
+	{
+		$this->template->modalId = $this->getDialogId(self::Modal);
+		// …
+	}
+
+	#[Requires(ajax: true)]
+	public function handleEdit(int $id): void
+	{
+		// … fill the form
+		$this->openModal('modal');
+	}
+}
+```
+
+```latte
+{embed '../../Accessory/Widget/@dialog-modal.latte', id: $modalId}…{/embed}
+```
+
+`getDialogId()` gives the id of the element (`<unique id of the control>-modal`), `openModal()` and `openOffcanvas()`
+send it and redraw the given snippet, `closeDialogs()` hides all. A second dialog of a control takes its own name:
+`getDialogId('comments')` and `openOffcanvas(name: 'comments')`.
 
 ### Dropdown
 
 ```latte
-{embed '../../Accessory/Widget/@nav-dropdown.latte', name: 'Actions', icon: 'bi bi-gear', align: end}
+{embed '../../Accessory/Widget/@nav-dropdown.latte', name: 'Actions', icon: 'bi bi-gear', align: 'end'}
 	{block menu}
 		{include item, name: 'Edit', link: 'edit'}
 		{include divider}
@@ -292,7 +319,7 @@ signal and closes them: the Naja extensions of `assets/widget` read its payload 
 The keys of `tabs` are the ids of the tabs and the names of the blocks with their panes:
 
 ```latte
-{embed '../../Accessory/Widget/@nav-tabs.latte', id: product, tabs: [form: 'Product', photos: 'Photos']}
+{embed '../../Accessory/Widget/@nav-tabs.latte', id: 'product', tabs: [form: 'Product', photos: 'Photos']}
 	{block form}…{/block}
 	{block photos}…{/block}
 {/embed}
@@ -385,13 +412,13 @@ fields, also of a field rendered by hand. The fields stand in columns (`columns`
 | `@form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs `TomSelectHandler` |
 
 The lists take the control itself, because they loop over its items and a `{define}` does not see the `$form` of
-the page: `{include checkboxList, control: $form[tags], columns: 6}`.
+the page: `{include checkboxList, control: $form['tags'], columns: 6}`.
 
 ### Dismiss button
 
 ```latte
 {import '../../Accessory/Widget/@dialog-dismiss.latte'}
-{include dismiss-button, type: modal, label: 'Cancel'}
+{include dismiss-button, type: 'modal', label: 'Cancel'}
 ```
 
 A button that closes a modal, offcanvas, alert or toast: `type` (required), `label` (`Close`), `class`
@@ -402,8 +429,8 @@ A button that closes a modal, offcanvas, alert or toast: `type` (required), `lab
 ```latte
 {import '../Accessory/Widget/@nav-lang-switch.latte'}
 <ul class="dropdown-menu">
-	{include lang-switch, lang: cs, name: 'Čeština'}
-	{include lang-switch, lang: en, name: 'English'}
+	{include lang-switch, lang: 'cs', name: 'Čeština'}
+	{include lang-switch, lang: 'en', name: 'English'}
 </ul>
 ```
 

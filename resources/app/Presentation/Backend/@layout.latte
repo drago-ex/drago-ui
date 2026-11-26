@@ -40,7 +40,7 @@
 		<div class="layout-content">
 			<header class="navbar navbar-expand-md navbar-content sticky-top">
 				<div class="container-fluid">
-					{include brand, class: navbar-brand-mobile, size: 26}
+					{include brand, class: 'navbar-brand-mobile', size: 26}
 
 					<div class="collapse navbar-collapse">
 						<button
@@ -118,8 +118,8 @@
 			<li>
 				<h6 class="dropdown-header">{='Language'|translate}</h6>
 			</li>
-			{include lang-switch, lang: cs, name: 'Čeština'}
-			{include lang-switch, lang: en, name: 'English'}
+			{include lang-switch, lang: 'cs', name: 'Čeština'}
+			{include lang-switch, lang: 'en', name: 'English'}
 		</ul>
 	</div>
 {/define}

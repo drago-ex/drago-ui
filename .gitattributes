@@ -2,3 +2,4 @@
 
 # development only, not in the installed package
 /stubs export-ignore
+/plan.md export-ignore

@@ -11,8 +11,8 @@
 
 		<h2 class="h6">{='Toasts'|translate}</h2>
 		<div class="d-flex flex-wrap gap-2 mb-4">
-			{foreach [success, info, warning, danger] as $type}
-				{var $toastAttrs = [class: [btn, btn-sm, 'btn-outline-' . $type, ajax], data-naja-history: off]}
+			{foreach ['success', 'info', 'warning', 'danger'] as $type}
+				{var $toastAttrs = [class: ['btn', 'btn-sm', 'btn-outline-' . $type, 'ajax'], data-naja-history: 'off']}
 				<a n:href="toast!, type: $type" n:attr="$toastAttrs">{=ucfirst($type)|translate}</a>
 			{/foreach}
 		</div>
@@ -40,8 +40,12 @@
 		{/block}
 		{block footer}
 			{include dismiss-button, type: 'modal', label: 'Cancel'}
-			{var $saveAttrs = [class: [btn, btn-primary, ajax], data-bs-dismiss: modal, data-naja-history: off]}
-			<a n:href="toast!, type: success" n:attr="$saveAttrs">{='Save'|translate}</a>
+			{var $saveAttrs = [
+				class: ['btn', 'btn-primary', 'ajax'],
+				data-bs-dismiss: 'modal',
+				data-naja-history: 'off',
+			]}
+			<a n:href="toast!, type: 'success'" n:attr="$saveAttrs">{='Save'|translate}</a>
 		{/block}
 	{/embed}
 
@@ -53,7 +57,11 @@
 		{/block}
 		{block footer}
 			{include dismiss-button, type: 'modal', label: 'Cancel'}
-			{var $deleteAttrs = [class: [btn, btn-danger, ajax], data-bs-dismiss: modal, data-naja-history: off]}
+			{var $deleteAttrs = [
+				class: ['btn', 'btn-danger', 'ajax'],
+				data-bs-dismiss: 'modal',
+				data-naja-history: 'off',
+			]}
 			<a n:href="delete!" n:attr="$deleteAttrs">{='Delete'|translate}</a>
 		{/block}
 	{/embed}
@@ -65,8 +73,12 @@
 			<p>{='Comments are open, a panel at the side keeps the page in view.'|translate}</p>
 			<div class="offcanvas-actions">
 				{include dismiss-button, type: 'offcanvas', label: 'Cancel'}
-				{var $approveAttrs = [class: [btn, btn-primary, ajax], data-bs-dismiss: offcanvas, data-naja-history: off]}
-				<a n:href="toast!, type: success" n:attr="$approveAttrs">{='Approve all'|translate}</a>
+				{var $approveAttrs = [
+					class: ['btn', 'btn-primary', 'ajax'],
+					data-bs-dismiss: 'offcanvas',
+					data-naja-history: 'off',
+				]}
+				<a n:href="toast!, type: 'success'" n:attr="$approveAttrs">{='Approve all'|translate}</a>
 			</div>
 		{/block}
 	{/embed}

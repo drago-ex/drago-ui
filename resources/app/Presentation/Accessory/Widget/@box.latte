@@ -1,7 +1,6 @@
 {* Content box; blocks title, subtitle, buttons and content. *}
 <div class="content-box mb-3">
-	{var $headerClass = [pb-2, border-bottom, d-flex, flex-wrap, justify-content-between, align-items-end, gap-3, mb-4]}
-	<header n:ifcontent class={$headerClass}>
+	<header n:ifcontent class="pb-2 border-bottom d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
 		<div n:ifcontent>
 			<h1 n:ifcontent class="h5 mb-1">{block title}{/block}</h1>
 			<p n:ifcontent class="small text-body-secondary mb-0">{block subtitle}{/block}</p>

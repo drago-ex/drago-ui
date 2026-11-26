@@ -34,8 +34,8 @@ $page = "{embed '@form.latte', name: 'article', class: 'ajax', najaHistory: 'off
 		{include input, name: 'category', type: 'select'}
 		{include input, name: 'perex', type: 'textarea', rows: 5}
 		{include checkbox, name: 'published', switch: true}
-		{include checkboxList, control: \$form[tags], label: 'Tags'}
-		{include radioList, control: \$form[state]}
+		{include checkboxList, control: \$form['tags'], label: 'Tags'}
+		{include radioList, control: \$form['state']}
 		{include password, name: 'password'}
 		{include tom-select, name: 'authors', locked: true}
 		{include submit, name: 'send'}

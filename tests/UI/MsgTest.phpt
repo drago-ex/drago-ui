@@ -59,6 +59,8 @@ test('A success toast hides, an error stays and is announced at once', function 
 test('A message in HTML is printed as it is, not translated', function () {
 	$flash = (object) ['type' => 'info', 'message' => Nette\Utils\Html::el('b', 'Bold')];
 	$dom = render("{include '@msg-toast.latte', flashes: \$flashes}", ['flashes' => [$flash]]);
-
 	Assert::same('Bold', (string) $dom->find('.toast-status-title > b')[0]);
+
+	$dom = render("{include '@msg-flash.latte', flashes: \$flashes}", ['flashes' => [$flash]]);
+	Assert::same('Bold', (string) $dom->find('.alert > span > b')[0]);
 });

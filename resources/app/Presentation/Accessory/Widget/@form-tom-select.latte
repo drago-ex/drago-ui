@@ -5,8 +5,8 @@
 	?string $class = null,
 	bool $locked = false,
 }
-	<div class="{['col-md-' . $columns, form-error]}">
-		{label $name, class: form-label /}
-		{input $name, class: [form-select, select-tom, $class], data-locked: $locked ?: null}
+	<div class="{['col-md-' . $columns, 'form-error']}">
+		{label $name, class: 'form-label' /}
+		{input $name, class: ['form-select', 'select-tom', $class], data-locked: $locked ?: null}
 	</div>
 {/define}

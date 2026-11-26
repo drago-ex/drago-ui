@@ -14,7 +14,7 @@ require __DIR__ . '/../bootstrap.php';
 
 
 /** @return array<string, MenuItem> */
-function items(): array
+function menuItems(): array
 {
 	$blog = new MenuItem('blog', 'Blog', children: [
 		new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default'),
@@ -59,7 +59,7 @@ test('Without an order the items stand at their default places', function () {
 		'content Content' => ['blog' => ['blog.articles', 'blog.categories'], 'comments' => []],
 		'system System' => ['dashboard' => []],
 		'people people' => ['users' => []],
-	], shape(MenuArranger::build(Sections, items(), Parents, null)));
+	], shape(MenuArranger::build(Sections, menuItems(), Parents, null)));
 });
 
 
@@ -73,7 +73,7 @@ test('The order moves items and links, also between groups and sections', functi
 		'content Content' => ['blog' => ['blog.articles']],
 		'system System' => ['comments' => [], 'blog.categories' => [], 'dashboard' => []],
 		'people people' => ['users' => []],
-	], shape(MenuArranger::build(Sections, items(), Parents, $order)));
+	], shape(MenuArranger::build(Sections, menuItems(), Parents, $order)));
 });
 
 
@@ -86,5 +86,5 @@ test('Unknown keys are skipped, a group cannot stand in a group', function () {
 		'content Content' => ['comments' => [], 'blog' => ['blog.articles', 'blog.categories']],
 		'system System' => ['dashboard' => []],
 		'people people' => ['users' => []],
-	], shape(MenuArranger::build(Sections, items(), Parents, $order)));
+	], shape(MenuArranger::build(Sections, menuItems(), Parents, $order)));
 });
