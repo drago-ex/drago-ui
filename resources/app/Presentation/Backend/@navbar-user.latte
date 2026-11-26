@@ -1,0 +1,25 @@
+{parameters Nette\Security\User $user}
+
+{var $name = $user->getIdentity()?->username ?? ('Guest'|translate)}
+<div class="dropdown ms-1">
+	<button type="button" class="navbar-user" aria-expanded="false" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+		<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
+		<span class="d-none d-lg-block">
+			<span class="navbar-user-name">{$name}</span>
+			<span class="navbar-user-role">{=implode(', ', $user->getRoles())|translate|firstUpper}</span>
+		</span>
+	</button>
+
+	<ul class="dropdown-menu dropdown-menu-end">
+		<li class="dropdown-theme">
+			<span class="dropdown-theme-label">{='Theme'|translate}</span>
+			<div class="btn-group btn-group-segmented" role="group" aria-label="{='Theme'|translate}">
+				{var $themes = ['light' => 'bi-sun', 'dark' => 'bi-moon', 'auto' => 'bi-display']}
+				<button n:foreach="$themes as $theme => $icon" type="button" class="btn btn-sm" data-theme-value="{$theme}">
+					<i class="{['bi', $icon]}" aria-hidden="true"></i>
+					{=ucfirst($theme)|translate}
+				</button>
+			</div>
+		</li>
+	</ul>
+</div>

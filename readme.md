@@ -53,6 +53,8 @@ Copied into the project, its own files from then on:
 | file | what it is |
 |---|---|
 | `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
+| `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch |
+| `app/Presentation/Backend/@brand.latte` | the brand of the administration, imported by the layout: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
 | `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
 | `app/Presentation/Backend/8.conf.neon` | the sections of the menu, the services and the factories of the components |
 | `app/Presentation/Backend/Admin` | the dashboard |
@@ -426,16 +428,14 @@ A button that closes a modal, offcanvas, alert or toast: `type` (required), `lab
 ### Language switch
 
 ```latte
-{import '../Accessory/Widget/@nav-lang-switch.latte'}
-<ul class="dropdown-menu">
-	{include lang-switch, lang: 'cs', name: 'Čeština'}
-	{include lang-switch, lang: 'en', name: 'English'}
-</ul>
+{var $languages = ['cs' => 'Čeština', 'en' => 'English']}
+{include '../Accessory/Widget/@nav-lang-switch.latte', lang: $lang, languages: $languages}
 ```
 
-The block `lang-switch` is an item of a dropdown with the name, the code and a check at the current language
-(`active` and `aria-current="page"`); the name is written in its own language and is not translated. The layout of
-the administration uses it in the navbar.
+The language switch of the navbar of the administration as a whole: a button with the code of the current language
+and a dropdown of the languages, each with its name, its code and a check at the current one (`active` and
+`aria-current="page"`). `lang` is the current language, `languages` the codes with their names; a name is written in
+its own language and is not translated.
 
 ## Assets
 

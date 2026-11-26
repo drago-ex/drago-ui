@@ -1,5 +1,5 @@
 {templateType App\Presentation\Backend\BackendTemplate}
-{import '../Accessory/Widget/@nav-lang-switch.latte'}
+{import '@brand.latte'}
 
 <!doctype html>
 <html lang="{$lang}">
@@ -9,7 +9,7 @@
 	<meta name="text-scale" content="scale">
 	<meta name="robots" content="noindex, nofollow">
 	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
-	<title>{ifset title}{include title|stripHtml|firstUpper} &bull; {/ifset}Backend</title>
+	<title>{ifset title}{include title|stripHtml|firstUpper} &bull; {/ifset}{include brand-name}</title>
 
 	{* set before the page is drawn, so nothing flashes *}
 	<script>
@@ -61,8 +61,9 @@
 						{control search:button}
 						{control notifications}
 
-						{include language, lang: $lang}
-						{include user, user: $user}
+						{var $languages = ['cs' => 'Čeština', 'en' => 'English']}
+						{include '../Accessory/Widget/@nav-lang-switch.latte', lang: $lang, languages: $languages}
+						{include '@navbar-user.latte', user: $user}
 
 						<button
 							type="button"
@@ -101,71 +102,3 @@
 	</div>
 </body>
 </html>
-
-{define language, string $lang}
-	<div class="dropdown">
-		<button
-			type="button"
-			class="navbar-icon"
-			aria-expanded="false"
-			data-bs-toggle="dropdown"
-		>
-			<i class="bi bi-translate" aria-hidden="true"></i>
-			<span class="visually-hidden">{='Language'|translate}: </span>
-			<span class="navbar-icon-text">{$lang|upper}</span>
-		</button>
-		<ul class="dropdown-menu dropdown-menu-end">
-			<li>
-				<h6 class="dropdown-header">{='Language'|translate}</h6>
-			</li>
-			{include lang-switch, lang: 'cs', name: 'Čeština'}
-			{include lang-switch, lang: 'en', name: 'English'}
-		</ul>
-	</div>
-{/define}
-
-{define user, Nette\Security\User $user}
-	{var $name = $user->getIdentity()?->username ?? ('Guest'|translate)}
-	<div class="dropdown ms-1">
-		<button
-			type="button"
-			class="navbar-user"
-			aria-expanded="false"
-			data-bs-toggle="dropdown"
-			data-bs-auto-close="outside"
-		>
-			<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
-			<span class="d-none d-lg-block">
-				<span class="navbar-user-name">{$name}</span>
-				<span class="navbar-user-role">{=implode(', ', $user->getRoles())|translate|firstUpper}</span>
-			</span>
-		</button>
-
-		<ul class="dropdown-menu dropdown-menu-end">
-			<li class="dropdown-theme">
-				<span class="dropdown-theme-label">{='Theme'|translate}</span>
-				<div class="btn-group btn-group-segmented" role="group" aria-label="{='Theme'|translate}">
-					<button type="button" class="btn btn-sm" data-theme-value="light">
-						<i class="bi bi-sun" aria-hidden="true"></i>
-						{='Light'|translate}
-					</button>
-					<button type="button" class="btn btn-sm" data-theme-value="dark">
-						<i class="bi bi-moon" aria-hidden="true"></i>
-						{='Dark'|translate}
-					</button>
-					<button type="button" class="btn btn-sm" data-theme-value="auto">
-						<i class="bi bi-display" aria-hidden="true"></i>
-						{='Auto'|translate}
-					</button>
-				</div>
-			</li>
-		</ul>
-	</div>
-{/define}
-
-{define brand, string $class, int $size}
-	<a n:href=":Backend:Admin:default" class="{$class}">
-		<img src="{$basePath}/favicon.svg" width="{$size}" height="{$size}" alt="">
-		<span>Backend</span>
-	</a>
-{/define}

@@ -9,6 +9,7 @@
 		"./tom-select.scss": "./src/assets/tom-select.scss"
 	},
 	"dependencies": {
+		"drago-ui": "^0.4.9",
 		"tom-select": "^2.4.3"
 	},
 	"devDependencies": {

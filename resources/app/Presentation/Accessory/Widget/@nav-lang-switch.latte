@@ -1,22 +1,27 @@
-{* Language item of a dropdown; the names are not translated. *}
-{define lang-switch,
-	string $lang,
-	string $name,
-}
-	{var $current = isLinkCurrent('this', [
-		lang: $lang
-	])}
-	<li>
-		<a
-			n:href="this, lang: $lang"
-			n:attr="aria-current: $current ? 'page'"
-			hreflang="{$lang}"
-			lang="{$lang}"
-			class="{['dropdown-item', 'd-flex', 'align-items-center', 'gap-3', $current ? 'active']}"
-		>
-			<span class="me-auto">{$name}</span>
-			<span class="small text-body-secondary">{$lang|upper}</span>
-			<i class="{['bi', 'bi-check-lg', !$current ? 'invisible']}" aria-hidden="true"></i>
-		</a>
-	</li>
-{/define}
+{* Language switch of the navbar: the code of the current language and a dropdown of all; names are not translated. *}
+{parameters string $lang, array $languages}
+
+<div class="dropdown">
+	<button type="button" class="navbar-icon" aria-expanded="false" data-bs-toggle="dropdown">
+		<i class="bi bi-translate" aria-hidden="true"></i>
+		<span class="visually-hidden">{='Language'|translate}: </span>
+		<span class="navbar-icon-text">{$lang|upper}</span>
+	</button>
+	<ul class="dropdown-menu dropdown-menu-end">
+		<li><h6 class="dropdown-header">{='Language'|translate}</h6></li>
+		<li n:foreach="$languages as $code => $name">
+			{var $current = $code === $lang}
+			<a
+				n:href="this, lang: $code"
+				n:attr="aria-current: $current ? 'page'"
+				hreflang="{$code}"
+				lang="{$code}"
+				class="{['dropdown-item', 'd-flex', 'align-items-center', 'gap-3', $current ? 'active']}"
+			>
+				<span class="me-auto">{$name}</span>
+				<span class="small text-body-secondary">{$code|upper}</span>
+				<i class="{['bi', 'bi-check-lg', !$current ? 'invisible']}" aria-hidden="true"></i>
+			</a>
+		</li>
+	</ul>
+</div>

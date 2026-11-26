@@ -1,0 +1,15 @@
+{* The brand of the administration: its name (also in the title of the page) and its logo. *}
+{define brand-name}Backend{/define}
+{define brand-logo, int $size}
+	<svg width="{$size}" height="{$size}" viewBox="0 0 28 28" aria-hidden="true">
+		<circle cx="14" cy="14" r="14" fill="#048ffa"/>
+		<path d="M10.25 18.5V9.5l7.5 9V9.5" fill="none" stroke="#fff" stroke-width="2"/>
+	</svg>
+{/define}
+
+{define brand, string $class, int $size}
+	<a n:href=":Backend:Admin:default" class="{$class}">
+		{include brand-logo, size: $size}
+		<span>{include brand-name}</span>
+	</a>
+{/define}
