@@ -4,7 +4,8 @@ export default class LinkDisableHandler {
 		// the interaction of Naja comes only for an AJAX link, also one in a redrawn snippet
 		naja.uiHandler.addEventListener('interaction', (event) => {
 			const link = event.detail.element;
-			if (!link.matches('a[data-link-disable]')) {
+			// a request cancelled by another extension is not sent, the link stays as it is
+			if (!link.matches('a[data-link-disable]') || event.defaultPrevented) {
 				return;
 			}
 

@@ -83,3 +83,10 @@ input.form-control:read-only,
 	border-top-color: var(--bs-primary);
   }
 }
+
+// a multiple select is a tall list until Tom Select turns it into one line; it has that line from the first paint,
+// so the form below does not move up when the script starts ($input-height of the theme, imported before)
+select.select-tom[multiple]:not(.tomselected) {
+  height: $input-height;
+  overflow: hidden;
+}

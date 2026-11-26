@@ -7,7 +7,7 @@ import { Spinner } from 'compostrap/spinner';
 export default class SpinnerHandler {
 	initialize(naja) {
 		const spinners = { line: new Spinner(), overlay: new Spinner({ overlay: true }) };
-		const spinner = (options) => spinners[options.spinner] ?? spinners.line;
+		const spinner = (options) => spinners[options?.spinner] ?? spinners.line;
 
 		// the element is a link, a form or its submit button
 		naja.uiHandler.addEventListener('interaction', (event) => {
