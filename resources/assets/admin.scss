@@ -10,6 +10,9 @@
 @import 'compostrap/src/scss/sidebar-menu';
 @import 'compostrap/src/scss/dashboard';
 
+// the field tom-select of the form widget
+@import 'drago-ui/tom-select.scss';
+
 // without Perfect Scrollbar the menu scrolls natively instead of being cut off
 .sidebar .scrollbar {
 	overflow-y: auto;

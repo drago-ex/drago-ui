@@ -4,7 +4,9 @@
 	"type": "module",
 	"exports": {
 		"./search": "./src/assets/search.js",
-		"./menu-editor": "./src/assets/menu-editor.js"
+		"./menu-editor": "./src/assets/menu-editor.js",
+		"./widget": "./src/assets/widget.js",
+		"./tom-select.scss": "./src/assets/tom-select.scss"
 	},
 	"dependencies": {
 		"tom-select": "^2.4.3"

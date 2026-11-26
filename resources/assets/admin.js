@@ -6,6 +6,7 @@ import { Charts } from 'compostrap/chart';
 import { ToastHandler } from 'drago-application';
 import { MenuEditor } from 'drago-ui/menu-editor';
 import { Search } from 'drago-ui/search';
+import { ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler } from 'drago-ui/widget';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './admin.scss';
 
@@ -26,4 +27,8 @@ naja.snippetHandler.addEventListener('afterUpdate', (event) => {
 
 registerNajaExtensions(
 	ToastHandler,
+	ModalHandler,
+	OffcanvasHandler,
+	SubmitDisableHandler,
+	TomSelectHandler,
 );

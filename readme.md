@@ -46,7 +46,7 @@ In `vendor/drago-ex/drago-ui` (namespace `Drago\UI\Backend`), not edited by the 
 | `src/UI/Backend/Notification` | what waits for the user: the bell in the navbar (a control) and the numbers of the menu |
 | `src/UI/Backend/Dashboard` | the tiles and the charts of every `DashboardProvider` |
 | `src/UI/Backend/Access` | whether the user may open a link (ACL of drago-ex/permission) |
-| `src/assets` | the scripts of the search and of the menu editor (npm `drago-ui/search`, `drago-ui/menu-editor`) |
+| `src/assets` | the scripts of the search and of the menu editor (npm `drago-ui/search`, `drago-ui/menu-editor`), the Naja extensions of the widgets (gathered by `widget.js`, npm `drago-ui/widget`) and the styles of the field `tom-select` (`drago-ui/tom-select.scss`) |
 
 Copied into the project, its own files from then on:
 
@@ -60,7 +60,6 @@ Copied into the project, its own files from then on:
 | `app/Presentation/Backend/Demo` | a sample of a package: its menu, notifications, dashboard and search, and a page with the toasts, a modal and an offcanvas; delete it |
 | `app/Presentation/Accessory/Widget` | the widgets |
 | `assets/admin.js`, `assets/admin.scss` | the scripts and the styles of the administration |
-| `assets/widget` | the Naja extensions of the widgets |
 
 ## Administration
 
@@ -269,7 +268,7 @@ they are empty.
 `header` stands between the title and the close button, e.g. for tabs.
 
 A control with the trait `Drago\UI\Dialog` opens the modal or the offcanvas from an AJAX signal and closes them; the
-Naja extensions of `assets/widget` read its payload (`modal` or `offcanvas` with the id, `close` to hide all):
+Naja extensions of `drago-ui/widget` read its payload (`modal` or `offcanvas` with the id, `close` to hide all):
 
 ```php
 class ArticleControl extends Control
@@ -467,24 +466,25 @@ and `assets/admin.scss` imports the modules of compostrap it needs (`sidebar`, `
 
 ### Naja extensions of the widgets
 
-The scripts of the widgets are copied into `assets/widget`; register those the pages use:
+The scripts of the widgets stay in the package (`src/assets`, npm `drago-ui/widget`), so a fix reaches the
+project by an update; the copied `assets/admin.js` registers those the administration needs:
 
 ```javascript
-import { ModalHandler, OffcanvasHandler, DropdownHandler, SubmitDisableHandler } from './widget/index.js';
+import { ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler } from 'drago-ui/widget';
 
-registerNajaExtensions(ModalHandler, OffcanvasHandler, DropdownHandler, SubmitDisableHandler);
+registerNajaExtensions(ToastHandler, ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler);
 ```
 
 `ModalHandler` and `OffcanvasHandler` open the element whose id comes in the payload `modal` or `offcanvas` and close
-them on `close`; `DropdownHandler` opens the dropdowns, also in snippets; `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent;
-`TomSelectHandler` turns the selects of the field `tom-select` into Tom Select (with
-`@import 'widget/tom-select';` in the styles). The toasts of the widget `msg-toast` are shown by
-`ToastHandler` of drago-ex/application.
+them on `close` (the other side of the trait `Drago\UI\Dialog`); `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent; `TomSelectHandler` turns
+the selects of the field `tom-select` into Tom Select, `assets/admin.scss` imports its styles
+(`@import 'drago-ui/tom-select.scss';`). The toasts of the widget `msg-toast` are shown by `ToastHandler`
+of drago-ex/application. A project that does not use some of them leaves them out of `admin.js`.
 
-`DropdownHandler` toggles a dropdown by a listener on its button, which stops the click before the data API of
-Bootstrap on `document`. When the bundle has Bootstrap twice (`bootstrap` and `bootstrap/js/dist/dropdown`, e.g.
-from another package), each copy has its data API and its own instance, and one click opens the menu and closes it
-at once. Keep the handler while that can happen; it closes the other open dropdowns itself.
+`DropdownHandler` is not registered: the data API of Bootstrap opens the dropdowns, also in snippets, and next to it
+the handler toggled a menu twice by one click (it stayed closed). Register it only when the bundle has Bootstrap twice
+(`bootstrap` and `bootstrap/js/dist/dropdown`, e.g. from another package): each copy then has its data API and its own
+instance, and the handler, which stops the click on the button before the data API on `document`, keeps one of them.
 
 The password field needs the module `password-toggle` of compostrap:
 
