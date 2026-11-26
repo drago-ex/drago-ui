@@ -42,7 +42,7 @@ test('A confirmation has the icon and the line of its theme', function () {
 
 	Assert::true($dom->has('.modal-dialog.modal-dialog-centered.modal-confirm.theme-danger'));
 	Assert::true($dom->has('.modal-content > .modal-status'));
-	Assert::true($dom->has('.modal-body > i.bi-exclamation-triangle.modal-confirm-icon'));
+	Assert::true($dom->has('.modal-body > i.bi-dash-circle.modal-confirm-icon'));
 	Assert::same('Delete?', (string) $dom->find('.modal-body > h2#delete-label')[0]);
 	Assert::false($dom->has('.modal-header'));
 });

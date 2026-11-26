@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 /**
- * Test: widgets @nav-dropdown, @nav-tabs and @nav-lang-switch
+ * Test: widgets @nav-dropdown and @nav-tabs, the language switch of the navbar
  */
 
 use Tester\Assert;
@@ -72,7 +72,7 @@ test('The active tab is chosen by its key', function () {
 
 
 test('The button shows the current language, the dropdown lists all', function () {
-	$dom = render("{include '@nav-lang-switch.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
+	$dom = render("{include '../../Backend/@navbar-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
 
 	Assert::true($dom->has('div.dropdown > button.navbar-icon[data-bs-toggle=dropdown] > i.bi-translate'));
 	Assert::same('CS', (string) $dom->find('button .navbar-icon-text')[0]);
@@ -82,7 +82,7 @@ test('The button shows the current language, the dropdown lists all', function (
 
 
 test('The current language is marked, the names are not translated', function () {
-	$dom = render("{include '@nav-lang-switch.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
+	$dom = render("{include '../../Backend/@navbar-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
 
 	$links = $dom->find('a.dropdown-item');
 	Assert::same('/this?lang=cs', (string) $links[0]['href']);

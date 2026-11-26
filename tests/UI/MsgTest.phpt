@@ -28,7 +28,7 @@ test('A flash message is an alert with the icon of its type', function () {
 	Assert::true($dom->has('div.alert.alert-success[role=status] > i.bi-check-circle'));
 	Assert::same('[Saved]', (string) $dom->find('.alert-success > span')[0]);
 	Assert::true($dom->has('.alert-success > button.btn-close[data-bs-dismiss=alert]'));
-	Assert::true($dom->has('div.alert.alert-danger[role=alert] > i.bi-exclamation-triangle'));
+	Assert::true($dom->has('div.alert.alert-danger[role=alert] > i.bi-dash-circle'));
 	Assert::true($dom->has('div.alert-custom[role=status] > i.bi-info-circle'));
 });
 
@@ -52,7 +52,7 @@ test('A success toast hides, an error stays and is announced at once', function 
 	Assert::same('alert', (string) $danger['role']);
 	Assert::same('assertive', (string) $danger['aria-live']);
 	Assert::same('false', (string) $danger['data-bs-autohide']);
-	Assert::true($dom->has('.theme-danger > i.bi-exclamation-octagon.toast-status-icon'));
+	Assert::true($dom->has('.theme-danger > i.bi-dash-circle.toast-status-icon'));
 });
 
 

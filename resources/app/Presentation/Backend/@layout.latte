@@ -62,7 +62,7 @@
 						{control notifications}
 
 						{var $languages = ['cs' => 'Čeština', 'en' => 'English']}
-						{include '../Accessory/Widget/@nav-lang-switch.latte', lang: $lang, languages: $languages}
+						{include '@navbar-lang.latte', lang: $lang, languages: $languages}
 						{include '@navbar-user.latte', user: $user}
 
 						<button

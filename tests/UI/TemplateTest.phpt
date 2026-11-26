@@ -11,13 +11,15 @@ use Tester\Assert;
 require __DIR__ . '/../bootstrap.php';
 
 
-test('Every widget compiles', function () {
-	$files = Finder::findFiles('*.latte')->from(WidgetDir)->collect();
+test('Every template copied into the project compiles: the widgets, the layout and its parts, the pages', function () {
+	// the layout has {asset} of nette/assets, which is not among the dev dependencies
+	$files = Finder::findFiles('*.latte')->from(PresentationDir)->exclude('@layout.latte')->collect();
 	Assert::true(count($files) > 0);
 
 	$latte = createLatte();
 	foreach ($files as $file) {
-		Assert::noError(fn() => $latte->compile($file->getRelativePathname()));
+		$name = strtr($file->getRelativePathname(), '\\', '/');
+		Assert::noError(fn() => $latte->compile($name));
 	}
 });
 

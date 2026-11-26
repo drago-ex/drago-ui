@@ -1,14 +1,8 @@
 {* Flash messages as toasts, shown by ToastHandler; the layout holds them in an appended toast-container. *}
-{import 'Shared/@close-button.latte'}
+{import '@status-icon.latte'}
+{import '@close-button.latte'}
 
 {varType Drago\Application\UI\Flashes[] $flashes}
-{* the icons of the toasts of compostrap, a stronger danger than the alerts and the modals *}
-{var $icons = [
-	success: 'bi bi-check-circle',
-	danger: 'bi bi-exclamation-octagon',
-	warning: 'bi bi-exclamation-triangle',
-	info: 'bi bi-info-circle',
-]}
 {foreach $flashes as $flash}
 	{var $stays = in_array($flash->type, ['danger', 'warning'], true)}
 	<div
@@ -19,8 +13,7 @@
 		data-bs-delay="3000"
 		data-bs-autohide="{$stays ? false : true}"
 	>
-		{var $icon = $icons[$flash->type] ?? $icons['info']}
-		<i class="{[$icon, 'toast-status-icon']}" aria-hidden="true"></i>
+		{include status-icon, type: $flash->type, class: 'toast-status-icon'}
 		{* a message in HTML is printed as it is, a text is translated *}
 		{var $message = $flash->message instanceof Nette\HtmlStringable ? $flash->message : ($flash->message|translate)}
 		<div class="toast-status-body">

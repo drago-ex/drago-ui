@@ -27,8 +27,11 @@ if (@!include __DIR__ . '/../vendor/autoload.php') { // @ dependencies may not b
 Tester\Environment::setup();
 Tester\Environment::setupFunctions();
 
+/** the templates copied into the project */
+const PresentationDir = __DIR__ . '/../resources/app/Presentation';
+
 /** the widgets copied into the project */
-const WidgetDir = __DIR__ . '/../resources/app/Presentation/Accessory/Widget';
+const WidgetDir = PresentationDir . '/Accessory/Widget';
 
 /** the components staying in vendor */
 const ComponentDir = __DIR__ . '/../src/UI/Backend';
@@ -80,14 +83,21 @@ final readonly class ControlStub implements ArrayAccess
 
 
 /**
- * Loads the tested page from a string; it takes the widgets by their path relative to the widget folder.
+ * Loads the tested page from a string; it takes the widgets by their path relative to the widget folder, the other
+ * templates of the project as from there ('../../Backend/@navbar-lang.latte').
  */
 final class PageLoader extends FileLoader
 {
 	public function __construct(
 		private readonly string $page,
 	) {
-		parent::__construct(WidgetDir);
+		parent::__construct(PresentationDir);
+	}
+
+
+	public function getReferredName(string $file, string $referringFile): string
+	{
+		return parent::getReferredName($file, $referringFile === 'page' ? 'Accessory/Widget/page' : $referringFile);
 	}
 
 

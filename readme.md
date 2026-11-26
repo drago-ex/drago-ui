@@ -54,6 +54,7 @@ Copied into the project, its own files from then on:
 |---|---|
 | `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
 | `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch |
+| `app/Presentation/Backend/@navbar-lang.latte` | the language switch in the navbar |
 | `app/Presentation/Backend/@brand.latte` | the brand of the administration, imported by the layout: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
 | `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
 | `app/Presentation/Backend/8.conf.neon` | the sections of the menu, the services and the factories of the components |
@@ -233,12 +234,11 @@ has no prefix:
 | group | widgets |
 |---|---|
 | general content | `@box`, `@table` |
+| parts of the widgets | `@close-button`, `@status-icon` |
 | `dialog-` | `@dialog-modal`, `@dialog-offcanvas`, `@dialog-dismiss` |
 | `form` | `@form`, `@form-password`, `@form-tom-select` |
 | `msg-` | `@msg-flash`, `@msg-toast` |
-| `nav-` | `@nav-dropdown`, `@nav-tabs`, `@nav-lang-switch` |
-
-`Shared/` holds the parts imported only by the widgets themselves (the close button, the status icon).
+| `nav-` | `@nav-dropdown`, `@nav-tabs` |
 
 The paths below are written from a page in `app/Presentation/Backend/<Presenter>/`.
 
@@ -429,10 +429,10 @@ A button that closes a modal, offcanvas, alert or toast: `type` (required), `lab
 
 ```latte
 {var $languages = ['cs' => 'Čeština', 'en' => 'English']}
-{include '../Accessory/Widget/@nav-lang-switch.latte', lang: $lang, languages: $languages}
+{include '@navbar-lang.latte', lang: $lang, languages: $languages}
 ```
 
-The language switch of the navbar of the administration as a whole: a button with the code of the current language
+A part of the layout of the administration next to it (`app/Presentation/Backend/@navbar-lang.latte`), not a widget: a button with the code of the current language
 and a dropdown of the languages, each with its name, its code and a check at the current one (`active` and
 `aria-current="page"`). `lang` is the current language, `languages` the codes with their names; a name is written in
 its own language and is not translated.
