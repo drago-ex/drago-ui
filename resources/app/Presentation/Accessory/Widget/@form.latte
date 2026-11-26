@@ -7,8 +7,8 @@
 }
 
 <form n:name="$name" n:attr="data-naja-history: $najaHistory" class="{[$grid ? 'row g-3', $class]}">
-	<div n:if="$form->hasErrors()" class="col-12">
-		<ul class="alert alert-danger list-unstyled mb-0" role="alert">
+	<div n:if="$form->hasErrors()" class="col-12" role="alert">
+		<ul class="alert alert-danger list-unstyled mb-0">
 			<li n:foreach="$form->getErrors() as $error">{$error|translate}</li>
 		</ul>
 	</div>
@@ -44,27 +44,27 @@
 	</div>
 {/define}
 
-{* takes the control, a define does not see the $form of the page *}
+{* takes the field (not $control, a default variable of Nette), a define does not see the $form of the page *}
 {define checkboxList,
-	Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $control,
+	Nette\Forms\Controls\ChoiceControl|Nette\Forms\Controls\MultiChoiceControl $field,
 	int $columns = 12,
 	?string $label = null,
 }
 	<div class="{['col-md-' . $columns, 'form-error']}">
 		<div n:if="$label" class="form-label">{$label|translate}</div>
-		<div n:foreach="$control->getItems() as $key => $text" class="form-check">
-			{input $control:$key, class: 'form-check-input'}
-			{label $control:$key, class: 'form-check-label' /}
+		<div n:foreach="$field->getItems() as $key => $text" class="form-check">
+			{input $field:$key, class: 'form-check-input'}
+			{label $field:$key, class: 'form-check-label' /}
 		</div>
 	</div>
 {/define}
 
 {define radioList,
-	Nette\Forms\Controls\RadioList $control,
+	Nette\Forms\Controls\RadioList $field,
 	int $columns = 12,
 	?string $label = null,
 }
-	{include checkboxList, control: $control, columns: $columns, label: $label}
+	{include checkboxList, field: $field, columns: $columns, label: $label}
 {/define}
 
 {define submit, string $name, ?string $class = null}

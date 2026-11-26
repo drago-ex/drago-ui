@@ -21,6 +21,9 @@
 		} catch (e) {}
 	</script>
 
+	{* the icons come with the page, not a moment later; the dev server of Vite gives no file to preload *}
+	{var $iconFont = tryAsset('../node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2')}
+	{if $iconFont?->file}{preload $iconFont}{/if}
 	{asset 'admin.js'}
 </head>
 
@@ -63,7 +66,7 @@
 
 						{var $languages = ['cs' => 'Čeština', 'en' => 'English']}
 						{include '@navbar-lang.latte', lang: $lang, languages: $languages}
-						{include '@navbar-user.latte', user: $user}
+						{include '@navbar-user.latte'}
 
 						<button
 							type="button"

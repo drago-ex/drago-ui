@@ -31,6 +31,9 @@ Move the behavior of `BaseControl` into `ExtraControl` and drop `BaseControl`.
 - `Flashes`: keep. Add a class comment: it is only the shape of a flash message for `{varType}` in the widgets and
   the IDE; at runtime the messages are `stdClass`, the class is never created.
 - Tests: a control without a set translator gets the one of the presenter, in `translate()` and in its template.
+- Remove the assets: `ToastHandler` moved into drago-ui (`src/assets/toast.js`, `drago-ui/widget`), so drop
+  `src/assets` (`bootstrap-toast.js`, `index.js`) and `package.json` with its exports; drago-ex/project and the
+  projects remove `"drago-application": "file:vendor/drago-ex/application"` from their `package.json`.
 
 ### 2. drago-ui
 
@@ -51,7 +54,7 @@ Move the behavior of `BaseControl` into `ExtraControl` and drop `BaseControl`.
 ## drago-ex/component: end of the package
 
 The PHP part moved into drago-ui as the trait `Drago\UI\Dialog` (`src/UI/Dialog.php`); the assets, the scripts and
-the Latte templates are already in drago-ui (`resources/assets/widget`, the widgets `@dialog-*` and `@nav-*`). The
+the Latte templates are already in drago-ui (`src/assets`, the widgets `@dialog-*` and `@nav-*`). The
 interfaces `ModalHandle` and `OffcanvasHandle` were left out: Nette does not read `#[Requires]` on a method of an
 interface, each signal has to carry it (and `#[Access]`) itself.
 

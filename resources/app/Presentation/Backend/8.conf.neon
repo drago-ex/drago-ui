@@ -3,8 +3,8 @@ parameters:
 		menu:
 			# key => label; a section nobody lists comes last
 			sections:
-				content: Content
 				system: System
+				content: Content
 
 
 # registers the providers of the app

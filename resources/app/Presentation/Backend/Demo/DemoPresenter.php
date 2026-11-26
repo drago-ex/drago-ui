@@ -3,6 +3,7 @@
 namespace App\Presentation\Backend\Demo;
 
 use App\Presentation\Backend\BackendPresenter;
+use Nette\Application\UI\Form;
 
 
 /** @property-read DemoTemplate $template */
@@ -21,6 +22,29 @@ final class DemoPresenter extends BackendPresenter
 		$type = isset(self::Messages[$type]) ? $type : 'info';
 		$this->flashMessage(self::Messages[$type], $type);
 		$this->redirectUnlessAjax();
+	}
+
+
+	/** A slow request, so the spinner is seen. */
+	public function handleLoad(): void
+	{
+		sleep(2);
+		$this->flashMessage('The data were loaded.', 'success');
+		$this->redirectUnlessAjax();
+	}
+
+
+	/** A slow form, so the disabled button is seen. */
+	protected function createComponentSaveForm(): Form
+	{
+		$form = new Form;
+		$form->addSubmit('send', 'Save for two seconds');
+		$form->onSuccess[] = function (): void {
+			sleep(2);
+			$this->flashMessage(self::Messages['success'], 'success');
+			$this->redirectUnlessAjax();
+		};
+		return $form;
 	}
 
 

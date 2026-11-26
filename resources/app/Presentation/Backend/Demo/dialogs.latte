@@ -5,7 +5,7 @@
 		<header class="mb-4 pb-2 border-bottom">
 			<h1 n:block="title" class="h5 mb-1">{='Dialogs'|translate}</h1>
 			<p class="small text-body-secondary mb-0">
-				{='Toasts of the flash messages, a modal and an offcanvas of the widgets.'|translate}
+				{='Toasts of the flash messages, the spinner of a request, a modal and an offcanvas of the widgets.'|translate}
 			</p>
 		</header>
 
@@ -15,6 +15,21 @@
 				{var $toastAttrs = [class: ['btn', 'btn-sm', 'btn-outline-' . $type, 'ajax'], data-naja-history: 'off']}
 				<a n:href="toast!, type: $type" n:attr="$toastAttrs">{=ucfirst($type)|translate}</a>
 			{/foreach}
+		</div>
+
+		<h2 class="h6">{='Spinner and disabled buttons'|translate}</h2>
+		<div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+			<a n:href="load!" class="ajax" data-naja-history="off" data-link-disable>
+				{='Load for two seconds'|translate}
+			</a>
+			<a n:href="load!" class="ajax" data-naja-history="off" data-spinner="overlay">
+				{='Load with an overlay'|translate}
+			</a>
+			{embed '../../Accessory/Widget/@form.latte', name: 'saveForm', class: 'ajax', grid: false, najaHistory: 'off'}
+				{block form}
+					{include submit, name: 'send', class: 'btn btn-sm btn-primary'}
+				{/block}
+			{/embed}
 		</div>
 
 		<h2 class="h6">{='Modal and offcanvas'|translate}</h2>

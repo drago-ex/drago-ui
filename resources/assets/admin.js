@@ -3,10 +3,18 @@ import 'bootstrap';
 import { registerNajaExtensions } from './core/base.js';
 import { Sidebar, SidebarMenu, ThemeSwitcher } from 'compostrap';
 import { Charts } from 'compostrap/chart';
-import { ToastHandler } from 'drago-application';
 import { MenuEditor } from 'drago-ui/menu-editor';
 import { Search } from 'drago-ui/search';
-import { ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler } from 'drago-ui/widget';
+import {
+	ErrorToastHandler,
+	LinkDisableHandler,
+	ModalHandler,
+	OffcanvasHandler,
+	SpinnerHandler,
+	SubmitDisableHandler,
+	ToastHandler,
+	TomSelectHandler,
+} from 'drago-ui/widget';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './admin.scss';
 
@@ -26,9 +34,12 @@ naja.snippetHandler.addEventListener('afterUpdate', (event) => {
 });
 
 registerNajaExtensions(
-	ToastHandler,
+	ErrorToastHandler,
+	LinkDisableHandler,
 	ModalHandler,
 	OffcanvasHandler,
+	SpinnerHandler,
 	SubmitDisableHandler,
+	ToastHandler,
 	TomSelectHandler,
 );

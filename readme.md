@@ -53,7 +53,7 @@ Copied into the project, its own files from then on:
 | file | what it is |
 |---|---|
 | `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
-| `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch |
+| `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch and the sign out (its link belongs to the project) |
 | `app/Presentation/Backend/@navbar-lang.latte` | the language switch in the navbar |
 | `app/Presentation/Backend/@brand.latte` | the brand of the administration, imported by the layout: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
 | `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
@@ -407,13 +407,13 @@ fields, also of a field rendered by hand. The fields stand in columns (`columns`
 |---|---|---|
 | `@form` | `input` | `name`, `type` (`text` by default; `select`, `textarea`, `range` get their class), `columns`, `class`, `rows` (textarea) |
 | `@form` | `checkbox` | `name`, `columns`, `class`, `switch` |
-| `@form` | `checkboxList`, `radioList` | `control` (the control itself, `$form[tags]`), `columns`, `label` |
+| `@form` | `checkboxList`, `radioList` | `field` (the control itself, `$form['tags']`), `columns`, `label` |
 | `@form` | `submit` | `name`, `class` (`btn btn-primary`); disabled while the form is sent |
 | `@form-password` | `password` | `name`, `columns`, `class`; a button that shows the password |
 | `@form-tom-select` | `tom-select` | `name`, `columns`, `class`, `locked` (the values cannot be changed); needs `TomSelectHandler` |
 
-The lists take the control itself, because they loop over its items and a `{define}` does not see the `$form` of
-the page: `{include checkboxList, control: $form['tags'], columns: 6}`.
+The lists take the control itself as `field` (`$control` is a default variable of Nette), because they loop over
+its items and a `{define}` does not see the `$form` of the page: `{include checkboxList, field: $form['tags'], columns: 6}`.
 
 ### Dismiss button
 
@@ -470,16 +470,42 @@ The scripts of the widgets stay in the package (`src/assets`, npm `drago-ui/widg
 project by an update; the copied `assets/admin.js` registers those the administration needs:
 
 ```javascript
-import { ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler } from 'drago-ui/widget';
+import {
+	ErrorToastHandler,
+	LinkDisableHandler,
+	ModalHandler,
+	OffcanvasHandler,
+	SpinnerHandler,
+	SubmitDisableHandler,
+	ToastHandler,
+	TomSelectHandler,
+} from 'drago-ui/widget';
 
-registerNajaExtensions(ToastHandler, ModalHandler, OffcanvasHandler, SubmitDisableHandler, TomSelectHandler);
+registerNajaExtensions(
+	ErrorToastHandler,
+	LinkDisableHandler,
+	ModalHandler,
+	OffcanvasHandler,
+	SpinnerHandler,
+	SubmitDisableHandler,
+	ToastHandler,
+	TomSelectHandler,
+);
 ```
 
 `ModalHandler` and `OffcanvasHandler` open the element whose id comes in the payload `modal` or `offcanvas` and close
-them on `close` (the other side of the trait `Drago\UI\Dialog`); `SubmitDisableHandler` disables the submit buttons of an AJAX form while it is sent; `TomSelectHandler` turns
-the selects of the field `tom-select` into Tom Select, `assets/admin.scss` imports its styles
-(`@import 'drago-ui/tom-select.scss';`). The toasts of the widget `msg-toast` are shown by `ToastHandler`
-of drago-ex/application. A project that does not use some of them leaves them out of `admin.js`.
+them on `close` (the other side of the trait `Drago\UI\Dialog`); `SpinnerHandler` shows a spinner of compostrap
+(`compostrap/spinner`, `admin.scss` imports its styles) while a request runs: a line at the top of the window, or
+a dark overlay that stops clicks for a link or a form with `data-spinner="overlay"` (or the option `spinner: 'overlay'`
+of `naja.makeRequest()`), for an action during which nothing else may be clicked;
+`LinkDisableHandler` and `SubmitDisableHandler` disable an AJAX link with `data-link-disable` and the submit buttons
+of an AJAX form while the request runs, so it is not sent twice (`Demo:dialogs` shows both with the spinner);
+`TomSelectHandler` turns the selects of the field `tom-select` into Tom Select, `assets/admin.scss` imports its styles
+(`@import 'drago-ui/tom-select.scss';`); `ToastHandler` shows the toasts of the widget `msg-toast`
+on the load of the page and after every request (it was in drago-ex/application); `ErrorToastHandler` shows
+a failed request (an HTTP error or no response) as a danger toast in the same markup, instead of the alert of
+`ErrorsHandler` of drago-ex/project, which only the entry point of the front registers. A project that does not use
+some of them leaves them out of `admin.js`.
 
 `DropdownHandler` is not registered: the data API of Bootstrap opens the dropdowns, also in snippets, and next to it
 the handler toggled a menu twice by one click (it stayed closed). Register it only when the bundle has Bootstrap twice

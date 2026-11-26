@@ -34,8 +34,8 @@ $page = "{embed '@form.latte', name: 'article', class: 'ajax', najaHistory: 'off
 		{include input, name: 'category', type: 'select'}
 		{include input, name: 'perex', type: 'textarea', rows: 5}
 		{include checkbox, name: 'published', switch: true}
-		{include checkboxList, control: \$form['tags'], label: 'Tags'}
-		{include radioList, control: \$form['state']}
+		{include checkboxList, field: \$form['tags'], label: 'Tags'}
+		{include radioList, field: \$form['state']}
 		{include password, name: 'password'}
 		{include tom-select, name: 'authors', locked: true}
 		{include submit, name: 'send'}
@@ -58,7 +58,7 @@ test('The errors of the form are shown at the top', function () use ($page) {
 	$form->addError('Not saved');
 	$dom = render($page, forms: ['article' => $form]);
 
-	Assert::same('[Not saved]', (string) $dom->find('form > div.col-12 > ul.alert.alert-danger[role=alert] > li')[0]);
+	Assert::same('[Not saved]', (string) $dom->find('form > div.col-12[role=alert] > ul.alert.alert-danger > li')[0]);
 });
 
 
