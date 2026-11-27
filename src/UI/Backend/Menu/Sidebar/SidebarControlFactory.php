@@ -5,5 +5,5 @@ namespace Drago\UI\Backend\Menu\Sidebar;
 
 interface SidebarControlFactory
 {
-	public function create(): SidebarControl;
+	function create(): SidebarControl;
 }

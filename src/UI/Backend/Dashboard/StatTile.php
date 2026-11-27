@@ -13,15 +13,15 @@ final readonly class StatTile
 
 	/**
 	 * @param string $link presenter destination
-	 * @param int|string $value number, or a formatted one ("$28,100")
-	 * @param string $icon Bootstrap Icons class (bi-newspaper)
-	 * @param string $theme primary, success, warning, danger or info
 	 */
 	public function __construct(
 		public string $label,
 		string $link,
+		/** @var int|string number, or a formatted one ("$28,100") */
 		public int|string $value,
+		/** @var string Bootstrap Icons class (bi-newspaper) */
 		public string $icon = 'bi-bar-chart',
+		/** @var string primary, success, warning, danger or info */
 		public string $theme = 'primary',
 		public int $order = 100,
 	) {

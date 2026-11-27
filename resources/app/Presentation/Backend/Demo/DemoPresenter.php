@@ -34,6 +34,13 @@ final class DemoPresenter extends BackendPresenter
 	}
 
 
+	public function handleDelete(): void
+	{
+		$this->flashMessage('The item was deleted.', 'success');
+		$this->redirectUnlessAjax();
+	}
+
+
 	/** A slow form, so the disabled button is seen. */
 	protected function createComponentSaveForm(): Form
 	{
@@ -45,13 +52,6 @@ final class DemoPresenter extends BackendPresenter
 			$this->redirectUnlessAjax();
 		};
 		return $form;
-	}
-
-
-	public function handleDelete(): void
-	{
-		$this->flashMessage('The item was deleted.', 'success');
-		$this->redirectUnlessAjax();
 	}
 
 

@@ -3,7 +3,6 @@
 namespace Drago\UI\Backend\Menu;
 
 use Drago\UI\Backend\Access\Destination;
-use Drago\UI\Backend\Menu\Storage\MenuOrder;
 
 
 /**
@@ -15,20 +14,20 @@ final readonly class MenuItem
 
 
 	/**
-	 * @param string $key unique, matches MenuOrder::KeyPattern
 	 * @param ?string $link presenter destination, null for a group
-	 * @param ?string $icon Bootstrap Icons class (bi-journal-text)
-	 * @param ?list<string> $allow [resource, privilege, ...] instead of the link
-	 * @param list<MenuItem> $children
 	 */
 	public function __construct(
+		/** @var string unique, matches MenuOrder::KeyPattern */
 		public string $key,
 		public string $label,
 		?string $link = null,
+		/** @var ?string Bootstrap Icons class (bi-journal-text) */
 		public ?string $icon = null,
 		public string $section = 'content',
 		public int $order = 100,
+		/** @var ?list<string> [resource, privilege, ...] instead of the link */
 		public ?array $allow = null,
+		/** @var list<MenuItem> */
 		public array $children = [],
 	) {
 		$this->destination = $link !== null ? new Destination($link) : null;

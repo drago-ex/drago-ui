@@ -15,7 +15,9 @@ test('A table has its caption, head and body', function () {
 		<tr n:block=\"body\"><td>Tom</td></tr>
 	{/embed}");
 
-	Assert::true($dom->has('div.table-responsive[tabindex="0"][role=region][aria-label="[Orders]"] > table#orders.table.align-middle.table-hover.mb-0.caption-top'));
+	Assert::true(
+		$dom->has('div.table-responsive[tabindex="0"][role=region][aria-label="[Orders]"] > table#orders.table.align-middle.table-hover.mb-0.caption-top'),
+	);
 	Assert::same('[Orders]', (string) $dom->find('caption')[0]);
 	Assert::true($dom->has('thead > tr > th'));
 	Assert::true($dom->has('tbody > tr > td'));

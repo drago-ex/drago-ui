@@ -18,8 +18,8 @@ final readonly class MenuOrder
 	private const int MaxEntries = 1000;
 
 
-	/** @param array<string, list<MenuOrderEntry>> $sections section key => items */
 	public function __construct(
+		/** @var array<string, list<MenuOrderEntry>> section key => items */
 		public array $sections,
 	) {
 	}

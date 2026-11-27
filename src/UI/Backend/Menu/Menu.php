@@ -27,12 +27,10 @@ final class Menu
 	private ?array $sidebar = null;
 
 
-	/**
-	 * @param list<MenuProvider> $providers
-	 * @param array<string, string> $sectionLabels key => label
-	 */
 	public function __construct(
+		/** @var list<MenuProvider> */
 		private readonly array $providers,
+		/** @var array<string, string> key => label */
 		private readonly array $sectionLabels,
 		private readonly MenuStorage $storage,
 		private readonly Access $access,
@@ -81,17 +79,6 @@ final class Menu
 	}
 
 
-	private function getOrder(): ?MenuOrder
-	{
-		if (!$this->orderLoaded) {
-			$this->order = $this->storage->load();
-			$this->orderLoaded = true;
-		}
-
-		return $this->order;
-	}
-
-
 	public function save(MenuOrder $order): void
 	{
 		$this->storage->save($order);
@@ -128,6 +115,17 @@ final class Menu
 
 		$shared = isset($this->collect()['shared'][$destination->resource]);
 		return $presenter->isLinkCurrent($shared ? $destination->link : $destination->getPresenterPattern());
+	}
+
+
+	private function getOrder(): ?MenuOrder
+	{
+		if (!$this->orderLoaded) {
+			$this->order = $this->storage->load();
+			$this->orderLoaded = true;
+		}
+
+		return $this->order;
 	}
 
 

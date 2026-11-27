@@ -13,16 +13,16 @@ final readonly class SearchResult
 
 	/**
 	 * @param string $link presenter destination
-	 * @param array<string, mixed> $args
-	 * @param ?string $icon Bootstrap Icons class (bi-journal-text)
-	 * @param ?string $theme primary, success, warning, danger or info
 	 */
 	public function __construct(
 		public string $title,
 		string $link,
+		/** @var array<string, mixed> */
 		public array $args = [],
 		public ?string $detail = null,
+		/** @var ?string Bootstrap Icons class (bi-journal-text) */
 		public ?string $icon = null,
+		/** @var ?string primary, success, warning, danger or info */
 		public ?string $theme = null,
 	) {
 		$this->destination = new Destination($link);

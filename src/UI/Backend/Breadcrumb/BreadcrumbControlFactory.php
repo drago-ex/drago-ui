@@ -5,5 +5,5 @@ namespace Drago\UI\Backend\Breadcrumb;
 
 interface BreadcrumbControlFactory
 {
-	public function create(): BreadcrumbControl;
+	function create(): BreadcrumbControl;
 }

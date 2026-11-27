@@ -5,10 +5,10 @@ namespace Drago\UI\Backend\Menu;
 
 final readonly class MenuSection
 {
-	/** @param list<MenuNode> $nodes */
 	public function __construct(
 		public string $key,
 		public string $label,
+		/** @var list<MenuNode> */
 		public array $nodes,
 	) {
 	}

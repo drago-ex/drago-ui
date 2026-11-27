@@ -16,20 +16,20 @@ final readonly class Chart
 
 	/**
 	 * @param string $link presenter destination
-	 * @param string $type area, line, bar, bar-horizontal or sparkline
-	 * @param list<string> $labels
-	 * @param list<Series> $series
-	 * @param bool $wide 8 of 12 columns, else 4
-	 * @param ?array<string, mixed> $format options of Intl.NumberFormat
 	 */
 	public function __construct(
 		public string $title,
 		string $link,
+		/** @var string area, line, bar, bar-horizontal or sparkline */
 		public string $type,
+		/** @var list<string> */
 		public array $labels,
+		/** @var list<Series> */
 		public array $series,
 		public ?string $subtitle = null,
+		/** @var bool 8 of 12 columns, else 4 */
 		public bool $wide = false,
+		/** @var ?array<string, mixed> options of Intl.NumberFormat */
 		public ?array $format = null,
 		public int $order = 100,
 	) {

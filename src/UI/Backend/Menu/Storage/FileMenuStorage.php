@@ -34,7 +34,7 @@ final readonly class FileMenuStorage implements MenuStorage
 		FileSystem::write($temp, $order->toJson() . "\n");
 
 		// rename() of PHP replaces the file in one step (FileSystem::rename() deletes it first)
-		if (!@rename($temp, $this->file)) {
+		if (!@rename($temp, $this->file)) { // @ is escalated to exception
 			FileSystem::delete($temp);
 			throw new IOException("Unable to write the menu order '$this->file'. " . Helpers::getLastError());
 		}

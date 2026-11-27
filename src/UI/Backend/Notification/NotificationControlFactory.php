@@ -5,5 +5,5 @@ namespace Drago\UI\Backend\Notification;
 
 interface NotificationControlFactory
 {
-	public function create(): NotificationControl;
+	function create(): NotificationControl;
 }

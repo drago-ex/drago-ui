@@ -13,13 +13,13 @@ final readonly class Notification
 
 	/**
 	 * @param string $link presenter destination
-	 * @param int $count zero shows nothing
-	 * @param ?string $item key of the menu item showing the count
 	 */
 	public function __construct(
 		public string $label,
 		string $link,
+		/** @var int zero shows nothing */
 		public int $count,
+		/** @var ?string key of the menu item showing the count */
 		public ?string $item = null,
 	) {
 		$this->destination = new Destination($link);

@@ -9,8 +9,7 @@ namespace Drago\UI\Backend\Menu\Storage;
 interface MenuStorage
 {
 	/** Returns the saved order, or null if none was saved. */
-	public function load(): ?MenuOrder;
+	function load(): ?MenuOrder;
 
-
-	public function save(MenuOrder $order): void;
+	function save(MenuOrder $order): void;
 }

@@ -5,5 +5,5 @@ namespace Drago\UI\Backend\Search;
 
 interface SearchControlFactory
 {
-	public function create(): SearchControl;
+	function create(): SearchControl;
 }

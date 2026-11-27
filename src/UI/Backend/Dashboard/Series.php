@@ -6,13 +6,11 @@ namespace Drago\UI\Backend\Dashboard;
 /** Series of a chart, the values in the order of its labels. */
 final readonly class Series
 {
-	/**
-	 * @param list<int|float|null> $data null is a missing value
-	 * @param int|string|null $color 1–4 or "muted", the next color when null
-	 */
 	public function __construct(
 		public string $name,
+		/** @var list<int|float|null> null is a missing value */
 		public array $data,
+		/** @var int|string|null 1–4 or "muted", the next color when null */
 		public int|string|null $color = null,
 	) {
 	}

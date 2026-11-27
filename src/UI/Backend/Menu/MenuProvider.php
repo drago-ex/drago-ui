@@ -9,5 +9,5 @@ namespace Drago\UI\Backend\Menu;
 interface MenuProvider
 {
 	/** @return list<MenuItem> */
-	public function getItems(): array;
+	function getItems(): array;
 }

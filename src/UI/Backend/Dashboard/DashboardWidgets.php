@@ -14,8 +14,8 @@ final class DashboardWidgets
 	private ?array $widgets = null;
 
 
-	/** @param list<DashboardProvider> $providers */
 	public function __construct(
+		/** @var list<DashboardProvider> */
 		private readonly array $providers,
 		private readonly Access $access,
 	) {

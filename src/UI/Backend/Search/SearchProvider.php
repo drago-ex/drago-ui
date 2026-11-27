@@ -9,12 +9,11 @@ namespace Drago\UI\Backend\Search;
 interface SearchProvider
 {
 	/** Returns the title of the group. */
-	public function getTitle(): string;
-
+	function getTitle(): string;
 
 	/**
 	 * Returns at most $limit results for the normalized query.
 	 * @return list<SearchResult>
 	 */
-	public function search(string $query, int $limit): array;
+	function search(string $query, int $limit): array;
 }

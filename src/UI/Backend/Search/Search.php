@@ -11,18 +11,18 @@ use Nette\Utils\Strings;
 /**
  * Searches the pages of the menu and the results of all SearchProviders the user may open.
  */
-final class Search
+final readonly class Search
 {
 	public const int MinLength = 2;
 	public const int MaxLength = 100;
 
 
-	/** @param list<SearchProvider> $providers */
 	public function __construct(
-		private readonly array $providers,
-		private readonly Menu $menu,
-		private readonly Access $access,
-		private readonly int $limit = 5,
+		/** @var list<SearchProvider> */
+		private array $providers,
+		private Menu $menu,
+		private Access $access,
+		private int $limit = 5,
 	) {
 	}
 

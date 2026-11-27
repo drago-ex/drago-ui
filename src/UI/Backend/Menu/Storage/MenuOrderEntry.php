@@ -5,9 +5,9 @@ namespace Drago\UI\Backend\Menu\Storage;
 
 final readonly class MenuOrderEntry
 {
-	/** @param list<string> $children keys of the links of a group */
 	public function __construct(
 		public string $id,
+		/** @var list<string> keys of the links of a group */
 		public array $children = [],
 	) {
 	}

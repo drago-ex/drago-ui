@@ -14,7 +14,7 @@ require __DIR__ . '/../bootstrap.php';
 test('Every template copied into the project compiles: the widgets, the layout and its parts, the pages', function () {
 	// the layout has {asset} of nette/assets, which is not among the dev dependencies
 	$files = Finder::findFiles('*.latte')->from(PresentationDir)->exclude('@layout.latte')->collect();
-	Assert::true(count($files) > 0);
+	Assert::true($files !== []);
 
 	$latte = createLatte();
 	foreach ($files as $file) {
@@ -26,7 +26,7 @@ test('Every template copied into the project compiles: the widgets, the layout a
 
 test('Every template of the components compiles', function () {
 	$files = Finder::findFiles('*.latte')->from(ComponentDir)->collect();
-	Assert::true(count($files) > 0);
+	Assert::true($files !== []);
 
 	$latte = createLatte();
 	$latte->setLoader(new FileLoader);

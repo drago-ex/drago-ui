@@ -9,5 +9,5 @@ namespace Drago\UI\Backend\Dashboard;
 interface DashboardProvider
 {
 	/** @return list<StatTile|Chart> */
-	public function getWidgets(): array;
+	function getWidgets(): array;
 }

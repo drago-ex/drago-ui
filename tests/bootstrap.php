@@ -218,8 +218,8 @@ function createMenu(
 {
 	$access = new Access($user);
 	$menuProvider = new class ($items) implements MenuProvider {
-		/** @param list<MenuItem> $items */
 		public function __construct(
+			/** @var list<MenuItem> */
 			private array $items,
 		) {
 		}
@@ -240,8 +240,8 @@ function createMenu(
 function createNotifications(array $notifications, User $user): Notifications
 {
 	$provider = new class ($notifications) implements NotificationProvider {
-		/** @param list<Notification> $notifications */
 		public function __construct(
+			/** @var list<Notification> */
 			private array $notifications,
 		) {
 		}

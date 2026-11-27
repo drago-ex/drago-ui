@@ -5,5 +5,5 @@ namespace Drago\UI\Backend\Menu\Editor;
 
 interface MenuEditorControlFactory
 {
-	public function create(): MenuEditorControl;
+	function create(): MenuEditorControl;
 }

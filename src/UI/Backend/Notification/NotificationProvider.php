@@ -12,5 +12,5 @@ interface NotificationProvider
 	 * Called once per request of the administration.
 	 * @return list<Notification>
 	 */
-	public function getNotifications(): array;
+	function getNotifications(): array;
 }

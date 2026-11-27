@@ -14,8 +14,8 @@ final class Notifications
 	private ?array $notifications = null;
 
 
-	/** @param list<NotificationProvider> $providers */
 	public function __construct(
+		/** @var list<NotificationProvider> */
 		private readonly array $providers,
 		private readonly Access $access,
 	) {
