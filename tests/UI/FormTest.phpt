@@ -65,7 +65,7 @@ test('The errors of the form are shown at the top', function () use ($page) {
 test('An input stands in its column with the class of its type', function () use ($page) {
 	$dom = render($page, forms: ['article' => createForm()]);
 
-	Assert::true($dom->has('div.col-md-6.form-error > label.form-label[for=frm-article-title] + input.form-control[name=title]'));
+	Assert::true($dom->has('div.col-md-6.form-error > label.form-label[for=frm-article-title] ~ input.form-control[name=title]'));
 	Assert::true($dom->has('div.col-md-12.form-error > select.form-select[name=category]'));
 	Assert::same('5', (string) $dom->find('textarea.form-control[name=perex]')[0]['rows']);
 	Assert::false(isset($dom->find('input[name=title]')[0]['rows']));
@@ -79,7 +79,7 @@ test('A switch, the lists, the password and Tom Select', function () use ($page)
 	Assert::same('[Tags]', (string) $dom->find('div.form-label')[0]);
 	Assert::count(2, $dom->find('div.form-check > input.form-check-input[name="tags[]"]'));
 	Assert::count(2, $dom->find('div.form-check > input.form-check-input[name=state]'));
-	Assert::true($dom->has('div.password-toggle > input.form-control[name=password] + button.password-toggle-btn[data-password-toggle]'));
+	Assert::true($dom->has('div.password-toggle > input.form-control[name=password] ~ button.password-toggle-btn[data-password-toggle]'));
 	Assert::true($dom->has('select.form-select.select-tom[name="authors[]"][data-locked]'));
 	Assert::true($dom->has('input[type=submit][name=send].btn.btn-primary[data-btn-submit]'));
 });

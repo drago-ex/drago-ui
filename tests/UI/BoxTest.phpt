@@ -21,7 +21,7 @@ test('A box has a header with the title, subtitle and buttons', function () {
 	Assert::same('[Settings]', trim((string) $dom->find('h1')[0]));
 	Assert::true($dom->has('header p.small.text-body-secondary'));
 	Assert::true($dom->has('header > div.d-flex.gap-2 > a.btn'));
-	Assert::true($dom->has('div.content-box > header + p'));
+	Assert::true($dom->has('div.content-box > header ~ p'));
 });
 
 

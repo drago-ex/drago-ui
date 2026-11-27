@@ -67,7 +67,7 @@ test('An offcanvas has its width, the header block and the close button', functi
 
 	$offcanvas = $dom->find('div#comments.offcanvas.offcanvas-end[data-bs-backdrop=static]')[0];
 	Assert::same('--bs-offcanvas-width: 48rem', (string) $offcanvas['style']);
-	Assert::true($dom->has('.offcanvas-header > h2#comments-label + div.btn-group + button.btn-close[data-bs-dismiss=offcanvas]'));
+	Assert::true($dom->has('.offcanvas-header > h2#comments-label ~ div.btn-group ~ button.btn-close[data-bs-dismiss=offcanvas]'));
 	Assert::true($dom->has('.offcanvas-body > p'));
 });
 

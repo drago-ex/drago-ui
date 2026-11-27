@@ -55,7 +55,8 @@ test('The first tab is active by default', function () {
 	Assert::false($dom->has('button#product-photos-tab.active'));
 
 	Assert::same('Form', trim((string) $dom->find('#product-form.tab-pane.show.active[aria-labelledby=product-form-tab]')[0]));
-	Assert::true($dom->has('#product-photos.tab-pane:not(.active)'));
+	Assert::true($dom->has('#product-photos.tab-pane'));
+	Assert::false($dom->has('#product-photos.active'));
 });
 
 
