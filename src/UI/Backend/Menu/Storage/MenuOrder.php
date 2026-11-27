@@ -4,6 +4,7 @@ namespace Drago\UI\Backend\Menu\Storage;
 
 use Nette\Utils\Json;
 use Nette\Utils\JsonException;
+use Nette\Utils\Strings;
 use function count, is_array, is_string;
 
 
@@ -135,7 +136,7 @@ final readonly class MenuOrder
 
 	private static function key(mixed $value): string
 	{
-		if (!is_string($value) || !preg_match('#^' . self::KeyPattern . '$#D', $value)) {
+		if (!is_string($value) || !Strings::match($value, '#^' . self::KeyPattern . '$#D')) {
 			throw new MenuOrderException('Invalid key ' . (is_string($value) ? "'$value'" : 'type') . '.');
 		}
 

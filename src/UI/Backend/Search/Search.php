@@ -39,7 +39,7 @@ final readonly class Search
 	public static function matches(string $query, string ...$texts): bool
 	{
 		$haystack = self::fold(implode(' ', $texts));
-		foreach (preg_split('#\s+#', self::fold($query), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+		foreach (Strings::split(self::fold($query), '#\s+#', skipEmpty: true) as $word) {
 			if (!str_contains($haystack, $word)) {
 				return false;
 			}
