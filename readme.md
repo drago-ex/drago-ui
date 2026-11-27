@@ -462,7 +462,8 @@ import { Search } from 'drago-ui/search';
 
 and `assets/admin.scss` imports the modules of compostrap it needs (`sidebar`, `sidebar-menu`, `dashboard`, `chart`,
 `sortable`, `empty`, `elements`, `tooltip`); Drago Project imports its theme and the module `dialogs` in
-`assets/core/base.scss`.
+`assets/core/base.scss`. `admin.js` also calls `Dialogs.init()` of compostrap: a click outside does not close a modal
+or an offcanvas, and Esc still closes an offcanvas after such a click.
 
 ### Naja extensions of the widgets
 

@@ -1,7 +1,7 @@
 import naja from 'naja';
-import 'bootstrap';
+import { Modal, Offcanvas } from 'bootstrap';
 import { registerNajaExtensions } from './core/base.js';
-import { Sidebar, SidebarMenu, ThemeSwitcher } from 'compostrap';
+import { Dialogs, Sidebar, SidebarMenu, ThemeSwitcher } from 'compostrap';
 import { Charts } from 'compostrap/chart';
 import { MenuEditor } from 'drago-ui/menu-editor';
 import { Search } from 'drago-ui/search';
@@ -17,6 +17,9 @@ import {
 } from 'drago-ui/widget';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './admin.scss';
+
+// a click outside does not close a dialog, before the first one is opened
+Dialogs.init({ Modal, Offcanvas });
 
 document.addEventListener('DOMContentLoaded', () => {
 	Sidebar.init();
