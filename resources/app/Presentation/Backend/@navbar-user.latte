@@ -4,7 +4,11 @@
 		<span class="avatar theme-primary">{$name|substr: 0, 2|upper}</span>
 		<span class="d-none d-lg-block">
 			<span class="navbar-user-name">{$name}</span>
-			<span class="navbar-user-role">{=implode(', ', $user->getRoles())|translate|firstUpper}</span>
+			<span class="navbar-user-role">
+				{foreach $user->getRoles() as $role}
+					{$role|translate|firstUpper}{sep}, {/sep}
+				{/foreach}
+			</span>
 		</span>
 	</button>
 
@@ -15,7 +19,7 @@
 				{var $themes = ['light' => 'bi-sun', 'dark' => 'bi-moon', 'auto' => 'bi-display']}
 				<button n:foreach="$themes as $theme => $icon" type="button" class="btn btn-sm" data-theme-value="{$theme}">
 					<i class="{['bi', $icon]}" aria-hidden="true"></i>
-					{=ucfirst($theme)|translate}
+					{$theme|firstUpper|translate}
 				</button>
 			</div>
 		</li>
