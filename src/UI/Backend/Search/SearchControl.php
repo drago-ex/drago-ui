@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Search;
 
-use Drago\UI\Backend\BaseControl;
+use Drago\Application\UI\ExtraControl;
 use Nette\Application\Attributes\Requires;
 
 
@@ -11,7 +11,7 @@ use Nette\Application\Attributes\Requires;
  *
  * @property-read SearchControlTemplate $template
  */
-class SearchControl extends BaseControl
+class SearchControl extends ExtraControl
 {
 	public const string Id = 'search';
 

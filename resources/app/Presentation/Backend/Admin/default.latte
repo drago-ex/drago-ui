@@ -18,27 +18,49 @@
 			</div>
 		</div>
 
-		<div n:if="!$tiles && !$charts" class="empty">
+		<div n:if="!$tiles && !$boxes" class="empty">
 			<span class="empty-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
 			<p class="empty-title">{='No numbers yet'|translate}</p>
-			<p class="empty-subtitle">{='The packages add their tiles and charts to the dashboard.'|translate}</p>
+			<p class="empty-subtitle">{='The packages add their tiles, charts and rankings to the dashboard.'|translate}</p>
 		</div>
 	</div>
 
-	<div n:if="$charts" class="row g-3 mb-3">
-		<div n:foreach="$charts as $chart" class="{$chart->wide ? 'col-xl-8' : 'col-xl-4'}">
+	<div n:if="$boxes" class="row g-3 mb-3">
+		<div n:foreach="$boxes as $box" class="{$box->wide ? 'col-xl-8' : 'col-xl-4'}">
 			<div class="content-box h-100">
 				<header class="mb-3 pb-2 border-bottom">
 					<h2 class="h5 mb-1">
-						<a n:href="$chart->destination->link" class="text-reset">{$chart->title|translate}</a>
+						<a n:href="$box->destination->link" class="text-reset">{$box->title|translate}</a>
 					</h2>
-					<p n:if="$chart->subtitle" class="small text-body-secondary mb-0">{$chart->subtitle|translate}</p>
+					<p n:if="$box->subtitle" class="small text-body-secondary mb-0">{$box->subtitle|translate}</p>
 				</header>
 
-				{var $data = $chart->toData(fn(string $name): string => ($name|translate))}
-				<div class="chart" style="--chart-height: 17rem">
-					<canvas data-chart="{$data}" aria-label="{$chart->title|translate}"></canvas>
-				</div>
+				{if $box instanceof Drago\UI\Backend\Dashboard\Chart}
+					{var $data = $box->toData(fn(string $name): string => ($name|translate))}
+					<div class="chart" style="--chart-height: 17rem">
+						<canvas data-chart="{$data}" aria-label="{$box->title|translate}"></canvas>
+					</div>
+				{elseif !$box->items}
+					<p class="text-body-secondary mb-0">{$box->empty|translate}</p>
+				{else}
+					{* the labels are cut with the full text in the title; the bars show the values against the first *}
+					{var $max = $box->getMax()}
+					<ol class="list-unstyled vstack gap-3 mb-0">
+						<li n:foreach="$box->items as $item">
+							<div class="d-flex justify-content-between gap-3 mb-1">
+								<a
+									n:href="$item->destination?->link ?? $box->destination->link, ...$item->args"
+									class="text-truncate text-reset"
+									title="{$item->label}"
+								>{$item->label}</a>
+								<span class="fw-semibold">{$item->value}</span>
+							</div>
+							<div class="progress" style="height: .375rem" role="presentation">
+								<div class="progress-bar" style="width: {round((int) $item->value / $max * 100)}%"></div>
+							</div>
+						</li>
+					</ol>
+				{/if}
 			</div>
 		</div>
 	</div>

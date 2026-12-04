@@ -52,7 +52,7 @@
 }
 	<div class="{['col-md-' . $columns, 'form-error']}">
 		<div n:if="$label" class="form-label">{$label|translate}</div>
-		<div n:foreach="$field->getItems() as $key => $text" class="form-check">
+		<div n:foreach="array_keys($field->getItems()) as $key" class="form-check">
 			{input $field:$key, class: 'form-check-input'}
 			{label $field:$key, class: 'form-check-label' /}
 		</div>

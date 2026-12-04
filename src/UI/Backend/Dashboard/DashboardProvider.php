@@ -4,10 +4,10 @@ namespace Drago\UI\Backend\Dashboard;
 
 
 /**
- * Adds tiles and charts to the dashboard; implementations in the app are registered automatically.
+ * Adds tiles, charts and rankings to the dashboard; implementations in the app are registered automatically.
  */
 interface DashboardProvider
 {
-	/** @return list<StatTile|Chart> */
+	/** @return list<StatTile|Chart|Ranking> */
 	function getWidgets(): array;
 }

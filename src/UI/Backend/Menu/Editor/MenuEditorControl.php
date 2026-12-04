@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Menu\Editor;
 
-use Drago\UI\Backend\BaseControl;
+use Drago\Application\UI\ExtraControl;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\Storage\MenuOrder;
 use Drago\UI\Backend\Menu\Storage\MenuOrderException;
@@ -17,7 +17,7 @@ use function is_string;
  *
  * @property-read MenuEditorControlTemplate $template
  */
-class MenuEditorControl extends BaseControl
+class MenuEditorControl extends ExtraControl
 {
 	/** @var array<callable(string $message): void> */
 	public array $onChange = [];

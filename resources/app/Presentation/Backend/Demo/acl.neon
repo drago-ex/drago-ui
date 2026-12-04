@@ -1,8 +1,0 @@
-# open to everyone until project-auth restricts the administration
-security:
-	resources:
-		Backend:Demo:
-
-	rules:
-		allow:
-			- [guest, Backend:Demo]

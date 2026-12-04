@@ -2,25 +2,12 @@
 
 namespace App\Presentation;
 
-use Nette\Application\UI\Control;
-use Nette\Application\UI\Presenter;
-use Nette\Bridges\ApplicationLatte\Template;
-use Nette\Security\User;
-use stdClass;
+use Drago\Application\UI\ExtraTemplate;
 
 
-/**
- * Stub of the base template of Drago Project (ExtraTemplate of drago-ex/application with the language).
- */
-abstract class BaseTemplate extends Template
+/** Stub of the base template of Drago Project, so the IDE and PHPStan know what resources/app extends. */
+abstract class BaseTemplate extends ExtraTemplate
 {
-	public Presenter $presenter;
-	public Control $control;
-	public User $user;
-	public string $baseUrl;
-	public string $basePath;
+	/** Current language, set by TranslatorAdapter before rendering. */
 	public string $lang;
-
-	/** @var array<int, stdClass> */
-	public array $flashes = [];
 }

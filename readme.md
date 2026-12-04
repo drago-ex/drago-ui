@@ -2,7 +2,7 @@
 
 The administration of Drago Project in the look of [compostrap](https://github.com/compostrap/compostrap)
 (Bootstrap): a sidebar with the menu of the packages, a navbar with the breadcrumb, the search (Ctrl+K), the
-notifications, the language and the theme, a dashboard with tiles and charts, a menu editor and toasts of the flash
+notifications, the language and the theme, a dashboard with tiles, charts and rankings, a menu editor and toasts of the flash
 messages. Next to it Latte widgets for the pages: modal, offcanvas, dropdown, tabs, content box, flash messages,
 toasts, form fields, table and language switch.
 
@@ -14,10 +14,14 @@ application shapes itself, the layout, the pages and the widgets, is copied into
 
 - PHP >= 8.3, < 9
 - Latte 3.1, Nette Application and Forms 3.2
+- [drago-ex/application](https://github.com/drago-ex/application): the base of the components, which translate
+  their templates by the translator of the presenter
 - [drago-ex/permission](https://github.com/drago-ex/permission): the menu, the notifications, the dashboard and the
   search show only what the user may open
+- [drago-ex/project-backend](https://github.com/drago-ex/project-backend): the `Backend` module with its route and
+  the ACL of the dashboard, which this package builds on
 - a translator of Latte (the filter `translate`), e.g. [drago-ex/translator](https://github.com/drago-ex/translator)
-- Bootstrap 5.3, [compostrap](https://github.com/compostrap/compostrap) 1.1, Naja 3, Bootstrap Icons and Chart.js (npm)
+- Bootstrap 5.3, [compostrap](https://github.com/compostrap/compostrap), Naja 3, Bootstrap Icons and Chart.js (npm)
 - [drago-ex/project-tools](https://github.com/drago-ex/project-tools), which copies the files of the application
   (Drago Project has it)
 
@@ -28,8 +32,9 @@ composer require drago-ex/drago-ui
 ```
 
 `drago-install` of Project Tools copies `resources/app` into `app/` and `resources/assets` into `assets/` of the
-project, only the files that are not there yet, so a later `composer update` keeps the changes of the project;
-`drago-diff` shows what the package changed since.
+project. The files of project-backend it changes (the layout, `BackendPresenter`, the dashboard, `admin.js` and
+`admin.scss`) are replaced once, so a later `composer update` keeps the changes of the project; `drago-diff` shows
+what the package changed since.
 
 ## What is where
 
@@ -44,33 +49,32 @@ In `vendor/drago-ex/drago-ui` (namespace `Drago\UI\Backend`), not edited by the 
 | `src/UI/Backend/Breadcrumb` | the breadcrumb in the navbar, made from the menu |
 | `src/UI/Backend/Search` | the search dialog: the pages of the menu and the results of every `SearchProvider` |
 | `src/UI/Backend/Notification` | what waits for the user: the bell in the navbar (a control) and the numbers of the menu |
-| `src/UI/Backend/Dashboard` | the tiles and the charts of every `DashboardProvider` |
+| `src/UI/Backend/Dashboard` | the tiles, the charts and the rankings of every `DashboardProvider` |
 | `src/UI/Backend/Access` | whether the user may open a link (ACL of drago-ex/permission) |
 | `src/assets` | the scripts of the search and of the menu editor (npm `drago-ui/search`, `drago-ui/menu-editor`), the Naja extensions of the widgets (gathered by `widget.js`, npm `drago-ui/widget`) and the styles of the field `tom-select` (`drago-ui/tom-select.scss`) |
+| `src/Translate/cs.neon` | the Czech texts of the administration and the widgets, loaded by drago-ex/translator (`extra.drago-translator` in `composer.json`); a project overrides a text in its own translations |
 
 Copied into the project, its own files from then on:
 
 | file | what it is |
 |---|---|
 | `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
-| `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch and the sign out (its link belongs to the project) |
-| `app/Presentation/Backend/@navbar-lang.latte` | the language switch in the navbar |
-| `app/Presentation/Backend/@brand.latte` | the brand of the administration, imported by the layout: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
+| `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch and the sign out; a placeholder ("Guest", the sign out `#`) the project fills in, drago-ex/project-preset replaces it with the signed-in user, the account and the sign out |
+| `app/Presentation/Accessory/Widget/@brand.latte` | the brand, imported by the layout of the administration and by the layouts of the other packages: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
 | `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
-| `app/Presentation/Backend/8.conf.neon` | the sections of the menu, the services and the factories of the components |
-| `app/Presentation/Backend/Admin` | the dashboard |
+| `app/Presentation/Backend/drago-ui.neon` | the sections of the menu, the services and the factories of the components (the route is in `8.conf.neon` of project-backend) |
+| `app/Presentation/Backend/Admin` | the dashboard (its ACL is the `acl.neon` of project-backend) |
 | `app/Presentation/Backend/Menu` | the page of the menu editor and its ACL |
-| `app/Presentation/Backend/Demo` | a sample of a package: its menu, notifications, dashboard and search, and a page with the toasts, a modal and an offcanvas; delete it |
 | `app/Presentation/Accessory/Widget` | the widgets |
 | `assets/admin.js`, `assets/admin.scss` | the scripts and the styles of the administration |
 
 ## Administration
 
 A package adds itself to the administration by classes implementing the interfaces below, somewhere in `app/`. The
-class is all it takes: `8.conf.neon` finds the implementations in `%appDir%` and gives them to the components. Links
+class is all it takes: `drago-ui.neon` finds the implementations in `%appDir%` and gives them to the components. Links
 are presenter destinations (`Backend:Blog:default`); the presenter is the ACL resource and the action the privilege,
-so the user sees only the links, notifications, tiles, charts and results of the pages they may open.
-`app/Presentation/Backend/Demo` shows all of them.
+so the user sees only the links, notifications, tiles, charts and results of the pages they may open. Without
+any provider the administration has the dashboard and the menu editor only.
 
 ### Menu
 
@@ -103,7 +107,7 @@ final class BlogMenu implements MenuProvider
 (Bootstrap Icons without `bi`), `section`, `order` (lower first), `allow` (`[resource, privilege, …]` instead of the
 ones of the link), `children` (the links of a group; a group is shown when one of them is).
 
-The sections of the sidebar and their order are in `8.conf.neon`; a package adds its own the same way, the configs
+The sections of the sidebar and their order are in `drago-ui.neon`; a package adds its own the same way, the configs
 are merged, and a section nobody lists comes last:
 
 ```neon
@@ -170,7 +174,25 @@ final class BlogDashboard implements DashboardProvider
 `danger`, `info`), `order`. `Chart` (the chart module of compostrap, Chart.js): `title`, `link`, `type` (`area`,
 `line`, `bar`, `bar-horizontal`, `sparkline`), `labels`, `series`, `subtitle`, `wide` (8 of 12 columns, else 4),
 `format` (options of `Intl.NumberFormat`), `order`. `Series`: `name` (translated), `data` (`null` is a missing value),
-`color` (1–4 or `muted`). Called only when the dashboard is drawn.
+`color` (1–4 or `muted`). `Ranking` (a list with a bar of each value against the first): `title`, `link`, `items`,
+`subtitle`, `empty` (the text without items), `wide`, `order`; `RankingItem`: `label` (data, not translated), `value`,
+`link` with `args` (the page of the ranking without one). Charts and rankings stand under the tiles in one order.
+Called only when the dashboard is drawn.
+
+```php
+use Drago\UI\Backend\Dashboard\Ranking;
+use Drago\UI\Backend\Dashboard\RankingItem;
+
+new Ranking(
+	title: 'Most commented',
+	link: 'Backend:Blog:default',
+	items: [
+		new RankingItem('How to write a good article', 11, 'Backend:Blog:edit', ['id' => 5]),
+		new RankingItem('Release notes of October', 4),
+	],
+	subtitle: 'The articles with the most comments.',
+);
+```
 
 ### Search
 
@@ -217,8 +239,26 @@ drago-ex/application).
 ### Access
 
 The pages of the administration are checked by the ACL of drago-ex/permission (`BasePresenter` of Drago Project): each
-presenter has its resource in the `acl.neon` next to it. In the bare administration everyone may open the dashboard,
-the menu editor and the demo; drago-ex/project-auth leaves them to the administrator.
+presenter has its resource in the `acl.neon` next to it.
+
+A bare Drago Project has no users and no sign-in, so the administration is open to everyone (`guest`) and can be
+clicked through right after the installation: the dashboard by `Backend/Admin/acl.neon` of drago-ex/project-backend,
+the menu editor by `Backend/Menu/acl.neon` of this package:
+
+```neon
+security:
+	resources:
+		Backend:Menu:
+
+	rules:
+		allow:
+			- [guest, Backend:Menu]
+```
+
+With users the administration is closed: drago-ex/project-auth replaces the `acl.neon` of the dashboard, and the
+menu editor is closed by removing the `allow` rule from `Backend/Menu/acl.neon` (drago-ex/project-preset installs
+it so). An administrator may still open both, drago-ex/project-permission allows them everything; another role gets
+the privileges `default` (the page) and `save` (the order) on the permissions page.
 
 ## Widgets
 
@@ -429,10 +469,10 @@ A button that closes a modal, offcanvas, alert or toast: `type` (required), `lab
 
 ```latte
 {var $languages = ['cs' => 'Čeština', 'en' => 'English']}
-{include '@navbar-lang.latte', lang: $lang, languages: $languages}
+{include '../Accessory/Widget/@nav-lang.latte', lang: $lang, languages: $languages}
 ```
 
-A part of the layout of the administration next to it (`app/Presentation/Backend/@navbar-lang.latte`), not a widget: a button with the code of the current language
+The language switch of the navbar, in the layout of the administration and of the account: a button with the code of the current language
 and a dropdown of the languages, each with its name, its code and a check at the current one (`active` and
 `aria-current="page"`). `lang` is the current language, `languages` the codes with their names; a name is written in
 its own language and is not translated.
@@ -440,14 +480,13 @@ its own language and is not translated.
 ## Assets
 
 Add the Composer package as a local npm dependency in `package.json` (`npm-loader.js` of Drago Project does it by
-itself on `npm install`), so the bundler knows `drago-ui`, and the libraries of the administration:
+itself on `npm install`), so the bundler knows `drago-ui`; it brings the libraries of the administration with it
+(Bootstrap Icons, Chart.js for the charts of the dashboard, Tom Select):
 
 ```json
 {
 	"type": "module",
 	"dependencies": {
-		"bootstrap-icons": "^1.13.2",
-		"chart.js": "^4.6.2",
 		"drago-ui": "file:vendor/drago-ex/drago-ui"
 	}
 }
@@ -500,13 +539,18 @@ them on `close` (the other side of the trait `Drago\UI\Dialog`); `SpinnerHandler
 a dark overlay that stops clicks for a link or a form with `data-spinner="overlay"` (or the option `spinner: 'overlay'`
 of `naja.makeRequest()`), for an action during which nothing else may be clicked;
 `LinkDisableHandler` and `SubmitDisableHandler` disable an AJAX link with `data-link-disable` and the submit buttons
-of an AJAX form while the request runs, so it is not sent twice (`Demo:dialogs` shows both with the spinner);
+of an AJAX form while the request runs, so it is not sent twice;
 `TomSelectHandler` turns the selects of the field `tom-select` into Tom Select, `assets/admin.scss` imports its styles
 (`@import 'drago-ui/tom-select.scss';`); `ToastHandler` shows the toasts of the widget `msg-toast`
 on the load of the page and after every request (it was in drago-ex/application); `ErrorToastHandler` shows
 a failed request (an HTTP error or no response) as a danger toast in the same markup, instead of the alert of
 `ErrorsHandler` of drago-ex/project, which only the entry point of the front registers. A project that does not use
 some of them leaves them out of `admin.js`.
+
+```latte
+<a n:href="load!" class="ajax" data-naja-history="off" data-link-disable>{='Load'|translate}</a>
+<a n:href="export!" class="ajax" data-naja-history="off" data-spinner="overlay">{='Export'|translate}</a>
+```
 
 `DropdownHandler` is not registered: the data API of Bootstrap opens the dropdowns, also in snippets, and next to it
 the handler toggled a menu twice by one click (it stayed closed). Register it only when the bundle has Bootstrap twice

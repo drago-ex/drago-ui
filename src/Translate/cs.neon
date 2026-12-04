@@ -1,0 +1,48 @@
+# widgets
+"Close": "Zavřít"
+"Messages": "Zprávy"
+"Notifications": "Upozornění"
+"Show password": "Zobrazit heslo"
+
+# layout and navbar
+"Compact menu": "Kompaktní menu"
+"Toggle navigation": "Zobrazit navigaci"
+"Breadcrumb": "Drobečková navigace"
+"Language": "Jazyk"
+"Guest": "Host"
+"guest": "host"
+"Theme": "Motiv"
+"Light": "Světlý"
+"Dark": "Tmavý"
+"Auto": "Automaticky"
+"Sign out": "Odhlásit se"
+
+# menu sections
+"Content": "Obsah"
+"System": "Systém"
+
+# dashboard
+"Dashboard": "Přehled"
+"Welcome back. This is what happens in your administration.": "Vítejte zpět. Tohle se děje ve vaší administraci."
+"The packages add their tiles, charts and rankings to the dashboard.": "Balíčky sem přidávají své dlaždice, grafy a žebříčky."
+"Nothing here yet.": "Zatím tu nic není."
+"No numbers yet": "Zatím žádná čísla"
+
+# notifications
+"Waiting for you": "Čeká na vás"
+
+# search (Ctrl+K)
+"Search": "Hledat"
+"Search pages and content…": "Hledat stránky a obsah…"
+"Nothing found.": "Nic nenalezeno."
+"Pages": "Stránky"
+
+# menu editor
+"Menu": "Menu"
+"The links the packages add, in the order of the sidebar.": "Odkazy, které přidávají balíčky, v pořadí postranního menu."
+"Save order": "Uložit pořadí"
+"Save the order of the menu": "Uložit pořadí menu"
+"The order of the menu was saved.": "Pořadí menu bylo uloženo."
+"Move": "Přesunout"
+"A group of links": "Skupina odkazů"
+"Drop a link here": "Sem přetáhněte odkaz"

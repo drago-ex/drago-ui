@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Breadcrumb;
 
-use Drago\UI\Backend\BaseControl;
+use Drago\Application\UI\ExtraControl;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\MenuNode;
 
@@ -13,7 +13,7 @@ use Drago\UI\Backend\Menu\MenuNode;
  *
  * @property-read BreadcrumbControlTemplate $template
  */
-class BreadcrumbControl extends BaseControl
+class BreadcrumbControl extends ExtraControl
 {
 	public const string Home = 'Backend:Admin:default';
 

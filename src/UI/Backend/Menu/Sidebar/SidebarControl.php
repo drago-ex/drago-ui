@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Menu\Sidebar;
 
-use Drago\UI\Backend\BaseControl;
+use Drago\Application\UI\ExtraControl;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\MenuNode;
 
@@ -12,7 +12,7 @@ use Drago\UI\Backend\Menu\MenuNode;
  *
  * @property-read SidebarControlTemplate $template
  */
-class SidebarControl extends BaseControl
+class SidebarControl extends ExtraControl
 {
 	public function __construct(
 		private readonly Menu $menu,

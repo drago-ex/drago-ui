@@ -19,10 +19,6 @@ search:
 
 
 services:
-
-	router: {setup: {add(@router.backend)}}
-	router.backend: {factory: App\Presentation\Backend\BackendRouter::create, autowired: no}
-
 	- Drago\UI\Backend\Menu\Menu(
 		providers: typed(Drago\UI\Backend\Menu\MenuProvider)
 		sectionLabels: %backend.menu.sections%

@@ -17,6 +17,6 @@ final class AdminPresenter extends BackendPresenter
 	public function renderDefault(): void
 	{
 		$this->template->tiles = $this->dashboardWidgets->getTiles();
-		$this->template->charts = $this->dashboardWidgets->getCharts();
+		$this->template->boxes = $this->dashboardWidgets->getBoxes();
 	}
 }

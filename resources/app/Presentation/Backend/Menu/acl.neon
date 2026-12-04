@@ -1,4 +1,5 @@
-# open to everyone until project-auth restricts the administration
+# Open to everyone, so a bare project without users can be clicked through; a project with users removes the allow
+# rule (project-preset installs it so), administrators are allowed everything by project-permission.
 parameters:
 	# labels for drago-ex/project-permission
 	permissionLabels:

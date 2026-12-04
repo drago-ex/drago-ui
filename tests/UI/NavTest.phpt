@@ -73,7 +73,7 @@ test('The active tab is chosen by its key', function () {
 
 
 test('The button shows the current language, the dropdown lists all', function () {
-	$dom = render("{include '../../Backend/@navbar-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
+	$dom = render("{include '@nav-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
 
 	Assert::true($dom->has('div.dropdown > button.navbar-icon[data-bs-toggle=dropdown] > i.bi-translate'));
 	Assert::same('CS', (string) $dom->find('button .navbar-icon-text')[0]);
@@ -83,7 +83,7 @@ test('The button shows the current language, the dropdown lists all', function (
 
 
 test('The current language is marked, the names are not translated', function () {
-	$dom = render("{include '../../Backend/@navbar-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
+	$dom = render("{include '@nav-lang.latte', lang: 'cs', languages: ['cs' => 'Čeština', 'en' => 'English']}");
 
 	$links = $dom->find('a.dropdown-item');
 	Assert::same('/this?lang=cs', (string) $links[0]['href']);

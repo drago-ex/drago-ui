@@ -84,7 +84,7 @@ final readonly class ControlStub implements ArrayAccess
 
 /**
  * Loads the tested page from a string; it takes the widgets by their path relative to the widget folder, the other
- * templates of the project as from there ('../../Backend/@navbar-lang.latte').
+ * templates of the project as from there ('../../Backend/Admin/default.latte').
  */
 final class PageLoader extends FileLoader
 {

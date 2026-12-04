@@ -23,7 +23,7 @@
 	{/foreach}
 </div>
 <div class="tab-content">
-	{foreach $tabs as $key => $name}
+	{foreach array_keys($tabs) as $key}
 		<div
 			id="{$id}-{$key}"
 			tabindex="0"

@@ -6,5 +6,6 @@
 		warning: 'bi bi-exclamation-circle',
 		info: 'bi bi-info-circle',
 	]}
-	<i class="{[$icons[$type ?? ''] ?? $fallback, $class]}" aria-hidden="true"></i>
+	{var string $icon = $type === null ? $fallback : $icons[$type] ?? $fallback}
+	<i class="{[$icon, $class]}" aria-hidden="true"></i>
 {/define}

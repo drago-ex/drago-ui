@@ -18,7 +18,9 @@
 		"nette/security": "^3.1",
 		"nette/utils": "^4.0",
 		"nette/di": "^3.2",
-		"drago-ex/permission": "^2.0"
+		"drago-ex/application": "^6.0",
+		"drago-ex/permission": "^2.0",
+		"drago-ex/project-backend": "^1.2"
 	},
 	"suggest": {
 		"drago-ex/translator": "Configures Latte translation support for the widgets, which translate their texts."
@@ -36,11 +38,16 @@
 	"extra": {
 		"drago-tools": {
 			"install": {
-				"copy": {
+				"replace-once": true,
+				"replace-priority": 200,
+				"replace": {
 					"resources/app": "app",
 					"resources/assets": "assets"
 				}
 			}
+		},
+		"drago-translator": {
+			"translation": "src/Translate"
 		}
 	},
 	"scripts": {

@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Notification;
 
-use Drago\UI\Backend\BaseControl;
+use Drago\Application\UI\ExtraControl;
 
 
 /**
@@ -10,7 +10,7 @@ use Drago\UI\Backend\BaseControl;
  *
  * @property-read NotificationControlTemplate $template
  */
-class NotificationControl extends BaseControl
+class NotificationControl extends ExtraControl
 {
 	public function __construct(
 		private readonly Notifications $notifications,

@@ -1,5 +1,5 @@
 {templateType App\Presentation\Backend\BackendTemplate}
-{import '@brand.latte'}
+{import '../Accessory/Widget/@brand.latte'}
 
 <!doctype html>
 <html lang="{$lang}">
@@ -62,7 +62,7 @@
 						{control notifications}
 
 						{var $languages = ['cs' => 'Čeština', 'en' => 'English']}
-						{include '@navbar-lang.latte', lang: $lang, languages: $languages}
+						{include '../Accessory/Widget/@nav-lang.latte', lang: $lang, languages: $languages}
 						{include '@navbar-user.latte'}
 
 						<button
