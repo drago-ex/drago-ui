@@ -56,7 +56,7 @@ Move the behavior of `BaseControl` into `ExtraControl` and drop `BaseControl`.
 The PHP part moved into drago-ui as the trait `Drago\UI\Dialog` (`src/UI/Dialog.php`); the assets, the scripts and
 the Latte templates are already in drago-ui (`src/assets`, the widgets `@dialog-*` and `@nav-*`). The
 interfaces `ModalHandle` and `OffcanvasHandle` were left out: Nette does not read `#[Requires]` on a method of an
-interface, each signal has to carry it (and `#[Access]`) itself.
+interface, each signal has to carry it (and its privilege attribute of drago-ex/permission) itself.
 
 ### 1. cms
 

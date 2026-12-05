@@ -58,7 +58,7 @@ Copied into the project, its own files from then on:
 
 | file | what it is |
 |---|---|
-| `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts |
+| `app/Presentation/Backend/@layout.latte` | the layout: sidebar, navbar, content, search dialog, toasts and the form `postForm`, through which the buttons of signals that change data send them by POST (`form="postForm" formaction="{link …}"`, as Nette recommends) |
 | `app/Presentation/Backend/@navbar-user.latte` | the user in the navbar: the avatar, the name and the role, a menu with the theme switch and the sign out; a placeholder ("Guest", the sign out `#`) the project fills in, drago-ex/project-preset replaces it with the signed-in user, the account and the sign out |
 | `app/Presentation/Accessory/Widget/@brand.latte` | the brand, imported by the layout of the administration and by the layouts of the other packages: `brand-name` (also in the title), `brand-logo` (the logo, also `www/favicon.svg`) and `brand` (both as a link, in the sidebar and in the navbar on phones) |
 | `app/Presentation/Backend/BackendPresenter.php` | the base presenter: `use BackendLayout` gives it the components of the layout |
@@ -72,9 +72,10 @@ Copied into the project, its own files from then on:
 
 A package adds itself to the administration by classes implementing the interfaces below, somewhere in `app/`. The
 class is all it takes: `drago-ui.neon` finds the implementations in `%appDir%` and gives them to the components. Links
-are presenter destinations (`Backend:Blog:default`); the presenter is the ACL resource and the action the privilege,
-so the user sees only the links, notifications, tiles, charts and results of the pages they may open. Without
-any provider the administration has the dashboard and the menu editor only.
+are presenter destinations (`Backend:Blog:default`); the presenter is the ACL resource and the action the privilege
+(`view` for `default`, as drago-ex/permission checks the page), so the user sees only the links, notifications,
+tiles, charts and results of the pages they may open. Without any provider the administration has the dashboard
+and the menu editor only.
 
 ### Menu
 
@@ -258,7 +259,7 @@ security:
 With users the administration is closed: drago-ex/project-auth replaces the `acl.neon` of the dashboard, and the
 menu editor is closed by removing the `allow` rule from `Backend/Menu/acl.neon` (drago-ex/project-preset installs
 it so). An administrator may still open both, drago-ex/project-permission allows them everything; another role gets
-the privileges `default` (the page) and `save` (the order) on the permissions page.
+the privileges `view` (the page) and `edit` (saving the order) on the permissions page.
 
 ## Widgets
 
@@ -539,12 +540,12 @@ them on `close` (the other side of the trait `Drago\UI\Dialog`); `SpinnerHandler
 a dark overlay that stops clicks for a link or a form with `data-spinner="overlay"` (or the option `spinner: 'overlay'`
 of `naja.makeRequest()`), for an action during which nothing else may be clicked;
 `LinkDisableHandler` and `SubmitDisableHandler` disable an AJAX link with `data-link-disable` and the submit buttons
-of an AJAX form while the request runs, so it is not sent twice;
+(`data-btn-submit`) of an AJAX form while the request runs, so it is not sent twice, also a button joined to the form
+by its `form` attribute;
 `TomSelectHandler` turns the selects of the field `tom-select` into Tom Select, `assets/admin.scss` imports its styles
 (`@import 'drago-ui/tom-select.scss';`); `ToastHandler` shows the toasts of the widget `msg-toast`
 on the load of the page and after every request (it was in drago-ex/application); `ErrorToastHandler` shows
-a failed request (an HTTP error or no response) as a danger toast in the same markup, instead of the alert of
-`ErrorsHandler` of drago-ex/project, which only the entry point of the front registers. A project that does not use
+a failed request (an HTTP error or no response) as a danger toast in the same markup. A project that does not use
 some of them leaves them out of `admin.js`.
 
 ```latte

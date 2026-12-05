@@ -4,9 +4,12 @@
  * Test: Drago\UI\Backend\Search\Search
  */
 
+use Drago\Permission\PrivilegeResolver;
+use Drago\Permission\View;
 use Drago\UI\Backend\Access\Access;
 use Drago\UI\Backend\Menu\MenuItem;
 use Drago\UI\Backend\Search\Search;
+use Drago\UI\Backend\Search\SearchControl;
 use Drago\UI\Backend\Search\SearchGroup;
 use Drago\UI\Backend\Search\SearchProvider;
 use Drago\UI\Backend\Search\SearchResult;
@@ -78,4 +81,10 @@ test('The pages of the menu and the results of the providers the user may open',
 test('Nothing is searched for a too short query or without access', function () {
 	Assert::same([], search('c', 'Backend:Blog'));
 	Assert::same([], search('categ'));
+});
+
+
+test('Searching needs only the page, the results are filtered by access', function () {
+	$rule = PrivilegeResolver::methodRule(new ReflectionMethod(SearchControl::class, 'handleSearch'));
+	Assert::type(View::class, $rule);
 });

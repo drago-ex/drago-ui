@@ -3,6 +3,7 @@
 namespace Drago\UI\Backend\Menu\Editor;
 
 use Drago\Application\UI\ExtraControl;
+use Drago\Permission\Edit;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\Storage\MenuOrder;
 use Drago\UI\Backend\Menu\Storage\MenuOrderException;
@@ -40,6 +41,7 @@ class MenuEditorControl extends ExtraControl
 	 * Saves the order sent as JSON in the POST field `order`.
 	 * @throws BadRequestException
 	 */
+	#[Edit]
 	#[Requires(methods: 'POST', sameOrigin: true)]
 	public function handleSave(): void
 	{

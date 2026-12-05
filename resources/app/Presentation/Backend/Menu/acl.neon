@@ -4,8 +4,8 @@ parameters:
 	# labels for drago-ex/project-permission
 	permissionLabels:
 		Backend:Menu:
-			default: Menu
-			save: Save the order of the menu
+			view: Menu
+			edit: Save the order of the menu
 
 
 security:

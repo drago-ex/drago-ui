@@ -14,12 +14,12 @@ final readonly class RankingItem
 
 	/**
 	 * @param string|null $link presenter destination, the page of the ranking without one
-	 * @param array<string, mixed> $args arguments of the link (['id' => 5])
 	 */
 	public function __construct(
 		public string $label,
 		public int|string $value,
 		?string $link = null,
+		/** @var array<string, mixed> arguments of the link (['id' => 5]) */
 		public array $args = [],
 	) {
 		$this->destination = $link !== null ? new Destination($link) : null;

@@ -1,4 +1,4 @@
-/** Disables the submit buttons (data-btn-submit) of an AJAX form while it is being sent. */
+/** Disables the submit buttons (data-btn-submit) of an AJAX form while it is being sent, also those joined by form="…". */
 export default class SubmitDisableHandler {
 	initialize(naja) {
 		// the interaction of Naja comes only for an AJAX form, also one in a redrawn snippet; the validation of Nette
@@ -10,7 +10,8 @@ export default class SubmitDisableHandler {
 				return;
 			}
 
-			form.querySelectorAll('[data-btn-submit]:not(:disabled)').forEach((button) => {
+			// the elements of the form include buttons outside it joined by their form attribute (form="postForm")
+			[...form.elements].filter((el) => el.matches('[data-btn-submit]:not(:disabled)')).forEach((button) => {
 				button.disabled = true;
 				button.dataset.submitDisabled = '';
 			});

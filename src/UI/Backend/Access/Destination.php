@@ -2,9 +2,12 @@
 
 namespace Drago\UI\Backend\Access;
 
+use Drago\Permission\PrivilegeResolver;
+
 
 /**
- * Presenter destination split into the ACL resource and privilege: Backend:Blog:edit is Backend:Blog and edit.
+ * Presenter destination split into the ACL resource and privilege: Backend:Blog:edit is Backend:Blog and edit,
+ * the page Backend:Blog:default is Backend:Blog and view.
  */
 final readonly class Destination
 {
@@ -12,6 +15,9 @@ final readonly class Destination
 	public string $link;
 	public string $resource;
 	public string $action;
+
+	/** privilege of the page: view for default, else the action */
+	public string $privilege;
 
 
 	public function __construct(string $destination)
@@ -21,6 +27,7 @@ final readonly class Destination
 		$this->resource = substr($destination, 0, $pos);
 		$this->action = substr($destination, $pos + 1) ?: 'default';
 		$this->link = ':' . $this->resource . ':' . $this->action;
+		$this->privilege = PrivilegeResolver::forAction($this->action);
 	}
 
 

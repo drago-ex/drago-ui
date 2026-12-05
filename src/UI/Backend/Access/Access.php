@@ -2,7 +2,7 @@
 
 namespace Drago\UI\Backend\Access;
 
-use Drago\Permission\Privilege;
+use Drago\Permission\PrivilegeResolver;
 use Nette\Security\User;
 
 
@@ -23,9 +23,9 @@ final readonly class Access
 		if ($allow !== null) {
 			[$resource, $privilege] = $allow + [null, null];
 			return $resource !== null && $privilege !== null
-				&& Privilege::isAllowed($this->user, $resource, $privilege, ...array_slice($allow, 2));
+				&& PrivilegeResolver::isAllowed($this->user, $resource, $privilege, ...array_slice($allow, 2));
 		}
 
-		return $destination !== null && Privilege::isAllowed($this->user, $destination->resource, $destination->action);
+		return $destination !== null && PrivilegeResolver::isAllowed($this->user, $destination->resource, $destination->privilege);
 	}
 }

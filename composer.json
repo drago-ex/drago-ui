@@ -19,7 +19,7 @@
 		"nette/utils": "^4.0",
 		"nette/di": "^3.2",
 		"drago-ex/application": "^6.0",
-		"drago-ex/permission": "^2.0",
+		"drago-ex/permission": "^3.0",
 		"drago-ex/project-backend": "^1.2"
 	},
 	"suggest": {

@@ -3,6 +3,7 @@
 namespace Drago\UI\Backend\Search;
 
 use Drago\Application\UI\ExtraControl;
+use Drago\Permission\View;
 use Nette\Application\Attributes\Requires;
 
 
@@ -45,6 +46,8 @@ class SearchControl extends ExtraControl
 	}
 
 
+	/** Needs only the page: Search shows only the results the user may open. */
+	#[View]
 	#[Requires(ajax: true)]
 	public function handleSearch(string $q = ''): void
 	{

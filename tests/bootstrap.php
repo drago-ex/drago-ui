@@ -189,13 +189,20 @@ final class MemoryMenuStorage implements MenuStorage
 }
 
 
-/** Guest allowed all privileges of the given resources. */
+/** Guest allowed all privileges of the given resources; the ACL knows every resource of the tests, as an application does. */
 function createUser(string ...$resources): User
 {
 	$acl = new Permission;
 	$acl->addRole('guest');
-	foreach ($resources as $resource) {
+	$known = [
+		'Backend:Admin', 'Backend:Blog', 'Backend:Comment', 'Backend:Permission',
+		'Backend:Review', 'Backend:Secret', 'Backend:Settings', 'Backend:User',
+	];
+	foreach (array_unique([...$known, ...$resources]) as $resource) {
 		$acl->addResource($resource);
+	}
+
+	foreach ($resources as $resource) {
 		$acl->allow('guest', $resource);
 	}
 
