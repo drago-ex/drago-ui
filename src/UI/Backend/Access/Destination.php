@@ -23,7 +23,8 @@ final readonly class Destination
 		$pos = (int) strrpos($destination, ':');
 		$this->resource = substr($destination, 0, $pos);
 		$this->action = substr($destination, $pos + 1) ?: 'default';
-		$this->link = ':' . $this->resource . ':' . $this->action;	}
+		$this->link = ':' . $this->resource . ':' . $this->action;
+	}
 
 
 	/** Returns the pattern of isLinkCurrent() matching every action of the presenter. */
