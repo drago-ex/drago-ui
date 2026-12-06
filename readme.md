@@ -73,7 +73,7 @@ Copied into the project, its own files from then on:
 A package adds itself to the administration by classes implementing the interfaces below, somewhere in `app/`. The
 class is all it takes: `drago-ui.neon` finds the implementations in `%appDir%` and gives them to the components. Links
 are presenter destinations (`Backend:Blog:default`); the presenter is the ACL resource and the action the privilege
-(`view` for `default`, as drago-ex/permission checks the page), so the user sees only the links, notifications,
+(`default` for the default page, as drago-ex/permission checks the page), so the user sees only the links, notifications,
 tiles, charts and results of the pages they may open. Without any provider the administration has the dashboard
 and the menu editor only.
 
@@ -259,7 +259,7 @@ security:
 With users the administration is closed: drago-ex/project-auth replaces the `acl.neon` of the dashboard, and the
 menu editor is closed by removing the `allow` rule from `Backend/Menu/acl.neon` (drago-ex/project-preset installs
 it so). An administrator may still open both, drago-ex/project-permission allows them everything; another role gets
-the privileges `view` (the page) and `edit` (saving the order) on the permissions page.
+the privileges `default` (the page) and `edit` (saving the order) on the permissions page.
 
 ## Widgets
 

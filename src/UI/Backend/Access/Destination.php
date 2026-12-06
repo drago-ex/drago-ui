@@ -2,22 +2,19 @@
 
 namespace Drago\UI\Backend\Access;
 
-use Drago\Permission\PrivilegeResolver;
-
 
 /**
  * Presenter destination split into the ACL resource and privilege: Backend:Blog:edit is Backend:Blog and edit,
- * the page Backend:Blog:default is Backend:Blog and view.
+ * the page Backend:Blog:default is Backend:Blog and default.
  */
 final readonly class Destination
 {
 	/** absolute destination (:Backend:Blog:edit) */
 	public string $link;
 	public string $resource;
-	public string $action;
 
-	/** privilege of the page: view for default, else the action */
-	public string $privilege;
+	/** action of the page, also its privilege */
+	public string $action;
 
 
 	public function __construct(string $destination)
@@ -26,9 +23,7 @@ final readonly class Destination
 		$pos = (int) strrpos($destination, ':');
 		$this->resource = substr($destination, 0, $pos);
 		$this->action = substr($destination, $pos + 1) ?: 'default';
-		$this->link = ':' . $this->resource . ':' . $this->action;
-		$this->privilege = PrivilegeResolver::forAction($this->action);
-	}
+		$this->link = ':' . $this->resource . ':' . $this->action;	}
 
 
 	/** Returns the pattern of isLinkCurrent() matching every action of the presenter. */

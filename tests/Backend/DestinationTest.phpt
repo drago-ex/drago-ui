@@ -29,8 +29,7 @@ test('An empty action is default, the leading colon is optional', function () {
 });
 
 
-test('The privilege of the page default is view, other actions keep their name', function () {
-	Assert::same('view', (new Destination(':Backend:Blog:'))->privilege);
-	Assert::same('view', (new Destination('Backend:Blog:default'))->privilege);
-	Assert::same('users', (new Destination('Backend:Permission:users'))->privilege);
+test('The privilege of a page is its action', function () {
+	Assert::same('default', (new Destination(':Backend:Blog:'))->action);
+	Assert::same('users', (new Destination('Backend:Permission:users'))->action);
 });

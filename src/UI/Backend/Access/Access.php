@@ -26,6 +26,6 @@ final readonly class Access
 				&& PrivilegeResolver::isAllowed($this->user, $resource, $privilege, ...array_slice($allow, 2));
 		}
 
-		return $destination !== null && PrivilegeResolver::isAllowed($this->user, $destination->resource, $destination->privilege);
+		return $destination !== null && PrivilegeResolver::isAllowed($this->user, $destination->resource, $destination->action);
 	}
 }
