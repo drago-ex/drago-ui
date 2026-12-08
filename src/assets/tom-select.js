@@ -11,7 +11,11 @@ export default class TomSelectHandler {
 				}
 
 				const locked = select.hasAttribute('data-locked');
-				const tom = new TomSelect(select, { plugins: locked ? [] : ['remove_button'] });
+				// the list closes after a choice, so it does not cover the fields below; typing or a click opens it again
+				const tom = new TomSelect(select, {
+					plugins: locked ? [] : ['remove_button'],
+					closeAfterSelect: true,
+				});
 				if (locked) {
 					tom.lock();
 				}
