@@ -5,6 +5,7 @@ namespace Drago\UI\Backend\Breadcrumb;
 use Drago\Application\UI\ExtraControl;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\MenuNode;
+use Nette\Application\UI\InvalidLinkException;
 
 
 /**
@@ -38,7 +39,10 @@ class BreadcrumbControl extends ExtraControl
 	}
 
 
-	/** @return list<Crumb> */
+	/**
+	 * @return list<Crumb>
+	 * @throws InvalidLinkException
+	 */
 	public function getCrumbs(): array
 	{
 		$crumbs = [new Crumb('Dashboard', ':' . self::Home)];
@@ -57,6 +61,7 @@ class BreadcrumbControl extends ExtraControl
 	}
 
 
+	/** @throws InvalidLinkException */
 	public function render(): void
 	{
 		$this->template->crumbs = $this->getCrumbs();
@@ -67,6 +72,7 @@ class BreadcrumbControl extends ExtraControl
 	/**
 	 * Returns the current item preceded by its group.
 	 * @return list<MenuNode>
+	 * @throws InvalidLinkException
 	 */
 	private function findCurrent(): array
 	{

@@ -13,6 +13,7 @@ use Drago\UI\Backend\Search\SearchControl;
 use Drago\UI\Backend\Search\SearchGroup;
 use Drago\UI\Backend\Search\SearchProvider;
 use Drago\UI\Backend\Search\SearchResult;
+use Nette\InvalidStateException;
 use Tester\Assert;
 
 require __DIR__ . '/../bootstrap.php';
@@ -33,7 +34,10 @@ test('Every word must match, ignoring case and diacritics', function () {
 });
 
 
-/** @return list<SearchGroup> */
+/**
+ * @return list<SearchGroup>
+ * @throws InvalidStateException
+ */
 function search(string $query, string ...$resources): array
 {
 	$user = createUser(...$resources);

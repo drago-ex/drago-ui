@@ -26,12 +26,14 @@ use Nette\Http\Request;
 use Nette\Http\Response;
 use Nette\Http\Session;
 use Nette\Http\UrlScript;
+use Nette\InvalidStateException;
 use Nette\Utils\Arrays;
 use Tester\Assert;
 
 require __DIR__ . '/../bootstrap.php';
 
 
+/** @throws InvalidStateException */
 function createPresenter(bool $ajax): LayoutPresenter
 {
 	$user = createUser('Backend:Blog');

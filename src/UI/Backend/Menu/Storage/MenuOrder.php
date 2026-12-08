@@ -92,6 +92,7 @@ final readonly class MenuOrder
 	}
 
 
+	/** @throws JsonException */
 	public function toJson(): string
 	{
 		return Json::encode($this->toArray(), pretty: true);
@@ -101,6 +102,7 @@ final readonly class MenuOrder
 	/**
 	 * The browser sends the links as {id} objects, the file as keys.
 	 * @param array<string, true> $seen
+	 * @throws MenuOrderException
 	 */
 	private static function entry(mixed $item, array &$seen): MenuOrderEntry
 	{
@@ -123,7 +125,10 @@ final readonly class MenuOrder
 	}
 
 
-	/** @return list<mixed> */
+	/**
+	 * @return list<mixed>
+	 * @throws MenuOrderException
+	 */
 	private static function list(mixed $value, string $name): array
 	{
 		if (!is_array($value) || !array_is_list($value)) {
@@ -134,6 +139,7 @@ final readonly class MenuOrder
 	}
 
 
+	/** @throws MenuOrderException */
 	private static function key(mixed $value): string
 	{
 		if (!is_string($value) || !Strings::match($value, '#^' . self::KeyPattern . '$#D')) {
@@ -144,7 +150,10 @@ final readonly class MenuOrder
 	}
 
 
-	/** @param array<string, true> $seen */
+	/**
+	 * @param array<string, true> $seen
+	 * @throws MenuOrderException
+	 */
 	private static function unique(string $key, array &$seen): string
 	{
 		if (isset($seen[$key])) {

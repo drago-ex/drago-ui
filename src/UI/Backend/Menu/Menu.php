@@ -6,6 +6,7 @@ use Drago\UI\Backend\Access\Access;
 use Drago\UI\Backend\Menu\Storage\MenuOrder;
 use Drago\UI\Backend\Menu\Storage\MenuStorage;
 use Drago\UI\Backend\Notification\Notifications;
+use Nette\Application\UI\InvalidLinkException;
 use Nette\Application\UI\Presenter;
 
 
@@ -95,6 +96,7 @@ final class Menu
 	/**
 	 * Checks whether the item leads to the current page. A link is current on every action of its presenter,
 	 * unless more links lead to the same presenter.
+	 * @throws InvalidLinkException
 	 */
 	public function isCurrent(Presenter $presenter, MenuNode $node): bool
 	{

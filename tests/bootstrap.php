@@ -14,6 +14,7 @@ use Latte\Loaders\FileLoader;
 use Nette\Bridges\ApplicationLatte\UIExtension;
 use Nette\Bridges\FormsLatte\FormsExtension;
 use Nette\Forms\Form;
+use Nette\InvalidStateException;
 use Nette\Security\IIdentity;
 use Nette\Security\Permission;
 use Nette\Security\User;
@@ -189,7 +190,10 @@ final class MemoryMenuStorage implements MenuStorage
 }
 
 
-/** Guest allowed all privileges of the given resources; the ACL knows every resource of the tests, as an application does. */
+/**
+ * Guest allowed all privileges of the given resources; the ACL knows every resource of the tests, as an application does.
+ * @throws InvalidStateException
+ */
 function createUser(string ...$resources): User
 {
 	$acl = new Permission;

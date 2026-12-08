@@ -5,6 +5,8 @@ namespace Drago\UI\Backend\Menu\Storage;
 use Nette\IOException;
 use Nette\Utils\FileSystem;
 use Nette\Utils\Helpers;
+use Nette\Utils\JsonException;
+use Random\RandomException;
 
 
 /**
@@ -18,6 +20,10 @@ final readonly class FileMenuStorage implements MenuStorage
 	}
 
 
+	/**
+	 * @throws MenuOrderException
+	 * @throws IOException
+	 */
 	public function load(): ?MenuOrder
 	{
 		if (!is_file($this->file)) {
@@ -28,6 +34,11 @@ final readonly class FileMenuStorage implements MenuStorage
 	}
 
 
+	/**
+	 * @throws RandomException
+	 * @throws IOException
+	 * @throws JsonException
+	 */
 	public function save(MenuOrder $order): void
 	{
 		$temp = $this->file . '.' . bin2hex(random_bytes(4)) . '.tmp';

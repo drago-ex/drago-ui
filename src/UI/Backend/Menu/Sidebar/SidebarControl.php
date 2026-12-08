@@ -5,6 +5,7 @@ namespace Drago\UI\Backend\Menu\Sidebar;
 use Drago\Application\UI\ExtraControl;
 use Drago\UI\Backend\Menu\Menu;
 use Drago\UI\Backend\Menu\MenuNode;
+use Nette\Application\UI\InvalidLinkException;
 
 
 /**
@@ -27,6 +28,7 @@ class SidebarControl extends ExtraControl
 	}
 
 
+	/** @throws InvalidLinkException */
 	public function isCurrent(MenuNode $node): bool
 	{
 		return $this->menu->isCurrent($this->getPresenter(), $node);
