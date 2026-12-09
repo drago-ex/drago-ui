@@ -106,7 +106,16 @@ final class BlogMenu implements MenuProvider
 
 `key` (unique, the order of the administrator keeps it), `label` (translated), `link` (`null` for a group), `icon`
 (Bootstrap Icons without `bi`), `section`, `order` (lower first), `allow` (`[resource, privilege, …]` instead of the
-ones of the link), `children` (the links of a group; a group is shown when one of them is).
+ones of the link), `children` (the links of a group; a group is shown when one of them is), `pages` (destinations of
+the pages below the item, see below).
+
+An item is current (opened in the sidebar, in the breadcrumb) on every action of its presenter. When more items lead
+to one presenter (`Backend:Blog:default` and `Backend:Blog:categories` above), each is current only on its own
+action, and another action of that presenter belongs to none of them; the item lists such pages in `pages`:
+
+```php
+new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default', pages: ['Backend:Blog:edit']),
+```
 
 The sections of the sidebar and their order are in `drago-ui.neon`; a package adds its own the same way, the configs
 are merged, and a section nobody lists comes last:
@@ -224,8 +233,8 @@ tells whether every word of the query is in the texts, without regard to case an
 
 ### Breadcrumb and toasts
 
-The breadcrumb is made from the menu: the dashboard, the group and the item of the current page. A page deeper than
-its item adds its steps in the presenter; the last step is the current page:
+The breadcrumb is made from the menu: the dashboard, the group and the item of the current page (also of one of its
+`pages`). A page deeper than its item adds its steps in the presenter; the last step is the current page:
 
 ```php
 $this['breadcrumb']->add('Edit');

@@ -108,3 +108,49 @@ test('A saved order is used at once', function () {
 	Assert::same(['comments', 'blog'], array_keys(keys($menu->getSidebar())['content']));
 	Assert::same(['comments', 'blog'], array_keys(keys($menu->getTree())['content']));
 });
+
+
+/** A presenter on one page; a pattern with * (:Backend:Blog:*) matches every action of the presenter. */
+final class MenuTestCurrentPresenter extends Nette\Application\UI\Presenter
+{
+	public function __construct(
+		private readonly string $current,
+	) {
+		parent::__construct();
+	}
+
+
+	public function isLinkCurrent(?string $destination = null, $args = []): bool
+	{
+		return $destination !== null && (str_ends_with($destination, ':*')
+			? str_starts_with($this->current, substr($destination, 0, -1))
+			: $destination === $this->current);
+	}
+}
+
+
+test('An item is current on its own action and on its pages when more items lead to its presenter', function () {
+	$items = [
+		new MenuItem('blog', 'Blog', children: [
+			new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default', pages: ['Backend:Blog:edit']),
+			new MenuItem('blog.categories', 'Categories', 'Backend:Blog:categories'),
+		]),
+		new MenuItem('comments', 'Comments', 'Backend:Comment:default'),
+	];
+	$menu = createMenu($items, createUser());
+	[$blog, $comments] = $menu->getTree()[0]->nodes;
+	[$articles, $categories] = $blog->children;
+
+	$edit = new MenuTestCurrentPresenter(':Backend:Blog:edit');
+	Assert::true($menu->isCurrent($edit, $articles));
+	Assert::false($menu->isCurrent($edit, $categories));
+	Assert::true($menu->isCurrent($edit, $blog));
+
+	// without a page of an item, an action of a shared presenter belongs to none of them
+	$other = new MenuTestCurrentPresenter(':Backend:Blog:archive');
+	Assert::false($menu->isCurrent($other, $articles));
+	Assert::false($menu->isCurrent($other, $blog));
+
+	// a presenter only one item leads to is current on every action
+	Assert::true($menu->isCurrent(new MenuTestCurrentPresenter(':Backend:Comment:detail'), $comments));
+});

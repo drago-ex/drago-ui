@@ -95,7 +95,7 @@ final class Menu
 
 	/**
 	 * Checks whether the item leads to the current page. A link is current on every action of its presenter,
-	 * unless more links lead to the same presenter.
+	 * unless more links lead to the same presenter; then only on its own action. It is current on its pages too.
 	 * @throws InvalidLinkException
 	 */
 	public function isCurrent(Presenter $presenter, MenuNode $node): bool
@@ -116,7 +116,17 @@ final class Menu
 		}
 
 		$shared = isset($this->collect()['shared'][$destination->resource]);
-		return $presenter->isLinkCurrent($shared ? $destination->link : $destination->getPresenterPattern());
+		if ($presenter->isLinkCurrent($shared ? $destination->link : $destination->getPresenterPattern())) {
+			return true;
+		}
+
+		foreach ($node->item->pages as $page) {
+			if ($presenter->isLinkCurrent($page->link)) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 
