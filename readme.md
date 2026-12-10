@@ -129,9 +129,9 @@ parameters:
 				system: System
 ```
 
-The administrator puts the menu in order on the page `Backend:Menu:default` (drag and drop, then save); the order is
-in `temp/menu.json`, written by the web server. Without the file (a new deploy, a cleared `temp/`) the menu stands in
-its default order.
+The administrator puts the menu in order on the page `Backend:Menu:default` (drag and drop, or the steps up and down
+in the menu of an item, then save); the order is in `temp/menu.json`, written by the web server. Without the file (a
+new deploy, a cleared `temp/`) the menu stands in its default order.
 
 ### Notifications
 
