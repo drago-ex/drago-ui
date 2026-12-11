@@ -33,6 +33,16 @@ input.form-control:read-only,
 	color: var(--bs-body-color);
 	background-color: var(--bs-body-bg);
 	border-color: var(--bs-border-color);
+	box-shadow: none;
+  }
+
+  // the focus as that of a field of the theme (the color of its border), not the blue ring of Tom Select: the border is
+  // that of the wrapper (form-select, form-control), the control inside has none
+  &.form-control.focus,
+  &.form-select.focus {
+	border-color: $input-focus-border-color;
+	outline: 0;
+	box-shadow: $input-focus-box-shadow;
   }
 
   &.disabled .ts-control,
@@ -92,13 +102,15 @@ select.select-tom[multiple]:not(.tomselected) {
 }
 
 // a small field (form-select-sm, e.g. the filter of a grid) as high as the small fields of the theme next to it: Tom
-// Select gives its small field the padding and the font of a field of the normal size
+// Select gives its small field the padding and the font of a field of the normal size, and with a chosen item
+// (has-items) the font once more, so the rule holds both
 .input-group-sm > .ts-wrapper,
 .ts-wrapper.form-select-sm,
 .ts-wrapper.form-control-sm {
   min-height: 0;
 
-  .ts-control {
+  .ts-control,
+  &.has-items .ts-control {
 	padding-top: $input-padding-y-sm;
 	padding-bottom: $input-padding-y-sm;
 	padding-left: $input-padding-x-sm;
@@ -117,8 +129,11 @@ select.select-tom[multiple]:not(.tomselected) {
 // and the line keeps its height, as in the small fields of the theme
 @supports (-webkit-touch-callout: none) {
   .input-group-sm > .ts-wrapper .ts-control,
+  .input-group-sm > .ts-wrapper.has-items .ts-control,
   .ts-wrapper.form-select-sm .ts-control,
-  .ts-wrapper.form-control-sm .ts-control {
+  .ts-wrapper.form-select-sm.has-items .ts-control,
+  .ts-wrapper.form-control-sm .ts-control,
+  .ts-wrapper.form-control-sm.has-items .ts-control {
 	font-size: 1rem;
 	line-height: $input-font-size-sm * $input-line-height;
   }
