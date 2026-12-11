@@ -90,3 +90,36 @@ select.select-tom[multiple]:not(.tomselected) {
   height: $input-height;
   overflow: hidden;
 }
+
+// a small field (form-select-sm, e.g. the filter of a grid) as high as the small fields of the theme next to it: Tom
+// Select gives its small field the padding and the font of a field of the normal size
+.input-group-sm > .ts-wrapper,
+.ts-wrapper.form-select-sm,
+.ts-wrapper.form-control-sm {
+  min-height: 0;
+
+  .ts-control {
+	padding-top: $input-padding-y-sm;
+	padding-bottom: $input-padding-y-sm;
+	padding-left: $input-padding-x-sm;
+	font-size: $input-font-size-sm;
+	line-height: $input-line-height;
+
+	input,
+	.item {
+	  font-size: inherit;
+	  line-height: inherit;
+	}
+  }
+}
+
+// Safari of iOS zooms in on a field with a text under 16px, as the theme of compostrap says: there the text is 16px
+// and the line keeps its height, as in the small fields of the theme
+@supports (-webkit-touch-callout: none) {
+  .input-group-sm > .ts-wrapper .ts-control,
+  .ts-wrapper.form-select-sm .ts-control,
+  .ts-wrapper.form-control-sm .ts-control {
+	font-size: 1rem;
+	line-height: $input-font-size-sm * $input-line-height;
+  }
+}
