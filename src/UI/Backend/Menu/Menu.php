@@ -9,6 +9,7 @@ use Drago\UI\Backend\Menu\Storage\MenuStorage;
 use Drago\UI\Backend\Notification\Notifications;
 use Nette\Application\UI\InvalidLinkException;
 use Nette\Application\UI\Presenter;
+use function count;
 
 
 /**
