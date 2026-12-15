@@ -3,6 +3,7 @@
 namespace Drago\UI\Backend\Menu;
 
 use Drago\UI\Backend\Access\Access;
+use Drago\UI\Backend\Access\Destination;
 use Drago\UI\Backend\Menu\Storage\MenuOrder;
 use Drago\UI\Backend\Menu\Storage\MenuStorage;
 use Drago\UI\Backend\Notification\Notifications;
@@ -52,7 +53,8 @@ final class Menu
 
 
 	/**
-	 * Returns only what the user may open, without empty groups and sections, with the notification counts.
+	 * Returns only what the user may open, without empty groups and sections, with the notification counts; a group
+	 * with one such link stands as that link.
 	 * @return list<MenuSection>
 	 */
 	public function getSidebar(): array
@@ -223,6 +225,23 @@ final class Menu
 		$sum = $this->count($node->item) ?? 0;
 		foreach ($children as $child) {
 			$sum += $child->badge ?? 0;
+		}
+
+		// a group with one link the user may open is that link under the key, the label and the icon of the group: a
+		// submenu of one item is only one more click (a role sees one page of a module whose other pages are for admins)
+		if (count($children) === 1) {
+			$link = $children[0]->item;
+			$item = new MenuItem(
+				$node->item->key,
+				$node->item->label,
+				$link->destination?->link,
+				icon: $node->item->icon ?? $link->icon,
+				section: $node->item->section,
+				order: $node->item->order,
+				allow: $link->allow,
+				pages: array_map(fn(Destination $page): string => $page->link, $link->pages),
+			);
+			return new MenuNode($item, badge: $sum ?: null);
 		}
 
 		return new MenuNode($node->item, $children, badge: $sum ?: null);

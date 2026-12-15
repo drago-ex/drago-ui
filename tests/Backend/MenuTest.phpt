@@ -154,3 +154,29 @@ test('An item is current on its own action and on its pages when more items lead
 	// a presenter only one item leads to is current on every action
 	Assert::true($menu->isCurrent(new MenuTestCurrentPresenter(':Backend:Comment:detail'), $comments));
 });
+
+
+test('A group with one link the user may open stands as that link, under the label and the icon of the group', function () {
+	$items = [
+		new MenuItem('blog', 'Blog', icon: 'bi-journal-text', order: 30, children: [
+			new MenuItem('blog.articles', 'Articles', 'Backend:Blog:default', icon: 'bi-file', pages: ['Backend:Blog:edit']),
+			new MenuItem('blog.categories', 'Categories', 'Backend:Blog:categories', allow: ['Backend:Admin', 'default']),
+		]),
+	];
+	$notifications = [new Notification('Articles to review', 'Backend:Blog:default', 3, item: 'blog.articles')];
+	$menu = createMenu($items, createUser('Backend:Blog'), notifications: $notifications);
+
+	$blog = $menu->getSidebar()[0]->nodes[0];
+	Assert::same(['blog', 'Blog', 'bi-journal-text', 30], [$blog->item->key, $blog->item->label, $blog->item->icon, $blog->item->order]);
+	Assert::false($blog->item->isGroup());
+	Assert::same([], $blog->children);
+	Assert::same(':Backend:Blog:default', $blog->item->destination?->link);
+	Assert::same(3, $blog->badge);
+
+	// current on the pages of its link, the presenter is still shared with the link the user may not open
+	Assert::true($menu->isCurrent(new MenuTestCurrentPresenter(':Backend:Blog:edit'), $blog));
+	Assert::false($menu->isCurrent(new MenuTestCurrentPresenter(':Backend:Blog:categories'), $blog));
+
+	// the tree (the menu editor) keeps the group
+	Assert::count(2, $menu->getTree()[0]->nodes[0]->children);
+});

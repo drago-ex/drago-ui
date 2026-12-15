@@ -106,8 +106,10 @@ final class BlogMenu implements MenuProvider
 
 `key` (unique, the order of the administrator keeps it), `label` (translated), `link` (`null` for a group), `icon`
 (Bootstrap Icons without `bi`), `section`, `order` (lower first), `allow` (`[resource, privilege, …]` instead of the
-ones of the link), `children` (the links of a group; a group is shown when one of them is), `pages` (destinations of
-the pages below the item, see below).
+ones of the link), `children` (the links of a group; a group is shown when one of them is; with only one the user
+may open, it stands as that link under its own key, label and icon, so a role that sees one page of a module gets no
+submenu of one item; the menu editor and the search keep the group and its links), `pages` (destinations of the pages
+below the item, see below).
 
 An item is current (opened in the sidebar, in the breadcrumb) on every action of its presenter. When more items lead
 to one presenter (`Backend:Blog:default` and `Backend:Blog:categories` above), each is current only on its own

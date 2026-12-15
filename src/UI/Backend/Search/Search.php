@@ -90,12 +90,13 @@ final readonly class Search
 		$add = function (MenuNode $node, string $where, ?string $icon) use ($query, $translate, &$results): void {
 			$label = $translate($node->item->label);
 			$destination = $node->item->destination;
-			if ($destination !== null && self::matches($query, $label, $where)) {
+			if ($destination !== null && $this->menu->isAllowed($node->item) && self::matches($query, $label, $where)) {
 				$results[] = new SearchResult($label, $destination->link, detail: $where, icon: $node->item->icon ?? $icon);
 			}
 		};
 
-		foreach ($this->menu->getSidebar() as $section) {
+		// the tree, not the sidebar: there a group with one allowed link stands as that link, its label lost
+		foreach ($this->menu->getTree() as $section) {
 			$sectionLabel = $translate($section->label);
 			foreach ($section->nodes as $node) {
 				if (!$node->item->isGroup()) {

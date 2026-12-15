@@ -92,3 +92,11 @@ test('Searching needs only the page, the results are filtered by access', functi
 	$rule = PrivilegeResolver::methodRule(new ReflectionMethod(SearchControl::class, 'handleSearch'));
 	Assert::type(View::class, $rule);
 });
+
+
+test('A page of a group with one link the user may open is found by its own label', function () {
+	$groups = search('categ', 'Backend:Blog');
+
+	Assert::same('categories', $groups[0]->results[0]->title);
+	Assert::same('blog', $groups[0]->results[0]->detail);
+});
